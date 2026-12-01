@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MFN is an Opportunity for European Healthcare · Samuel Winnall</title>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="description" content="How US most-favoured-nation drug pricing forces Europe to choose between US-centricity, reliance on China, or strategic autonomy. An essay by Samuel Winnall, PhD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16243A;--ground:#F1EDE3;--line:rgba(22,36,58,0.14);--soft:rgba(22,36,58,0.72);color-scheme:light}
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.72);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(22,36,58,0.3)}
-a:hover{border-bottom-color:rgba(22,36,58,0.9)}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
+a:hover{border-bottom-color:rgba(var(--ir),0.9)}
 a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
 button{font-family:inherit;color:var(--ink)}
 [hidden]{display:none !important}
 
 .bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
 .top .back{font-size:11px;opacity:0.9}
 .top .r{opacity:0.7}
 
@@ -44,7 +46,7 @@ h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spaci
 .toc a.on{opacity:1;border-left-color:var(--ink)}
 
 article{font-size:17px;line-height:1.7}
-article p{margin:0 0 1.15em;color:rgba(22,36,58,0.86)}
+article p{margin:0 0 1.15em;color:rgba(var(--ir),0.86)}
 article section{scroll-margin-top:32px}
 article section + section,article .fig + section{margin-top:0}
 article section + section{margin-top:56px}
@@ -59,14 +61,14 @@ article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.1
 .end .home{flex:none}
 
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
-.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(22,36,58,0.28);border-radius:999px;background:rgba(241,237,227,0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
-.fab button:hover{border-color:rgba(22,36,58,0.7);background:rgba(241,237,227,1)}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(var(--ir),0.28);border-radius:999px;background:rgba(var(--gr),0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(var(--ir),0.7);background:rgba(var(--gr),1)}
 .fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
 .fab.open .pl{transform:rotate(45deg)}
-.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(241,237,227,0),rgba(241,237,227,0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(var(--gr),0),rgba(var(--gr),0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
 .fab.open::before{opacity:1}
 .cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
-.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(22,36,58,0.35)}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(var(--ir),0.35)}
 .cmenu a span{display:inline-block;transition:transform 200ms}
 .cmenu a:hover span{transform:translateX(4px)}
 
@@ -79,8 +81,19 @@ article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.1
 .toc p{text-transform:uppercase;letter-spacing:0.08em;font-size:11px}
 .note{font-size:11.5px}
 .fab button{font-size:12.5px;letter-spacing:0.02em}
-.fig{padding:14px;border:1px solid var(--line);background:#fff;border-radius:2px}
+.fig{padding:14px;border:1px solid rgba(var(--ir),0.06);background:#fff;border-radius:3px;box-shadow:var(--shadow)}
 .fig img{border-radius:0}
+
+/* theme switch */
+body{transition:background-color 300ms,color 300ms}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tgl{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:none;border-radius:50%;background:none;color:var(--ink);cursor:pointer;opacity:0.75;transition:opacity 200ms,background-color 200ms}
+.tgl:hover{opacity:1;background:rgba(var(--ir),0.07)}
+.tgl svg{width:18px;height:18px}
+.tgl .i-sun{display:none}
+:root[data-theme="dark"] .tgl .i-sun{display:block}
+:root[data-theme="dark"] .tgl .i-moon{display:none}
+@media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
@@ -104,6 +117,7 @@ article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.1
 
 <div class="top">
 <a class="back" href="../">← Home</a>
+<span class="tr"><button type="button" class="tgl" id="tgl" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button></span>
 </div>
 
 <main class="wrap">
@@ -220,6 +234,18 @@ article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.1
   cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
   document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+<script>
+{
+  const b = document.getElementById('tgl'), root = document.documentElement;
+  const sync = () => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; sync();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  sync();
 }
 </script>
 </body>
