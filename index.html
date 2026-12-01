@@ -2,81 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biology will underpin the next generation of hardware · Samuel Winnall</title>
-<meta name="description" content="Samuel Winnall, PhD (Future Planet Capital, UKI2S): an investment thesis on where physics meets biology.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel Winnall · Biology will underpin the next generation of hardware</title>
+<meta name="description" content="Samuel Winnall, PhD (Future Planet Capital, UKI2S): essays on biotech, capital and geopolitics, linked to an investment thesis on biology as hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#E6E1D6;--ground:#0B0D12;--line:rgba(230,225,214,0.14)}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+/* VOICE work: a personal thesis site for policy and investment rooms
+   IDEA policy essays and the technology map are one system: touching either lights the other
+   PICTURE essay chain on the left wired to the biology-as-hardware graph on the right
+   COLOUR night navy ground, warm ivory ink, faint ivory rules
+   TYPE Inter Tight throughout
+   LAYOUT wide: headline, why-now band, essays | graph; narrow: one column */
+:root{--ink:#E6E1D6;--ground:#0B0D12;--line:rgba(230,225,214,0.14);--soft:rgba(230,225,214,0.62);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(230,225,214,0.3)}
 a:hover{border-bottom-color:rgba(230,225,214,0.9)}
 a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
-button{font-family:inherit}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
 
-.page{position:relative;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:60px;padding:96px clamp(16px,4vw,48px) 72px}
-.corner{position:absolute;top:22px;z-index:5;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.7}
-.corner.l{left:clamp(16px,3vw,32px)}
-.corner.r{right:clamp(16px,3vw,32px)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .li{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
 
-.graph{position:relative;width:min(1180px,100%,calc((100vh - 190px) * 1.56));aspect-ratio:100/64;container-type:inline-size}
-.note{position:absolute;left:0;bottom:-28px;font-size:11px;font-style:italic;opacity:0.45;z-index:5}
-.gcap{display:none;position:absolute;left:0;right:0;top:-40px;margin:0;text-align:center;font-size:14px;font-weight:500;min-height:1.3em;z-index:5}
-.gl{position:absolute;height:0;transform-origin:0 0;transition:opacity 220ms}
-.node{position:absolute;width:0;height:0;padding:0;background:transparent;border:none;cursor:pointer;color:var(--ink);z-index:4;transition:opacity 260ms}
-.node .hit{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:36px;height:36px}
-.node .dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;border-radius:50%}
-.node .lt{position:absolute;top:0;white-space:nowrap;display:flex;flex-direction:column;gap:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:104px max(4vw,16px,env(safe-area-inset-right,0px)) 120px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;letter-spacing:-0.025em;line-height:1.08}
 
-.intro{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:760px;text-align:center;margin-top:16px}
-.lead{margin:0;font-size:clamp(18px,1.9vw,24px);font-weight:500;line-height:1.3}
-.more{min-height:44px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;background:transparent;border:none;cursor:pointer;color:var(--ink);font-size:14px;opacity:0.65;transition:opacity 200ms}
-.more:hover{opacity:1}
-.arrow{display:inline-block;font-size:18px;line-height:1;transition:transform 300ms}
-.more[aria-expanded="true"] .arrow{transform:rotate(180deg)}
-
-.why{width:min(920px,calc(100vw - 40px));display:flex;flex-direction:column;align-items:center;gap:18px;margin:44px 0 52px;text-align:center}
-.why .big{margin:0;font-size:clamp(26px,3.4vw,44px);font-weight:500;letter-spacing:-0.02em;line-height:1.25}
+.why{margin:40px 0 64px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:40px;row-gap:10px;align-items:baseline}
+.why .lab{font-size:13px;opacity:0.55}
+.big{margin:0;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.015em;line-height:1.3}
 .kw{display:inline;padding:0 0 2px;margin:0;background:transparent;border:none;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;border-bottom:1px solid rgba(230,225,214,0.35);transition:border-color 200ms,opacity 200ms}
 .why.has .kw{opacity:0.5}
 .why.has .kw.on{opacity:1;border-bottom-color:var(--ink)}
-.cap{margin:0;min-height:3em;max-width:560px;font-size:16px;font-style:italic;line-height:1.5;opacity:0.75}
+.cap{grid-column:2;margin:0;min-height:1.6em;font-size:15px;font-style:italic;line-height:1.55;opacity:0.75}
 
-#path{width:100%;max-width:1180px;margin-top:-16px;padding:0 0 120px;display:flex;flex-direction:column;gap:48px}
-#path h2{margin:0;font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-0.015em;line-height:1.1}
-.pwrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:36px;row-gap:24px;align-items:end}
-.br{display:flex;flex-direction:column;align-items:center;gap:10px;padding-right:24px;animation-delay:1150ms}
-.bl{font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;text-align:center}
+.body{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
+.essays h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
+.flow{position:relative;list-style:none;margin:0;padding:0}
+.ess:not(:last-child)::after{content:"";position:absolute;left:17px;top:22px;bottom:-22px;border-left:1px solid rgba(230,225,214,0.28)}
+.ess{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:18px;padding:0 0 34px;transition:opacity 240ms}
+.ess:last-child{padding-bottom:0}
+.flow.has .ess{opacity:0.55}
+.flow.has .ess.on{opacity:1}
+.doc{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:36px;height:44px;background:var(--ground)}
+.doc svg{width:26px;height:32px;transition:transform 240ms}
+.ess.on .doc svg{transform:translateY(-2px) scale(1.06)}
+.ess button{display:block;width:100%;text-align:left;background:none;border:none;padding:2px 0 0;cursor:pointer}
+.num{font-size:12px;opacity:0.5;font-variant-numeric:tabular-nums}
+.ess h3{margin:4px 0 8px;font-size:clamp(19px,1.8vw,22px);font-weight:500;letter-spacing:-0.01em;line-height:1.2}
+.ess p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
+.ess button{transform-origin:0 50%;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}
+.ess.on button{transform:scale(1.04)}
+.soon{display:block;margin-top:8px;font-size:11.5px;font-style:italic;opacity:0.5}
+
+.map{position:relative}
+.map h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
+.graph{position:relative;width:100%;aspect-ratio:100/64;container-type:inline-size}
+.note{position:absolute;left:0;bottom:-28px;font-size:11px;font-style:italic;opacity:0.45;z-index:5}
+.gcap{display:none;position:absolute;left:0;right:0;top:-34px;margin:0;text-align:center;font-size:14px;font-weight:500;min-height:1.3em;z-index:5}
+.gl{position:absolute;height:0;transform-origin:0 0;transition:opacity 240ms}
+.node{position:absolute;width:0;height:0;padding:0;background:transparent;border:none;cursor:pointer;z-index:4;transition:opacity 240ms}
+.node .hit{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:36px;height:36px}
+.node .dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;border-radius:50%;transition:box-shadow 200ms}
+.node .lt{position:absolute;top:0;white-space:nowrap;display:flex;flex-direction:column;gap:4px}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(230,225,214,0.28);border-radius:999px;background:rgba(11,13,18,0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(230,225,214,0.7);background:rgba(20,23,30,0.95)}
+
+.how{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
+.how h2{margin:0;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.015em;line-height:1.2}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(11,13,18,0),rgba(11,13,18,0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(230,225,214,0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+.pwrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:18px;align-items:end}
+.br{display:flex;flex-direction:column;align-items:center;gap:10px;padding-right:12px;animation-delay:900ms}
+.bl{font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;text-align:center;white-space:nowrap}
 .brace{position:relative;display:block;width:100%;height:10px;border:1px solid var(--ink);border-bottom:none;border-radius:3px 3px 0 0;opacity:0.55}
 .brace::after{content:"";position:absolute;left:50%;top:-7px;height:6px;border-left:1px solid var(--ink)}
 .b1{grid-row:1;grid-column:1}.b23{grid-row:1;grid-column:2 / span 2}.b4{grid-row:1;grid-column:4}
 .s1{grid-row:2;grid-column:1}.s2{grid-row:2;grid-column:2}.s3{grid-row:2;grid-column:3}.s4{grid-row:2;grid-column:4}
-.pstep::before{content:"";position:absolute;left:4px;top:4px;width:calc(100% + 36px);border-top:1px solid var(--ink);opacity:0.35}
+.pstep{position:relative;display:flex;flex-direction:column;gap:8px;padding-right:12px;align-self:start}
+.pstep::before{content:"";position:absolute;left:4px;top:4px;width:calc(100% + 28px);border-top:1px solid var(--ink);opacity:0.35}
 .pstep.last::before{width:calc(100% - 4px)}
 .pstep.last::after{content:"";position:absolute;right:1px;top:1px;width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg);opacity:0.6}
-.pstep{position:relative;display:flex;flex-direction:column;gap:10px;padding-right:24px;align-self:start}
 .pdot{position:relative;z-index:1;display:block;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--ground);margin-bottom:16px}
-.pn{font-size:11px;letter-spacing:0.08em;opacity:0.5}
-.pstep h3{margin:0;font-size:20px;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
-.pstep p{margin:0;font-size:14.5px;line-height:1.5;opacity:0.65}
-.contact{display:flex;flex-direction:column;align-items:center;gap:44px;margin-top:12px;animation-delay:1400ms}
-.contact p{margin:0;font-size:16px;line-height:1.5}
+.pn{font-size:11px;opacity:0.5}
+.pstep h3{margin:0;font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
+.pstep p{margin:0;font-size:14px;line-height:1.5;opacity:0.65}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
-.draw{transform-origin:0 50%;animation:draw 1100ms cubic-bezier(.2,.7,.2,1) both}
-[hidden]{display:none !important}
 
+@media (max-width:1180px){
+  .body{grid-template-columns:1fr;gap:72px}
+  .essays{max-width:640px}
+  .how{grid-template-columns:1fr;gap:36px;margin-top:96px}
+}
 @media (max-width:760px){
+  .why{grid-template-columns:1fr}
+  .cap{grid-column:1}
   .pwrap{grid-template-columns:minmax(0,1fr) 92px;column-gap:14px;row-gap:28px;align-items:stretch}
   .s1{grid-row:1;grid-column:1}.s2{grid-row:2;grid-column:1}.s3{grid-row:3;grid-column:1}.s4{grid-row:4;grid-column:1}
   .b1{grid-row:1;grid-column:2}.b23{grid-row:2 / span 2;grid-column:2}.b4{grid-row:4;grid-column:2}
   .br{flex-direction:row;align-items:stretch;gap:10px;padding:0}
-  .bl{align-self:center;text-align:left;font-size:9.5px;line-height:1.35;order:2}
+  .bl{align-self:center;text-align:left;font-size:9.5px;line-height:1.35;order:2;white-space:normal}
   .brace{order:1;flex:none;width:8px;height:auto;border:1px solid var(--ink);border-left:none;border-radius:0 3px 3px 0}
   .brace::after{left:auto;right:-7px;top:50%;width:6px;height:0;border-left:none;border-top:1px solid var(--ink)}
   .pstep{border-left:1px solid rgba(230,225,214,0.25);padding:0 0 0 20px}
@@ -88,63 +127,105 @@ button{font-family:inherit}
   .node.c .lt span{font-size:15px !important}
   .node.c .lt{top:16px !important}
   .gcap{display:block}
-  .corner{font-size:9.5px}
+  .map h2{margin-bottom:48px}
+  .top{font-size:9.5px}
+  .top .li{font-size:10px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+  .how{margin-top:72px}
 }
-@media (prefers-reduced-motion:reduce){.rise,.draw{animation:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
 </style>
 </head>
 <body>
-<div class="page">
 
-<div class="corner l"><a href="https://www.linkedin.com/in/samuel-winnall">Samuel Winnall, PhD</a></div>
-<div class="corner r"><a href="https://futureplanetcapital.com">Future Planet Capital</a> · <a href="https://ukinnovationscienceseedfund.co.uk">UKI2S</a></div>
+<div class="top">
+<a class="li" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn →</a>
+<span class="r"><a href="https://futureplanetcapital.com">Future Planet Capital</a> · <a href="https://ukinnovationscienceseedfund.co.uk">UKI2S</a></span>
+</div>
 
-<div class="graph" id="graph" role="group" aria-label="Map of how biology underpins new technology">
+<main class="wrap">
+<h1 class="rise">Biology will underpin the next generation of hardware.</h1>
+
+<section class="why rise" id="why" style="animation-delay:150ms" aria-label="Why now">
+<span class="lab">Why now?</span>
+<p class="big">Biology is <button type="button" class="kw" data-k="efficient">efficient</button>, <button type="button" class="kw" data-k="engineerable">engineerable</button> and <span style="white-space:nowrap"><button type="button" class="kw" data-k="strategic">strategic</button>.</span></p>
+<p class="cap" id="whyCap" aria-live="polite"></p>
+</section>
+
+<div class="body">
+<section class="essays" aria-label="Essays">
+<h2>Essays</h2>
+<ol class="flow" id="flow">
+<li class="ess rise" style="animation-delay:300ms" data-a="0">
+<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
+<button type="button" aria-pressed="false"><span class="num">01</span><h3>Europe’s pricing dilemma</h3><p>US drug-pricing policy forces Europe to choose: dependence on the US, dependence on China, or autonomy.</p><span class="soon">Coming soon</span></button>
+</li>
+<li class="ess rise" style="animation-delay:450ms" data-a="1">
+<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
+<button type="button" aria-pressed="false"><span class="num">02</span><h3>Who will fund UK biotech’s growth?</h3><p>Investment screening in the UK, US and China is narrowing which capital can back growth rounds, and on what terms.</p><span class="soon">Coming soon</span></button>
+</li>
+<li class="ess rise" style="animation-delay:600ms" data-a="2">
+<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
+<button type="button" aria-pressed="false"><span class="num">03</span><h3>Biology as a supply chain</h3><p>UK engineering biology could replace fragile supply chains, but only if capital backs it from seed to scale.</p><span class="soon">Coming soon</span></button>
+</li>
+</ol>
+</section>
+
+<section class="map rise" style="animation-delay:450ms" aria-label="Technology map">
+<h2>Where biology meets hardware</h2>
+<div class="graph" id="graph" role="group" aria-label="Map of how biology underpins new hardware">
 <span class="note">*Non-exhaustive</span>
 <p class="gcap" id="gcap" aria-live="polite"></p>
 </div>
-
-<div class="intro">
-<p class="lead">Biology will underpin the next generation of hardware.</p>
-<button type="button" class="more" id="whyBtn" aria-expanded="false" aria-controls="why" style="margin-top:52px">Why now?<span class="arrow" aria-hidden="true">↓</span></button>
-<div id="whyWrap" hidden>
-<div class="why rise" id="why">
-<p class="big">Biology is <button type="button" class="kw" data-i="0">efficient</button>, <button type="button" class="kw" data-i="1">engineerable</button> and <button type="button" class="kw" data-i="2">strategic</button>.</p>
-<p class="cap" id="whyCap" aria-live="polite"></p>
-</div>
-<button type="button" class="more" id="howBtn" aria-expanded="false" aria-controls="path" style="margin:0 auto">How I support innovation<span class="arrow" aria-hidden="true">↓</span></button>
-</div>
+</section>
 </div>
 
-<section id="path" aria-label="From research to commercialisation" hidden>
-<h2 class="rise">From research to commercialisation</h2>
+
+<section class="how" id="how" aria-labelledby="howT">
+<h2 id="howT">How I support innovation</h2>
 <div class="pwrap">
 <div class="br b1 rise"><span class="bl">I’ve published here</span><span class="brace" aria-hidden="true"></span></div>
 <div class="br b23 rise"><span class="bl">I invest here</span><span class="brace" aria-hidden="true"></span></div>
 <div class="br b4 rise"><span class="bl">I’ve advised pharma here</span><span class="brace" aria-hidden="true"></span></div>
-<div class="pstep s1 rise" style="animation-delay:250ms"><span class="pdot" aria-hidden="true"></span><span class="pn">01</span><h3>Research &amp; spinout</h3><p>University science, IP and a founding team becoming a company.</p></div>
-<div class="pstep s2 rise" style="animation-delay:410ms"><span class="pdot" aria-hidden="true"></span><span class="pn">02</span><h3>Pre-seed</h3><p>Proof the technology works outside the lab.</p></div>
-<div class="pstep s3 rise" style="animation-delay:570ms"><span class="pdot" aria-hidden="true"></span><span class="pn">03</span><h3>Seed</h3><p>Product, team and first pilots.</p></div>
-<div class="pstep s4 last rise" style="animation-delay:730ms"><span class="pdot" aria-hidden="true"></span><span class="pn">04</span><h3>Commercialisation</h3><p>First commercial partners and revenue.</p></div>
-</div>
-<div class="contact rise">
-<button type="button" class="more" id="contactBtn" aria-expanded="false" aria-controls="contact">Building at these intersections?<span class="arrow" aria-hidden="true">↓</span></button>
-<div id="contact" class="rise" hidden><p><a href="https://futureplanetcapital.com/contact-us">Share your pitch here</a></p></div>
+<div class="pstep s1 rise" style="animation-delay:150ms"><span class="pdot" aria-hidden="true"></span><span class="pn">01</span><h3>Research &amp; spinout</h3><p>University science, IP and a founding team becoming a company.</p></div>
+<div class="pstep s2 rise" style="animation-delay:300ms"><span class="pdot" aria-hidden="true"></span><span class="pn">02</span><h3>Pre-seed</h3><p>Proof the technology works outside the lab.</p></div>
+<div class="pstep s3 rise" style="animation-delay:450ms"><span class="pdot" aria-hidden="true"></span><span class="pn">03</span><h3>Seed</h3><p>Product, team and first pilots.</p></div>
+<div class="pstep s4 last rise" style="animation-delay:600ms"><span class="pdot" aria-hidden="true"></span><span class="pn">04</span><h3>Commercialisation</h3><p>First commercial partners and revenue.</p></div>
 </div>
 </section>
+</main>
 
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
 </div>
 
-<script>
-(function () {
-  var INK = '#E6E1D6', GROUND = '#0B0D12', LENS = 1;
 
-  var hubs = [
+<script>
+{
+  const INK = '#E6E1D6', GROUND = '#0B0D12', LENS = 1;
+
+  // which graph nodes each why-now word lights up
+  const WHY = {
+    efficient: { line: 'Many biological processes run at room temperature and power themselves more efficiently than engineered equivalents.',
+      nodes: ['Organoid intelligence', 'Protein qubits', 'Quantum sensing', 'Microbial fuel cells', 'Muscle actuators', 'Neuromorphic chips', 'Mitochondrial energy', 'Artificial photosynthesis'] },
+    engineerable: { line: 'Sequencing, synthesis and gene editing make biological systems designable.',
+      nodes: ['Genetic circuits', 'DNA computing', 'DNA data storage', 'Xenobots', 'Optogenetics', 'Spider silk', 'Bacterial nanowires'] },
+    strategic: { line: 'As geopolitical tension puts supply chains at risk, biomining and bio-based materials offer routes around critical-mineral bottlenecks.',
+      nodes: ['Biomining', 'Rare-earth separation', 'Spider silk', 'Microgravity biomanufacturing', 'Self-healing materials', 'Microbial fuel cells'] }
+  };
+
+  // ---- thesis graph ----
+  const hubs = [
     { id: 'hw', name: 'Biology as hardware', x: 28, y: 22 },
     { id: 'phys', name: 'Physics into biology', x: 70, y: 24 },
     { id: 'bp', name: 'Biology as blueprint', x: 53, y: 50 }
   ];
-  var leaves = [
+  const leaves = [
     ['hw', 'Organoid intelligence', 8, 9], ['hw', 'DNA data storage', 22, 5], ['hw', 'Protein qubits', 37, 8],
     ['hw', 'DNA computing', 6, 17], ['hw', 'Genetic circuits', 14, 24], ['hw', 'Spider silk', 4, 30],
     ['hw', 'Bacterial nanowires', 16, 33], ['hw', 'Xenobots', 3, 40], ['hw', 'Muscle actuators', 26, 39],
@@ -153,174 +234,185 @@ button{font-family:inherit}
     ['phys', 'Focused ultrasound', 90, 18], ['phys', 'Neural interfaces', 91, 30], ['phys', 'Force–gene mapping', 80, 44],
     ['phys', 'Microgravity biomanufacturing', 57, 41], ['phys', 'Organ-on-chip', 91, 52],
     ['bp', 'Octopus-inspired grippers', 12, 61], ['bp', 'Retina-inspired cameras', 26, 53], ['bp', 'Neuromorphic chips', 38, 58],
-    ['bp', 'Gecko-inspired adhesives', 46, 63], ['bp', 'Self-healing materials', 60, 57], ['bp', 'Mitochondrial energy', 76, 59],
+    ['bp', 'Gecko-inspired adhesives', 46, 63], ['bp', 'Self-healing materials', 60, 55], ['bp', 'Mitochondrial energy', 76, 59],
     ['bp', 'Artificial photosynthesis', 68, 62]
-  ].map(function (l, i) { return { id: 'l' + i, hub: l[0], name: l[1], x: l[2], y: l[3] }; });
-  var cross = [['Organoid intelligence', 'Neural interfaces'], ['Organoid intelligence', 'Neuromorphic chips'], ['Microbial fuel cells', 'Artificial photosynthesis'], ['DNA computing', 'DNA data storage']];
-  var C = { id: 'bio', name: 'Biology', x: 48, y: 31 };
+  ].map((l, i) => ({ id: 'l' + i, hub: l[0], name: l[1], x: l[2], y: l[3] }));
+  const cross = [['Organoid intelligence', 'Neural interfaces'], ['Organoid intelligence', 'Neuromorphic chips'], ['Microbial fuel cells', 'Artificial photosynthesis'], ['DNA computing', 'DNA data storage']];
+  const C = { id: 'bio', name: 'Biology', x: 48, y: 31 };
+  const all = [C].concat(hubs, leaves);
+  const hubById = {}; hubs.forEach((h) => { hubById[h.id] = h; });
+  const byName = {}; leaves.forEach((l) => { byName[l.name] = l; });
+  const st = { branch: null, hov: null, pin: null, mx: null, my: null, hl: null };
+  const g = document.getElementById('graph'), gcap = document.getElementById('gcap');
+  const mq = window.matchMedia('(max-width: 760px)');
+  const isMobile = () => mq.matches;
 
-  var all = [C].concat(hubs, leaves);
-  var hubById = {}; hubs.forEach(function (h) { hubById[h.id] = h; });
-  var byName = {}; leaves.forEach(function (l) { byName[l.name] = l; });
-
-  var st = { branch: null, hov: null, pin: null, mx: null, my: null };
-  var g = document.getElementById('graph');
-
-  // lines
-  var gcap = document.getElementById('gcap');
-  var linkDefs = [];
-  hubs.forEach(function (h) { linkDefs.push({ a: C, b: h, kind: 'hub', hub: h.id }); });
-  leaves.forEach(function (l) { linkDefs.push({ a: hubById[l.hub], b: l, kind: 'leaf', leaf: l }); });
-  cross.forEach(function (c) { linkDefs.push({ a: byName[c[0]], b: byName[c[1]], kind: 'cross' }); });
-  linkDefs.forEach(function (d) {
+  const linkDefs = [];
+  hubs.forEach((h) => linkDefs.push({ a: C, b: h, kind: 'hub', hub: h.id }));
+  leaves.forEach((l) => linkDefs.push({ a: hubById[l.hub], b: l, kind: 'leaf', leaf: l }));
+  cross.forEach((c) => linkDefs.push({ a: byName[c[0]], b: byName[c[1]], kind: 'cross' }));
+  linkDefs.forEach((d) => {
     d.el = document.createElement('div');
-    d.el.className = 'gl';
-    d.el.setAttribute('aria-hidden', 'true');
+    d.el.className = 'gl'; d.el.setAttribute('aria-hidden', 'true');
     d.el.style.borderTop = '1px ' + (d.kind === 'cross' ? 'dashed' : 'solid') + ' ' + INK;
     g.appendChild(d.el);
   });
 
-  // nodes
-  all.forEach(function (p) {
-    var isC = p.id === 'bio', isHub = !!hubById[p.id];
-    var b = document.createElement('button');
+  const side = (lt, left) => {
+    lt.style.left = left ? '' : '14px'; lt.style.right = left ? '14px' : '';
+    lt.style.alignItems = left ? 'flex-end' : 'flex-start'; lt.style.textAlign = left ? 'right' : 'left';
+  };
+
+  all.forEach((p) => {
+    const isC = p.id === 'bio', isHub = !!hubById[p.id];
+    const b = document.createElement('button');
     b.type = 'button';
     b.className = 'node' + (!isC && !isHub ? ' leaf' : '') + (isHub ? ' hub' : '') + (isC ? ' c' : '');
     b.setAttribute('aria-label', isC ? 'Biology: show all branches' : p.name);
-    var hit = document.createElement('span'); hit.className = 'hit'; hit.setAttribute('aria-hidden', 'true');
-    var dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
-    var lt = document.createElement('span'); lt.className = 'lt';
-    var tx = document.createElement('span'); tx.textContent = p.name;
-    var size = isC ? 10 : (isHub ? 8 : 5);
+    const hit = document.createElement('span'); hit.className = 'hit'; hit.setAttribute('aria-hidden', 'true');
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
+    const lt = document.createElement('span'); lt.className = 'lt';
+    const tx = document.createElement('span'); tx.textContent = p.name;
+    const size = isC ? 10 : (isHub ? 8 : 5);
     dot.style.width = dot.style.height = size + 'px';
     if (isC) {
-      tx.style.cssText = 'font-weight:500;font-size:max(20px,2.3cqw)';
+      tx.style.cssText = 'font-weight:500;font-size:max(18px,2.3cqw)';
       lt.style.cssText = 'left:0;top:22px;transform:translateX(-50%);align-items:center;text-align:center';
     } else if (isHub) {
-      tx.style.cssText = 'font-size:14px;font-weight:500;letter-spacing:0.01em';
+      tx.style.cssText = 'font-size:13.5px;font-weight:500;letter-spacing:0.01em';
       lt.style.cssText = 'left:14px;transform:translateY(-50%);align-items:flex-start';
     } else {
       tx.style.cssText = 'font-size:11px;letter-spacing:0.03em;text-transform:lowercase';
-      lt.style.cssText = p.x > 82 ? 'right:14px;transform:translateY(-50%);align-items:flex-end;text-align:right' : 'left:14px;transform:translateY(-50%);align-items:flex-start';
+      lt.style.cssText = 'transform:translateY(-50%)';
     }
     lt.appendChild(tx); b.appendChild(hit); b.appendChild(dot); b.appendChild(lt);
-    b.addEventListener('mouseenter', function () { if (st.hov !== p.id) { st.hov = p.id; render(); } });
-    b.addEventListener('focus', function () { if (st.hov !== p.id) { st.hov = p.id; render(); } });
-    b.addEventListener('click', function () {
+    b.addEventListener('mouseenter', () => { if (st.hov !== p.id) { st.hov = p.id; render(); } });
+    b.addEventListener('focus', () => { if (st.hov !== p.id) { st.hov = p.id; render(); } });
+    b.addEventListener('click', () => {
+      clearLinks();
       if (isC) { st.branch = null; st.pin = null; }
       else if (isHub) { st.branch = st.branch === p.id ? null : p.id; st.pin = null; }
       else { st.pin = st.pin === p.id ? null : p.id; }
       render();
     });
-    p.el = b; p.dot = dot; p.tx = tx; p.lt = lt; p.isC = isC; p.isHub = isHub;
+    Object.assign(p, { el: b, dot: dot, tx: tx, lt: lt, isC: isC, isHub: isHub });
     g.appendChild(b);
   });
 
-  var mq = window.matchMedia('(max-width: 760px)');
-  function isMobile() { return mq.matches; }
-  function side(lt, left) {
-    lt.style.left = left ? '' : '14px'; lt.style.right = left ? '14px' : '';
-    lt.style.alignItems = left ? 'flex-end' : 'flex-start'; lt.style.textAlign = left ? 'right' : 'left';
-  }
-
-  function warp(p) {
+  const warp = (p) => {
     if (st.mx === null || !LENS || isMobile()) return { x: p.x, y: p.y, s: 1 };
-    var dx = p.x - st.mx, dy = p.y - st.my, d = Math.sqrt(dx * dx + dy * dy), R = 15;
+    const dx = p.x - st.mx, dy = p.y - st.my, d = Math.sqrt(dx * dx + dy * dy), R = 15;
     if (d >= R) return { x: p.x, y: p.y, s: 1 };
-    var t = 1 - d / R;
+    const t = 1 - d / R;
     return { x: st.mx + dx * (1 + 0.45 * LENS * t), y: st.my + dy * (1 + 0.45 * LENS * t), s: 1 + 0.9 * LENS * t * t };
-  }
+  };
 
   function render() {
-    var pinned = null; leaves.forEach(function (l) { if (l.id === st.pin) pinned = l; });
+    const pinned = leaves.find((l) => l.id === st.pin);
     gcap.textContent = pinned ? pinned.name : '';
-    gcap.style.opacity = pinned ? 1 : 0.4;
-    var W = {};
-    all.forEach(function (p) { W[p.id] = warp(p); });
-    var focus = st.pin || st.hov, branch = st.branch;
-
-    linkDefs.forEach(function (d) {
-      var pa = W[d.a.id], pb = W[d.b.id];
-      var dx = pb.x - pa.x, dy = pb.y - pa.y;
-      var op;
-      if (d.kind === 'hub') op = branch ? (branch === d.hub ? 0.6 : 0.1) : 0.38;
+    const W = {};
+    all.forEach((p) => { W[p.id] = warp(p); });
+    const focus = st.pin || st.hov, branch = st.branch, hl = st.hl;
+    const inHl = (p) => hl && hl.has(p.name);
+    linkDefs.forEach((d) => {
+      const pa = W[d.a.id], pb = W[d.b.id], dx = pb.x - pa.x, dy = pb.y - pa.y;
+      let op;
+      if (hl) op = d.kind === 'leaf' && inHl(d.leaf) ? 0.55 : (d.kind === 'hub' ? 0.2 : 0.05);
+      else if (d.kind === 'hub') op = branch ? (branch === d.hub ? 0.6 : 0.1) : 0.38;
       else if (d.kind === 'leaf') op = d.leaf.id === focus ? 0.7 : (branch ? (branch === d.leaf.hub ? 0.4 : 0.06) : 0.2);
       else op = branch ? 0.05 : 0.14;
-      var s = d.el.style;
+      const s = d.el.style;
       s.left = pa.x.toFixed(2) + 'cqw'; s.top = pa.y.toFixed(2) + 'cqw';
       s.width = Math.sqrt(dx * dx + dy * dy).toFixed(2) + 'cqw';
       s.transform = 'rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)';
       s.opacity = op;
     });
-
-    all.forEach(function (p) {
-      var w = W[p.id], on = focus === p.id;
-      var lit = !branch || p.isC || p.id === branch || p.hub === branch;
-      var s = p.el.style;
+    all.forEach((p) => {
+      const w = W[p.id], on = focus === p.id, lightOn = inHl(p);
+      let lit;
+      if (hl) lit = p.isC || p.isHub || lightOn;
+      else lit = !branch || p.isC || p.id === branch || p.hub === branch;
+      const s = p.el.style;
       s.left = w.x.toFixed(2) + 'cqw'; s.top = w.y.toFixed(2) + 'cqw';
       s.transform = 'scale(' + w.s.toFixed(3) + ')';
-      s.opacity = lit ? (focus && !on && !p.isC && !p.isHub ? 0.55 : 1) : 0.2;
-      s.zIndex = on ? 6 : 4;
+      let op = lit ? 1 : 0.18;
+      if (!hl && lit && focus && !on && !p.isC && !p.isHub) op = 0.55;
+      if (hl && (p.isC || p.isHub)) op = 0.5;
+      s.opacity = op;
+      s.zIndex = on || lightOn ? 6 : 4;
       p.el.setAttribute('aria-pressed', p.isC ? String(!branch) : (p.isHub ? String(branch === p.id) : String(st.pin === p.id)));
-      var ds = p.dot.style;
+      const ds = p.dot.style;
       ds.background = (p.isHub && branch !== p.id) ? GROUND : INK;
       ds.border = p.isHub ? '1px solid ' + INK : 'none';
       ds.boxSizing = 'border-box';
-      ds.boxShadow = p.isC ? '0 0 0 6px ' + GROUND + ', 0 0 0 7px ' + INK : (on ? '0 0 0 4px ' + GROUND + ', 0 0 0 5px ' + INK : 'none');
-      p.tx.style.opacity = (p.isC || p.isHub || on) ? 1 : 0.75;
+      ds.boxShadow = p.isC ? '0 0 0 6px ' + GROUND + ', 0 0 0 7px ' + INK : ((on || lightOn) ? '0 0 0 4px ' + GROUND + ', 0 0 0 5px ' + INK : 'none');
+      p.tx.style.opacity = (p.isC || p.isHub || on || lightOn) ? 1 : 0.75;
       if (!p.isC) side(p.lt, !p.isHub && p.x > 82);
     });
   }
 
-  var raf = 0;
-  g.addEventListener('mousemove', function (e) {
-    var r = g.getBoundingClientRect();
+  let raf = 0;
+  g.addEventListener('mousemove', (e) => {
+    const r = g.getBoundingClientRect();
     if (!r.width) return;
     st.mx = (e.clientX - r.left) / r.width * 100;
     st.my = (e.clientY - r.top) / r.width * 100;
-    if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); });
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
   });
-  g.addEventListener('mouseleave', function () { st.mx = null; st.my = null; st.hov = null; render(); });
+  g.addEventListener('mouseleave', () => { st.mx = null; st.my = null; st.hov = null; render(); });
   if (mq.addEventListener) mq.addEventListener('change', render);
+
+  // ---- essays and why-now light the graph ----
+  const flow = document.getElementById('flow');
+  const ess = Array.from(flow.querySelectorAll('.ess'));
+  const why = document.getElementById('why'), cap = document.getElementById('whyCap');
+  const kws = Array.from(why.querySelectorAll('.kw'));
+  let pinnedEssay = null;
+
+  function showEssay(i) {
+    flow.classList.toggle('has', i !== null);
+    ess.forEach((e, j) => { e.classList.toggle('on', j === i); e.querySelector('button').setAttribute('aria-pressed', String(j === i && pinnedEssay === i)); });
+  }
+  function resetWhy() {
+    why.classList.remove('has'); cap.textContent = '';
+    kws.forEach((k) => { k.classList.remove('on'); k.setAttribute('aria-pressed', 'false'); });
+  }
+  function clearLinks() { resetWhy(); st.hl = null; }
+
+  ess.forEach((e, i) => {
+    e.addEventListener('mouseenter', () => showEssay(i));
+    e.querySelector('button').addEventListener('focus', () => showEssay(i));
+    e.querySelector('button').addEventListener('click', () => { pinnedEssay = pinnedEssay === i ? null : i; showEssay(pinnedEssay); });
+  });
+  flow.addEventListener('mouseleave', () => showEssay(pinnedEssay));
+
+  function pickKw(k) {
+    const i = kws.indexOf(k), key = k.dataset.k;
+    why.classList.add('has');
+    kws.forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', String(j === i)); });
+    cap.textContent = WHY[key].line;
+    st.hl = new Set(WHY[key].nodes); st.branch = null; st.pin = null;
+    render();
+  }
+  kws.forEach((k) => {
+    k.setAttribute('aria-pressed', 'false');
+    ['mouseenter', 'focus', 'click'].forEach((ev) => k.addEventListener(ev, () => pickKw(k)));
+  });
+  why.addEventListener('mouseleave', () => { if (!isMobile()) { resetWhy(); st.hl = null; render(); } });
+
   render();
 
-  // reveals
-  var whyBtn = document.getElementById('whyBtn'), whyWrap = document.getElementById('whyWrap');
-  var howBtn = document.getElementById('howBtn'), path = document.getElementById('path');
-  var contactBtn = document.getElementById('contactBtn'), contact = document.getElementById('contact');
-  function setOpen(btn, el, open) { btn.setAttribute('aria-expanded', String(open)); el.hidden = !open; }
+  // ---- contact menu ----
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
 
-  whyBtn.addEventListener('click', function () {
-    var open = whyWrap.hidden;
-    setOpen(whyBtn, whyWrap, open);
-    if (!open) { setOpen(howBtn, path, false); setOpen(contactBtn, contact, false); }
-  });
-  howBtn.addEventListener('click', function () {
-    var open = path.hidden;
-    setOpen(howBtn, path, open);
-    if (open) path.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else setOpen(contactBtn, contact, false);
-  });
-  contactBtn.addEventListener('click', function () { setOpen(contactBtn, contact, contact.hidden); });
-
-  // why now keywords
-  var lines = [
-    'Many biological processes run at room temperature and power themselves more efficiently than engineered equivalents.',
-    'Sequencing, synthesis and gene editing make biological systems designable.',
-    'Biomining and bio-based materials offer routes around critical-mineral bottlenecks.'
-  ];
-  var why = document.getElementById('why'), cap = document.getElementById('whyCap');
-  var kws = Array.prototype.slice.call(document.querySelectorAll('.kw'));
-  function pickKw(i) {
-    why.classList.add('has');
-    kws.forEach(function (k, j) { k.classList.toggle('on', j === i); k.setAttribute('aria-pressed', String(j === i)); });
-    cap.textContent = lines[i];
-  }
-  kws.forEach(function (k, i) {
-    k.setAttribute('aria-pressed', 'false');
-    ['mouseenter', 'focus', 'click'].forEach(function (ev) { k.addEventListener(ev, function () { pickKw(i); }); });
-  });
-})();
+}
 </script>
 </body>
 </html>
