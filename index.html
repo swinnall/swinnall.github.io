@@ -50,11 +50,15 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 .doc{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:36px;height:44px;background:var(--ground)}
 .doc svg{width:26px;height:32px;transition:transform 240ms}
 .ess.on .doc svg{transform:translateY(-2px) scale(1.06)}
-.ess button{display:block;width:100%;text-align:left;background:none;border:none;padding:2px 0 0;cursor:pointer}
+.ess .eb{display:block;color:var(--ink);width:100%;text-align:left;background:none;border:none;padding:2px 0 0;cursor:pointer}
 .num{font-size:12px;opacity:0.5;font-variant-numeric:tabular-nums}
 .ess h3{margin:4px 0 8px;font-size:clamp(19px,1.8vw,22px);font-weight:500;letter-spacing:-0.01em;line-height:1.2}
 .ess p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
-.ess button{transform-origin:0 50%;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}
+.ess a.eb{border:none}
+.read{display:inline-block;margin-top:10px;font-size:13px;padding-bottom:1px;border-bottom:1px solid rgba(230,225,214,0.45)}
+.read span{display:inline-block;transition:transform 200ms}
+.ess a.eb:hover .read span{transform:translateX(4px)}
+.ess .eb{transform-origin:0 50%;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}
 .ess.on button{transform:scale(1.04)}
 .soon{display:block;margin-top:8px;font-size:11.5px;font-style:italic;opacity:0.5}
 
@@ -159,15 +163,15 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 <ol class="flow" id="flow">
 <li class="ess rise" style="animation-delay:300ms" data-a="0">
 <span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<button type="button" aria-pressed="false"><span class="num">01</span><h3>Europe’s pricing dilemma</h3><p>US drug-pricing policy forces Europe to choose: dependence on the US, dependence on China, or autonomy.</p><span class="soon">Coming soon</span></button>
+<a class="eb" href="essays/europes-pricing-dilemma.html"><span class="num">01</span><h3>Europe’s pricing dilemma</h3><p>US drug-pricing policy forces Europe to choose: dependence on the US, dependence on China, or autonomy.</p><span class="read">Available here <span aria-hidden="true">→</span></span></a>
 </li>
 <li class="ess rise" style="animation-delay:450ms" data-a="1">
 <span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<button type="button" aria-pressed="false"><span class="num">02</span><h3>Who will fund UK biotech’s growth?</h3><p>Investment screening in the UK, US and China is narrowing which capital can back growth rounds, and on what terms.</p><span class="soon">Coming soon</span></button>
+<button type="button" class="eb" aria-pressed="false"><span class="num">02</span><h3>Who will fund UK biotech’s growth?</h3><p>Investment screening in the UK, US and China is narrowing which capital can back growth rounds, and on what terms.</p><span class="soon">Coming soon</span></button>
 </li>
 <li class="ess rise" style="animation-delay:600ms" data-a="2">
 <span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<button type="button" aria-pressed="false"><span class="num">03</span><h3>Biology as a supply chain</h3><p>UK engineering biology could replace fragile supply chains, but only if capital backs it from seed to scale.</p><span class="soon">Coming soon</span></button>
+<button type="button" class="eb" aria-pressed="false"><span class="num">03</span><h3>Biology as a supply chain</h3><p>UK engineering biology could replace fragile supply chains, but only if capital backs it from seed to scale.</p><span class="soon">Coming soon</span></button>
 </li>
 </ol>
 </section>
@@ -371,7 +375,7 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 
   function showEssay(i) {
     flow.classList.toggle('has', i !== null);
-    ess.forEach((e, j) => { e.classList.toggle('on', j === i); e.querySelector('button').setAttribute('aria-pressed', String(j === i && pinnedEssay === i)); });
+    ess.forEach((e, j) => { e.classList.toggle('on', j === i); const eb = e.querySelector('button'); if (eb) eb.setAttribute('aria-pressed', String(j === i && pinnedEssay === i)); });
   }
   function resetWhy() {
     why.classList.remove('has'); cap.textContent = '';
@@ -381,8 +385,8 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 
   ess.forEach((e, i) => {
     e.addEventListener('mouseenter', () => showEssay(i));
-    e.querySelector('button').addEventListener('focus', () => showEssay(i));
-    e.querySelector('button').addEventListener('click', () => { pinnedEssay = pinnedEssay === i ? null : i; showEssay(pinnedEssay); });
+    e.querySelector('.eb').addEventListener('focus', () => showEssay(i));
+    if (e.querySelector('button')) e.querySelector('button').addEventListener('click', () => { pinnedEssay = pinnedEssay === i ? null : i; showEssay(pinnedEssay); });
   });
   flow.addEventListener('mouseleave', () => showEssay(pinnedEssay));
 

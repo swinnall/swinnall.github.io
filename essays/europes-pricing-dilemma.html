@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MFN is an Opportunity for European Healthcare · Samuel Winnall</title>
+<meta name="description" content="How US most-favoured-nation drug pricing forces Europe to choose between US-centricity, reliance on China, or strategic autonomy. An essay by Samuel Winnall, PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#E6E1D6;--ground:#0B0D12;--line:rgba(230,225,214,0.14);--soft:rgba(230,225,214,0.72);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(230,225,214,0.3)}
+a:hover{border-bottom-color:rgba(230,225,214,0.9)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
+
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .back{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
+
+.wrap{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px,env(safe-area-inset-right,0px)) 140px max(4vw,16px,env(safe-area-inset-left,0px))}
+.head{max-width:956px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.6}
+.kick svg{width:18px;height:22px}
+h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spacing:-0.025em;line-height:1.06}
+.meta{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 28px;font-size:14px;color:var(--soft)}
+.meta b{font-weight:500;color:var(--ink)}
+.note{margin:0;font-size:13px;font-style:italic;line-height:1.6;opacity:0.6}
+
+.fig{margin:48px 0}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:56px;margin-top:72px}
+.toc{position:sticky;top:32px;align-self:start;font-size:13px}
+.toc p{margin:0 0 14px;opacity:0.55}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border:none;border-left:1px solid transparent;opacity:0.55;line-height:1.35;transition:opacity 200ms,border-color 200ms}
+.toc a:hover{opacity:0.9}
+.toc a.on{opacity:1;border-left-color:var(--ink)}
+
+article{font-size:17px;line-height:1.7}
+article p{margin:0 0 1.15em;color:rgba(230,225,214,0.86)}
+article section{scroll-margin-top:32px}
+article section + section,article .fig + section{margin-top:0}
+article section + section{margin-top:56px}
+article h2{margin:0 0 20px;font-size:clamp(21px,2vw,25px);font-weight:500;letter-spacing:-0.015em;line-height:1.25}
+article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;font-weight:500}
+.forces{list-style:none;margin:6px 0 1.4em;padding:0;counter-reset:f}
+.forces li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.forces li:last-child{border-bottom:1px solid var(--line)}
+.forces li::before{content:counter(f,decimal-leading-zero);font-size:12px;opacity:0.5;padding-top:4px}
+
+.end{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;font-size:15px}
+.end .home{flex:none}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(230,225,214,0.28);border-radius:999px;background:rgba(11,13,18,0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(230,225,214,0.7);background:rgba(20,23,30,0.95)}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(11,13,18,0),rgba(11,13,18,0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(230,225,214,0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:980px){
+  .body{grid-template-columns:1fr;gap:0;margin-top:48px}
+  .toc{display:none}
+}
+@media (max-width:760px){
+  .top{font-size:9.5px}
+  .top .back{font-size:10px}
+  article{font-size:16.5px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="top">
+<a class="back" href="../">← Home</a>
+</div>
+
+<main class="wrap">
+<header class="head rise">
+<span class="kick"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg>Essay 01 · Europe’s pricing dilemma</span>
+<h1>MFN is an Opportunity for European Healthcare</h1>
+<div class="meta"><span><b>Samuel Winnall, PhD</b></span><span>17 June 2026</span></div>
+</header>
+
+
+<div class="body">
+<nav class="toc" aria-label="Sections">
+<p>Contents</p>
+<ol>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#s1">Scenario 1 · US-centricity</a></li>
+<li><a href="#s2">Scenario 2 · China’s share</a></li>
+<li><a href="#s3">Scenario 3 · European autonomy</a></li>
+<li><a href="#conclusions">Conclusions</a></li>
+</ol>
+</nav>
+
+<article>
+<section id="intro">
+<h2>Introduction</h2>
+<p>MFN pricing pressures are compressing margins and challenging the economic viability of Western pharma manufacturing in Europe, particularly for innovative and high-cost therapies. Indeed, MFN pricing functions both as a direct pricing constraint and as a strategic signal, accelerating portfolio prioritisation, geographic rebalancing, and supply chain reassessment.</p>
+<p>Europe is particularly exposed to MFN pricing as it operates within a cost-sensitive, access-driven pricing environment with high regulatory complexity and fragmented reimbursement systems which can weaken relative incentives for local investment and manufacturing. However, this exposure creates a catalyst to rethink Europe’s role in the global pharma ecosystem, driven by three competing directional forces:</p>
+<ol class="forces">
+<li>Continued US-centricity of global pharma investment and launch sequencing</li>
+<li>China-based manufacturers claim an increasing share of the EU market</li>
+<li>A policy-driven rebalancing toward greater European autonomy.</li>
+</ol>
+<p>In this white paper, we explore scenarios based on the potential outcomes of these competing forces and examine how European markets can adapt to MFN realities to maintain their position as a globally leading market.</p>
+</section>
+
+<figure class="fig">
+<img src="mfn-scenarios.jpg" width="1816" height="1232" alt="Three scenarios for Europe under MFN pricing. Scenario 1, US-centric launch and investment: R&amp;D and manufacturing reallocated toward higher-return regions. Scenario 2, China increases share: affordability and access pressures lead China-based pharma companies to gain share with cost-competitive alternatives. Scenario 3, European autonomy: European markets rebalance, enabling sustained innovation and secure access to medicines. Inaction allows external forces to determine Europe’s position; proactive policy and industry engagement is required for Europe to define it.">
+</figure>
+
+<section id="s1">
+<h2><span class="sl">Scenario 1</span>Global investment and launch priorities increasingly concentrate in the US, with Europe receiving reduced focus across R&amp;D, manufacturing, and access</h2>
+<p>In this first scenario, companies sustain the current US-led global strategies, with launch sequencing, pricing, and capital allocation being anchored to the US market whilst limiting investment in Europe. For example, R&amp;D and manufacturing footprints would be selectively reallocated toward higher-return or policy-supported regions, with parts of Europe deprioritised over time. Europe would effectively become a secondary priority in global allocation decisions, with implications for slower access to innovative medicines and reduced negotiating leverage.</p>
+<p>Furthermore, governments would face persistent challenges in securing timely supply and access, driven by launch delays, selective market entry, and added complexity from the structural disconnect between centralised regulatory approval and fragmented national pricing and reimbursement systems. Indeed, while mechanisms such as the Joint Clinical Assessment (JCA) centralise evidence review and have been successful in decreasing regulatory review timelines (Ojemda was approved in 10 days compared to the 30-day timeline specified under EU HTA regulation), the JCA leaves pricing and access decisions at the national level.</p>
+</section>
+
+<section id="s2">
+<h2><span class="sl">Scenario 2</span>Affordability and access pressures drive greater reliance on China-based manufacturers and partnerships to supply the European market</h2>
+<p>Both continued and increasing US-centricity in global pharma leave gaps in European access and affordability, which creates openings for China-based players to expand presence in the EU market. In this scenario, China-based pharma companies, either directly or through partnerships, gain market share by offering more cost-competitive alternatives. While China is established in providing active pharmaceutical ingredients (APIs), there is evidence of developed capabilities and a gradual shift beyond APIs toward developing branded and innovative products which could begin to compete in European markets.</p>
+<p>However, execution of high-cost therapies at scale remains to be proven and geopolitical and regulatory factors may act as both accelerators and constraints. For example, increasing scrutiny of foreign ownership, data, supply chain resilience, and regulatory standards could slow integration of Chinese products into Europe even as economic pressures encourage selective collaboration.</p>
+<p>Despite ongoing uncertainty, early signs of engagement with China are emerging, with European stakeholders such as British Prime Minister Keir Starmer, who visited China in January 2026 to discuss trade and investments, and companies such as AstraZeneca, which announced a $15B investment in China through 2030 to expand medicines manufacturing and R&amp;D, indicating a potential diversification of partnerships beyond the US. Indeed, China’s pharmaceutical sector is actively seeking to commercialise its growing pipeline in global markets, with Asian out-licensing deals constituting ~25% of the global total in 2024, and those originating in China generating $800M in upfront payments in 2024, up from under $100M in 2020. European multinationals are increasingly serving as the acquirers of these rights, illustrated by AstraZeneca, Novartis, Merck KGaA and Sanofi all structuring major licensing deals with Chinese companies in 2025. With limited domestic reimbursement constraining Chinese market returns, and the US presenting growing geopolitical friction, the EU represents a natural expansion target.</p>
+<p>Over time, Europe risks increasing strategic dependency, with reduced influence over innovation pathways, supply chain resilience, and a long-term manufacturing base.</p>
+</section>
+
+<section id="s3">
+<h2><span class="sl">Scenario 3</span>Through coordinated policy and industry action, European markets rebalance and strengthen strategic autonomy, enabling sustained innovation and secure access to medicines</h2>
+<p>Differences in healthcare system design have historically underpinned pricing variation, with the US rewarding innovation through higher prices and rapid uptake, Europe prioritising affordability and access through tighter price controls, and China operating at structurally lower cost levels. While Europe sits between US and China pricing models, it needs to move closer to the centre of global benchmarks to counter Scenarios 1 and 2 and remain competitive.</p>
+<p>Indeed, to strengthen Europe’s strategic autonomy, European stakeholders should align to reinforce the value of healthcare innovation and the strategic importance of maintaining a strong regional pharma base. Similarly to how defence spending has been anchored across European markets to a defined share of GDP to ensure stability and independence, allocating a percentage of GDP to innovative medicines could provide a coordinated and sustainable foundation to support investment, access, and long-term healthcare resilience. The concept is gaining traction; for example, Pfizer’s CEO invoked the NATO spending analogy at the Goldman Sachs Healthcare Conference in June 2025, noting that the U.S. spends ~0.8% of GDP on innovative medicines compared to 0.3% in the UK, 0.4% in Germany, and 0.5% in Italy and Spain. Since then, the UK committed to doubling spending on innovative medicines as a proportion of GDP, from 0.3% to 0.6% over the next 10 years, as part of the deal to secure 0% tariffs on pharmaceutical exports to the US.</p>
+<p>More specifically, pharma companies and industry bodies should increase coordinated advocacy, linking investment in Europe to broader outcomes such as health system sustainability, economic contribution, and productivity gains. Additionally, local manufacturing, R&amp;D, and innovation should be actively incentivised through targeted national and EU-level policies (e.g. funding mechanisms, regulatory flexibility, and common industrial strategy).</p>
+<p>If successful, coordinated EU and Member State policy frameworks would emerge, reducing fragmentation and enabling more predictable access and investment environments. Then, pricing and access systems could evolve to better reward innovation and speed of access, potentially including modest increases in net price levels, as seen in the UK’s commitment to increase the net price paid on new medicines by 25%, or improved commercial conditions to sustain investment.</p>
+<p>Illustrative signals of a successful onshoring of pharma capabilities could include expanded public-private partnerships, faster adoption pathways, and companies increasing European footprint commitments in exchange for improved access conditions. Long term, Europe would have strengthened its position as a self-sustaining innovation and manufacturing hub, with reduced external dependency and improved access to innovative medicines.</p>
+</section>
+
+<section id="conclusions">
+<h2>Conclusions</h2>
+<p>Europe and biopharma have a window to rebalance their relationship and enable a more predictable, mutually beneficial, and sustainable investment in healthcare and innovation. In the absence of coordinated action, Europe risks defaulting to Scenarios 1 or 2 and would cede control over investment, access and supply dynamics. Proactive policy and industry engagement is required to shape and realise Scenario 3, and develop a more resilient, innovation-driven, and strategically autonomous European healthcare ecosystem.</p>
+</section>
+
+<div class="end">
+<div class="fine">
+<p class="note">Originally published with <a href="https://eradigm.com/mfn-is-an-opportunity-for-european-healthcare/">Eradigm</a>.</p>
+<p class="note">The views expressed here are my own and do not represent those of my employer.</p>
+</div>
+<a class="home" href="../">← Home</a>
+</div>
+</article>
+</div>
+</main>
+
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
+</div>
+
+<script>
+{
+  // reading progress and current section
+  const bar = document.getElementById('bar');
+  const art = document.querySelector('article');
+  const secs = Array.from(art.querySelectorAll('section'));
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height - vh * 0.3)));
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // contact menu
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+</body>
+</html>
