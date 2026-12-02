@@ -560,7 +560,14 @@ body{transition:background-color 300ms,color 300ms}
     me.setAttribute('aria-expanded', String(open));
     if (open) { doBlink(); bclose.focus({ preventScroll: true }); bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   }
-  me.addEventListener('click', () => setOpen(bubble.hidden));
+  me.addEventListener('click', () => setOpen(matchMedia('(hover: hover) and (pointer: fine)').matches ? true : bubble.hidden));
+  // open on hover where a mouse is available; stay open while over the avatar or the bubble
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let t = 0;
+    const show = () => { clearTimeout(t); if (bubble.hidden) { bubble.hidden = false; me.setAttribute('aria-expanded', 'true'); doBlink(); } };
+    const hide = () => { clearTimeout(t); t = setTimeout(() => { bubble.hidden = true; me.setAttribute('aria-expanded', 'false'); }, 220); };
+    [me, bubble].forEach((el) => { el.addEventListener('mouseenter', show); el.addEventListener('mouseleave', hide); });
+  }
   bclose.addEventListener('click', () => { setOpen(false); me.focus(); });
   document.addEventListener('click', (e) => { if (!bubble.hidden && !bubble.contains(e.target) && !me.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bubble.hidden) { setOpen(false); me.focus(); } });
