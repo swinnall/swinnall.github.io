@@ -216,8 +216,8 @@ body{transition:background-color 300ms,color 300ms}
 .ev a{position:absolute;left:0;top:0;transform:translateX(calc(-50% + var(--dx,0px)));display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--ink);background:var(--ground);color:var(--ink);white-space:nowrap;font:12px/1.2 var(--mono);letter-spacing:0.02em;z-index:1;transition:background-color 160ms,color 160ms}
 .ev .mk{width:7px;height:7px;flex:none;background:var(--ink)}
 .ev .tt,.ev time,.ev .go{display:none}
-.ev a:hover,.ev a:focus-visible,.ev a.on{z-index:3;background:var(--ink);color:var(--ground);border-bottom-color:var(--ink)}
-.ev a:hover .mk,.ev a:focus-visible .mk,.ev a.on .mk{background:var(--ground)}
+.ev a:hover,.ev a:focus-visible{z-index:3;background:var(--ink);color:var(--ground);border-bottom-color:var(--ink)}
+.ev a:hover .mk,.ev a:focus-visible .mk{background:var(--ground)}
 .axis{position:relative;height:30px;border-top:1px solid rgba(var(--ir),0.5)}
 .axis span{position:absolute;left:calc(var(--x) * 1%);top:0;padding-top:8px;font:10.5px var(--mono);letter-spacing:0.04em;opacity:0.55;transform:translateX(-50%);white-space:nowrap}
 .axis span::before{content:"";position:absolute;left:50%;top:0;height:5px;border-left:1px solid rgba(var(--ir),0.5)}
