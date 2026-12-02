@@ -161,6 +161,8 @@ body{transition:background-color 300ms,color 300ms}
 .me:hover{transform:translateY(-3px)}
 .me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
+@keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-8deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+.me canvas.shake{animation:jiggle 600ms ease-in-out}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;line-height:1.4;z-index:40;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .bubble::before{content:"";position:absolute;left:calc(50% - 9px - var(--shift,0px));bottom:-10px;width:18px;height:18px;box-sizing:border-box;background:var(--ground);border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -644,7 +646,16 @@ body{transition:background-color 300ms,color 300ms}
   }
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const doBlink = () => { blink = true; draw(); setTimeout(() => { blink = false; draw(); }, 140); };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) doBlink(); }, 4200);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (!document.hidden) doBlink(); }, 4200);
+    // every so often, a little wiggle to invite a click
+    const shake = () => {
+      if (!document.hidden && bubble.hidden && !me.matches(':hover')) { cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake'); }
+      setTimeout(shake, 7000 + Math.random() * 5000);
+    };
+    cv.addEventListener('animationend', () => cv.classList.remove('shake'));
+    setTimeout(shake, 3500);
+  }
   window.addEventListener('resize', draw);
 
   const bclose = document.getElementById('bclose');
