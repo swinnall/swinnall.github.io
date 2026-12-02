@@ -9,7 +9,7 @@
 <link rel="shortcut icon" href="/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>if('scrollRestoration' in history&&!location.hash)history.scrollRestoration='manual';try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="description" content="Samuel Winnall, PhD (Future Planet Capital, UKI2S): essays on biotech, capital and geopolitics, linked to an investment thesis on biology as hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,6 +177,13 @@ body{transition:background-color 300ms,color 300ms}
   .pwrap.sliding .pstep:not(.hot) > *{opacity:0.35}
   .pwrap .pstep.hot h3{font-weight:600}
 }
+@media (max-width:760px){
+  .pwrap .bl,.pwrap .brace,.pwrap .pstep > *,.pwrap .pdot{transition:opacity 300ms,transform 300ms,box-shadow 300ms}
+  .pwrap.sliding .br:not(.hot) .bl,.pwrap.sliding .br:not(.hot) .brace{opacity:0.3}
+  .pwrap .br.hot .bl{font-weight:700}
+  .pwrap.sliding .pstep:not(.hot) > *:not(.pdot){opacity:0.4}
+  .pwrap .pstep.hot .pdot{transform:scale(1.35);box-shadow:0 0 0 4px var(--ground),0 0 0 5px var(--ink)}
+}
 .me{display:flex;flex-direction:column;align-items:center;gap:6px;width:44px;padding:0;border:none;background:none;cursor:pointer;line-height:0;transition:transform 200ms}
 .me:hover{transform:translateY(-3px)}
 .me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
@@ -286,7 +293,8 @@ body{transition:background-color 300ms,color 300ms}
   .map h2{margin-bottom:48px}
   .top{font-size:9.5px}
   .top .li{font-size:10px}
-  .fab{left:16px;right:16px;align-items:stretch}
+  .wrap{padding-bottom:40px}
+  .fab{position:relative;left:auto;right:auto;bottom:auto;margin:0 16px max(24px,env(safe-area-inset-bottom,0px));align-items:stretch}
   .cmenu{align-items:center;padding:0}
   .how{margin-top:40px}
 }
@@ -619,6 +627,14 @@ body{transition:background-color 300ms,color 300ms}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const graphEl = document.getElementById('graph');
   let ki = 0, kt = 0, overWhy = false, overGraph = false, quietUntil = 0;
+  const sizeCap = () => {
+    const keep = cap.textContent; let h = 0;
+    cap.style.minHeight = '0px';
+    Object.values(WHY).forEach((w) => { cap.textContent = w.line; h = Math.max(h, cap.offsetHeight); });
+    cap.textContent = keep; cap.style.minHeight = h + 'px';
+  };
+  sizeCap(); window.addEventListener('resize', sizeCap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeCap);
   const swapCap = () => { cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); };
   const step = () => {
     clearTimeout(kt);
@@ -735,6 +751,16 @@ body{transition:background-color 300ms,color 300ms}
     brs.forEach((br, k) => br.classList.toggle('hot', hot && k === stepBracket[i]));
     steps.forEach((st, k) => st.classList.toggle('hot', hot && k === i));
   }
+  // phones have no hover: step through the four stages on their own, pausing briefly after a tap
+  let mi = 0, mQuiet = 0;
+  setInterval(() => {
+    if (wide.matches || document.hidden || !bubble.hidden || Date.now() < mQuiet || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    pwrap.classList.add('sliding');
+    brs.forEach((br, k) => br.classList.toggle('hot', k === stepBracket[mi]));
+    steps.forEach((st, k) => st.classList.toggle('hot', k === mi));
+    mi = (mi + 1) % steps.length;
+  }, 2600);
+  steps.forEach((st, k) => st.addEventListener('click', () => { if (wide.matches) return; mQuiet = Date.now() + 8000; mi = k; pwrap.classList.add('sliding'); brs.forEach((br, j) => br.classList.toggle('hot', j === stepBracket[k])); steps.forEach((x, j) => x.classList.toggle('hot', j === k)); }));
   function stepAt(x) {
     let i = 0;
     steps.forEach((st, k) => { if (x >= st.offsetLeft - 20) i = k; });
@@ -795,7 +821,8 @@ body{transition:background-color 300ms,color 300ms}
   const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 760px)');
   const reel = track.querySelector('.reel'), seg = reel.querySelector('.seg');
   links.forEach((a, i) => { a.dataset.i = i; });
-  let last = 0, userUntil = 0, hover = false;
+  let last = 0, userUntil = 0, hover = false, pos = 1;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const setup = () => {
     reel.querySelectorAll('.seg.copy').forEach((c) => c.remove());
     const segw = narrow.matches ? 900 : Math.max(900, track.clientWidth);
@@ -816,19 +843,21 @@ body{transition:background-color 300ms,color 300ms}
     if (best) show(links[+best.dataset.i]);
   };
   reel.addEventListener('mouseover', (e) => { const a = e.target.closest('.ev a'); if (a) show(links[+a.dataset.i]); });
-  const wrap = () => { const w = seg.offsetWidth; if (track.scrollLeft >= w) track.scrollLeft -= w; else if (track.scrollLeft <= 0) track.scrollLeft += w; };
+  const wrap = () => { const w = seg.offsetWidth; if (track.scrollLeft >= w) track.scrollLeft -= w; else if (track.scrollLeft <= 0) track.scrollLeft += w; pos = track.scrollLeft; };
   const tick = (t) => {
     requestAnimationFrame(tick);
     const dt = last ? Math.min(64, t - last) : 16; last = t;
     if (still.matches || hover || t < userUntil) return;
-    track.scrollLeft += dt * (narrow.matches ? 0.035 : 0.045);
-    wrap(); nearestCentre();
+    pos += dt * (narrow.matches ? 0.03 : 0.045);
+    const w = seg.offsetWidth; if (pos >= w) pos -= w;
+    track.scrollLeft = Math.round(pos);
+    nearestCentre();
   };
-  track.addEventListener('mouseenter', () => { hover = true; });
+  track.addEventListener('mouseenter', () => { if (fine.matches) hover = true; });
   track.addEventListener('mouseleave', () => { hover = false; });
   ['touchstart', 'wheel'].forEach((ev) => track.addEventListener(ev, () => { userUntil = performance.now() + 4000; }, { passive: true }));
   track.addEventListener('scroll', () => { if (performance.now() < userUntil) { wrap(); nearestCentre(); } }, { passive: true });
-  track.scrollLeft = 1;
+  track.scrollLeft = 1; pos = 1;
   requestAnimationFrame(tick);
 }
 </script>
