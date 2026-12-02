@@ -143,25 +143,28 @@ body{transition:background-color 300ms,color 300ms}
 @media (min-width:761px){
   .pwrap{position:relative}
   .br{position:static}
-  .about{position:absolute;left:0;top:0;z-index:4;transform:translateX(var(--x,0px));transition:transform 160ms cubic-bezier(.2,.7,.2,1)}
+  .about{position:absolute;left:0;top:0;z-index:4;transform:translateX(var(--x,0px));transition:transform 320ms cubic-bezier(.3,.9,.3,1)}
   .me{box-shadow:0 0 0 5px var(--ground)}
   .pwrap .bl,.pwrap .brace,.pwrap .pstep > *{transition:opacity 200ms}
   .pwrap.sliding .br:not(.hot) .bl,.pwrap.sliding .br:not(.hot) .brace{opacity:0.3}
   .pwrap .br.hot .bl{opacity:1;font-weight:700}
   .pwrap .br.hot .brace{opacity:1}
   .pwrap.sliding .pstep:not(.hot) > *{opacity:0.35}
+  .pwrap .pstep.hot h3{font-weight:600}
 }
 .me{display:flex;flex-direction:column;align-items:center;gap:6px;width:44px;padding:0;border:none;background:none;cursor:pointer;line-height:0;transition:transform 200ms}
 .me:hover{transform:translateY(-3px)}
 .me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
-.bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;z-index:15;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;line-height:1.4;z-index:40;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .bubble::before,.bubble::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink)}
 .bubble::before{left:calc(50% + 4px - var(--shift,0px));bottom:-10px;box-shadow:-8px 8px 0 var(--ink),-16px 16px 0 var(--ink)}
 .bubble::after{left:calc(50% - 12px - var(--shift,0px));bottom:-2px;width:24px;height:8px;background:var(--ground)}
 .bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px}
-.bhead .hi{display:flex;flex-direction:column;gap:6px}
+.bhead .hi{display:flex;flex-direction:column;gap:8px}
+.bhead h3{line-height:1.15}
+@media (min-width:761px){.bhead{padding:24px 28px 26px}.bhead .hi{gap:10px}}
 .bhead .sum{font-size:15.5px;line-height:1.5;color:var(--soft)}
 .bhead h3{margin:0;font-size:clamp(20px,2vw,24px);font-weight:500;letter-spacing:-0.01em}
 .bclose{flex:none;margin:-6px -10px 0 0;width:36px;height:36px;border:none;background:none;cursor:pointer;font-size:20px;line-height:1;opacity:0.7}
@@ -180,7 +183,7 @@ body{transition:background-color 300ms,color 300ms}
 .bfoot{padding:14px 24px 22px;border-top:1px solid var(--line);font:12px var(--mono);letter-spacing:0.02em}
 .cv .pub{display:inline-block;margin-top:6px;font:12px/1.6 var(--mono);letter-spacing:0.02em;color:var(--ink)}
 
-@media (max-width:760px){.bubble{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top,0px));bottom:auto;margin:0;width:auto;max-height:calc(100vh - 110px);overflow-y:auto;transform-origin:50% 0}.me{width:40px}
+@media (max-width:760px){body.about-open .fab{opacity:0;pointer-events:none}.bubble{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top,0px));bottom:auto;margin:0;width:auto;max-height:calc(100vh - 32px);overflow-y:auto;transform-origin:50% 0}.me{width:40px}
   .bubble::before,.bubble::after{display:none}}
 @media (max-width:760px){.bhead{padding:16px 18px}.cv{padding:6px 18px 4px}.cv li{grid-template-columns:22px minmax(0,1fr);padding:12px 0}.cv li::before{grid-column:1;justify-self:start}.cv li:not(:last-child)::after{left:4px;top:26px;bottom:-17px}.cv .lb{grid-column:2;text-align:left;padding:0}.cv .ct{grid-column:2;grid-row:2;margin-top:4px}.bfoot{padding:12px 18px 18px}}
 
@@ -573,8 +576,7 @@ body{transition:background-color 300ms,color 300ms}
   const brs = Array.from(pwrap.querySelectorAll('.br')), steps = Array.from(pwrap.querySelectorAll('.pstep'));
   const zoneSteps = [[0], [1, 2], [3]];
   const wide = matchMedia('(min-width: 761px)');
-  let home = 0, sliding = false;
-  const local = (r) => { const p = pwrap.getBoundingClientRect(); return { l: r.left - p.left, r: r.right - p.left, t: r.top - p.top, b: r.bottom - p.top, w: p.width }; };
+    const local = (r) => { const p = pwrap.getBoundingClientRect(); return { l: r.left - p.left, r: r.right - p.left, t: r.top - p.top, b: r.bottom - p.top, w: p.width }; };
   function layout() {
     // the bracket animates in with a transform, which would trap an absolutely positioned child, so the avatar lives on the timeline itself on wide screens
     const host = wide.matches ? pwrap : document.querySelector('.howl');
@@ -582,24 +584,31 @@ body{transition:background-color 300ms,color 300ms}
     if (!wide.matches) { about.style.removeProperty('--x'); about.style.removeProperty('top'); return; }
     const dot = steps[0].querySelector('.pdot');
     about.style.top = (steps[0].offsetTop + dot.offsetTop + dot.offsetHeight / 2 - me.offsetWidth / 2) + 'px';
-    const b = local(brs[1].getBoundingClientRect()); home = (b.l + b.r - 12) / 2;
-    moveTo(home, false);
+    stops = steps.map((st) => { const d = st.querySelector('.pdot'); return st.offsetLeft + d.offsetLeft + d.offsetWidth / 2; });
+    moveTo(1, false);
   }
-  function moveTo(x, hot) {
-    const w = pwrap.getBoundingClientRect().width, h = me.offsetWidth / 2;
-    x = Math.max(h, Math.min(w - h, x));
-    about.style.setProperty('--x', (x - h) + 'px');
-    let zone = -1;
-    if (hot) {
-      let best = 1e9;
-      brs.forEach((br, i) => { const r = local(br.getBoundingClientRect()); const dd = x < r.l ? r.l - x : x > r.r ? x - r.r : 0; if (dd < best) { best = dd; zone = i; } });
-    }
+  // the avatar jumps between the four stage dots; the stage under the pointer and its bracket light up
+  let stops = [], cur = -1;
+  const stepBracket = [0, 1, 1, 2];
+  function moveTo(i, hot) {
+    if (!stops.length) return;
+    about.style.setProperty('--x', (stops[i] - me.offsetWidth / 2) + 'px');
+    cur = hot ? i : -1;
     pwrap.classList.toggle('sliding', hot);
-    brs.forEach((br, i) => br.classList.toggle('hot', i === zone));
-    steps.forEach((st, i) => st.classList.toggle('hot', zone >= 0 && zoneSteps[zone].includes(i)));
+    brs.forEach((br, k) => br.classList.toggle('hot', hot && k === stepBracket[i]));
+    steps.forEach((st, k) => st.classList.toggle('hot', hot && k === i));
   }
-  pwrap.addEventListener('mousemove', (e) => { if (!wide.matches || !bubble.hidden) return; moveTo(e.clientX - pwrap.getBoundingClientRect().left, true); });
-  pwrap.addEventListener('mouseleave', () => { if (!wide.matches || !bubble.hidden) return; moveTo(home, false); });
+  function stepAt(x) {
+    let i = 0;
+    steps.forEach((st, k) => { if (x >= st.offsetLeft - 20) i = k; });
+    return i;
+  }
+  pwrap.addEventListener('mousemove', (e) => {
+    if (!wide.matches || !bubble.hidden) return;
+    const i = stepAt(e.clientX - pwrap.getBoundingClientRect().left);
+    if (i !== cur) moveTo(i, true);
+  });
+  pwrap.addEventListener('mouseleave', () => { if (!wide.matches || !bubble.hidden) return; moveTo(1, false); });
   window.addEventListener('resize', layout);
   if (wide.addEventListener) wide.addEventListener('change', layout);
   // keep the open bubble inside the viewport, with its tail still pointing at the avatar
@@ -614,7 +623,8 @@ body{transition:background-color 300ms,color 300ms}
   function setOpen(open) {
     place();
     bubble.hidden = !open;
-    if (open) fit(); else moveTo(home, false);
+    document.body.classList.toggle('about-open', open);
+    if (open) fit(); else moveTo(1, false);
     me.setAttribute('aria-expanded', String(open));
     if (open) { doBlink(); bclose.focus({ preventScroll: true }); bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   }
