@@ -44,12 +44,32 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 .kw{display:inline;padding:0 0 2px;margin:0;background:transparent;border:none;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;border-bottom:1px solid rgba(var(--ir),0.35);transition:border-color 200ms,opacity 200ms}
 .why.has .kw{opacity:0.5}
 .why.has .kw.on{opacity:1;border-bottom-color:var(--ink)}
+.kw{position:relative}
+.kw::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.why.auto .kw.on::after{animation:kwfill var(--kwdur,5s) linear forwards}
+@keyframes kwfill{to{transform:scaleX(1)}}
+.why.auto .kw.on{border-bottom-color:rgba(var(--ir),0.35)}
+.cap.swap{animation:capin 420ms cubic-bezier(.2,.7,.2,1)}
+@keyframes capin{from{opacity:0;transform:translateY(4px)}to{opacity:.75;transform:none}}
 .cap{grid-column:2;margin:0;min-height:1.6em;font-size:15px;font-style:italic;line-height:1.55;opacity:0.75}
 
 .body{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
 .essays h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
 .flow{position:relative;list-style:none;margin:0;padding:0}
-.ess:not(:last-child)::after{content:"";position:absolute;left:17px;top:22px;bottom:-22px;border-left:1px solid rgba(var(--ir),0.28)}
+.ess:not(:last-child)::after{content:"";position:absolute;left:17px;top:22px;bottom:-22px;border-left:1px solid rgba(var(--ir),0.28);transform-origin:50% 0;transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
+.flow.ink .ess:not(:last-child)::after{transform:scaleY(0)}
+.flow.ink.drawn .ess:not(:last-child)::after{transform:none}
+.flow.ink.drawn .ess:nth-child(1)::after{transition-delay:500ms}.flow.ink.drawn .ess:nth-child(2)::after{transition-delay:1300ms}
+.doc svg path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.4,.1,.2,1)}
+.flow.ink .doc svg path{stroke-dashoffset:1}
+.flow.ink.drawn .doc svg path{stroke-dashoffset:0}
+.flow.ink.drawn .ess:nth-child(2) .doc svg path{transition-delay:800ms}.flow.ink.drawn .ess:nth-child(3) .doc svg path{transition-delay:1600ms}
+.doc svg path + path + path{transition-duration:700ms}
+.doc{transition:transform 300ms cubic-bezier(.2,.7,.2,1)}
+.ess.on .doc{transform:rotate(-4deg)}
+.ess.on .doc svg path + path{animation:fold 600ms ease-in-out}
+@keyframes fold{50%{transform:translate(-1px,1px)}}
+@media (prefers-reduced-motion:reduce){.flow.ink .ess::after,.flow.ink .doc svg path{transform:none!important;stroke-dashoffset:0!important;transition:none}.why.auto .kw.on::after{animation:none}}
 .ess{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:18px;padding:0 0 34px;transition:opacity 240ms}
 .ess:last-child{padding-bottom:0}
 .flow.has .ess{opacity:0.55}
@@ -570,6 +590,12 @@ body{transition:background-color 300ms,color 300ms}
   }
   function clearLinks() { resetWhy(); st.hl = null; }
 
+  if ('IntersectionObserver' in window) {
+    flow.querySelectorAll('.doc svg path').forEach((p) => p.setAttribute('pathLength', '1'));
+    flow.classList.add('ink');
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { flow.classList.add('drawn'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(flow);
+  }
   ess.forEach((e, i) => {
     e.addEventListener('mouseenter', () => showEssay(i));
     e.querySelector('.eb').addEventListener('focus', () => showEssay(i));
@@ -581,7 +607,7 @@ body{transition:background-color 300ms,color 300ms}
     const i = kws.indexOf(k), key = k.dataset.k;
     why.classList.add('has');
     kws.forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', String(j === i)); });
-    cap.textContent = WHY[key].line;
+    if (cap.textContent !== WHY[key].line) { cap.textContent = WHY[key].line; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
     st.hl = new Set(WHY[key].nodes); st.branch = null; st.pin = null;
     render();
   }
@@ -589,7 +615,26 @@ body{transition:background-color 300ms,color 300ms}
     k.setAttribute('aria-pressed', 'false');
     ['mouseenter', 'focus', 'click'].forEach((ev) => k.addEventListener(ev, () => pickKw(k)));
   });
-  why.addEventListener('mouseleave', () => { if (!isMobile()) { resetWhy(); st.hl = null; render(); } });
+  // cycle through the why-now words every 5s; pointing at the words or the graph freezes it
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const graphEl = document.getElementById('graph');
+  let ki = 0, kt = 0, overWhy = false, overGraph = false, quietUntil = 0;
+  const swapCap = () => { cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); };
+  const step = () => {
+    clearTimeout(kt);
+    kt = setTimeout(step, 5000);
+    if (overWhy || overGraph || document.hidden || Date.now() < quietUntil || st.pin || st.branch || pinnedEssay !== null) return;
+    why.classList.add('auto');
+    pickKw(kws[ki]); swapCap();
+    ki = (ki + 1) % kws.length;
+  };
+  why.addEventListener('mouseenter', () => { overWhy = true; why.classList.remove('auto'); });
+  why.addEventListener('mouseleave', () => { overWhy = false; if (!isMobile()) { ki = (kws.findIndex((k) => k.classList.contains('on')) + 1) % kws.length; } step(); });
+  graphEl.addEventListener('mouseenter', () => { overGraph = true; why.classList.remove('auto'); });
+  graphEl.addEventListener('mouseleave', () => { overGraph = false; });
+  graphEl.addEventListener('click', () => { quietUntil = Date.now() + 15000; why.classList.remove('auto'); });
+  kws.forEach((k, i) => k.addEventListener('click', () => { ki = (i + 1) % kws.length; quietUntil = Date.now() + 10000; why.classList.remove('auto'); }));
+  if (!still) { setTimeout(step, 1200); } else { pickKw(kws[0]); }
 
   render();
 
