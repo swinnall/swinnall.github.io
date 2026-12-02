@@ -601,7 +601,7 @@ body{transition:background-color 300ms,color 300ms}
   if ('IntersectionObserver' in window) {
     flow.querySelectorAll('.doc svg path').forEach((p) => p.setAttribute('pathLength', '1'));
     flow.classList.add('ink');
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { flow.classList.add('drawn'); io.disconnect(); } }, { threshold: 0.35 });
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) flow.classList.add('drawn'); else if (e.boundingClientRect.top > 0) flow.classList.remove('drawn'); }); }, { threshold: 0.25 });
     io.observe(flow);
   }
   ess.forEach((e, i) => {
@@ -712,7 +712,7 @@ body{transition:background-color 300ms,color 300ms}
     // every so often, a little wiggle to invite a click
     const shake = () => {
       if (!document.hidden && bubble.hidden && !me.matches(':hover')) { cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake'); }
-      setTimeout(shake, 7000 + Math.random() * 5000);
+      setTimeout(shake, 5500 + Math.random() * 5000);
     };
     cv.addEventListener('animationend', () => cv.classList.remove('shake'));
     setTimeout(shake, 3500);
@@ -815,6 +815,16 @@ body{transition:background-color 300ms,color 300ms}
     cap.replaceChildren(tm, document.createTextNode(a.querySelector('.tt').textContent));
   };
   links.forEach((a) => a.addEventListener('focus', () => show(a)));
+  const sizeTcap = () => {
+    const keep = Array.from(cap.childNodes).map((n) => n.cloneNode(true)); let h = 0;
+    cap.style.minHeight = '0px';
+    links.forEach((a) => {
+      const tm = document.createElement('time'); tm.textContent = a.querySelector('time').textContent;
+      cap.replaceChildren(tm, document.createTextNode(a.querySelector('.tt').textContent));
+      h = Math.max(h, cap.offsetHeight);
+    });
+    cap.replaceChildren(...keep); cap.style.minHeight = h + 'px';
+  };
   show(links[0]);
 
   // the year scrolls continuously to the right and loops; pointing at it (or touching it) pauses the motion
@@ -834,8 +844,9 @@ body{transition:background-color 300ms,color 300ms}
       reel.appendChild(c);
     }
   };
-  setup();
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setup, 150); });
+  setup(); sizeTcap();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTcap);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { setup(); sizeTcap(); }, 150); });
   const nearestCentre = () => {
     const r = track.getBoundingClientRect(), c = r.left + r.width / 2;
     let best = null, d = 1e9;
