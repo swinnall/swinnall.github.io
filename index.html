@@ -585,14 +585,15 @@ body{transition:background-color 300ms,color 300ms}
     const dot = steps[0].querySelector('.pdot');
     about.style.top = (steps[0].offsetTop + dot.offsetTop + dot.offsetHeight / 2 - me.offsetWidth / 2) + 'px';
     stops = steps.map((st) => { const d = st.querySelector('.pdot'); return st.offsetLeft + d.offsetLeft + d.offsetWidth / 2; });
-    moveTo(1, false);
+    moveTo(-1, false);
   }
   // the avatar jumps between the four stage dots; the stage under the pointer and its bracket light up
   let stops = [], cur = -1;
   const stepBracket = [0, 1, 1, 2];
   function moveTo(i, hot) {
     if (!stops.length) return;
-    about.style.setProperty('--x', (stops[i] - me.offsetWidth / 2) + 'px');
+    const x = i < 0 ? (stops[1] + stops[2]) / 2 : stops[i];   // at rest it sits between pre-seed and seed
+    about.style.setProperty('--x', (x - me.offsetWidth / 2) + 'px');
     cur = hot ? i : -1;
     pwrap.classList.toggle('sliding', hot);
     brs.forEach((br, k) => br.classList.toggle('hot', hot && k === stepBracket[i]));
@@ -608,7 +609,7 @@ body{transition:background-color 300ms,color 300ms}
     const i = stepAt(e.clientX - pwrap.getBoundingClientRect().left);
     if (i !== cur) moveTo(i, true);
   });
-  pwrap.addEventListener('mouseleave', () => { if (!wide.matches || !bubble.hidden) return; moveTo(1, false); });
+  pwrap.addEventListener('mouseleave', () => { if (!wide.matches || !bubble.hidden) return; moveTo(-1, false); });
   window.addEventListener('resize', layout);
   if (wide.addEventListener) wide.addEventListener('change', layout);
   // keep the open bubble inside the viewport, with its tail still pointing at the avatar
@@ -625,7 +626,7 @@ body{transition:background-color 300ms,color 300ms}
     bubble.hidden = !open;
     document.body.classList.toggle('about-open', open);
     document.documentElement.classList.toggle('about-lock', open && narrow.matches);
-    if (open) fit(); else moveTo(1, false);
+    if (open) fit(); else moveTo(-1, false);
     me.setAttribute('aria-expanded', String(open));
     if (open) { doBlink(); bclose.focus({ preventScroll: true }); if (!narrow.matches) bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   }
