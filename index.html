@@ -158,9 +158,7 @@ body{transition:background-color 300ms,color 300ms}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;line-height:1.4;z-index:40;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.bubble::before,.bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
-.bubble::before{left:calc(50% - 13px - var(--shift,0px));bottom:-15px;border-width:13px 13px 0;border-top-color:var(--ink)}
-.bubble::after{left:calc(50% - 10px - var(--shift,0px));bottom:-10px;border-width:10px 10px 0;border-top-color:var(--ground)}
+.bubble::before{content:"";position:absolute;left:calc(50% - 9px - var(--shift,0px));bottom:-10px;width:18px;height:18px;box-sizing:border-box;background:var(--ground);border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px}
 .bhead .hi{display:flex;flex-direction:column;gap:8px}
 .bhead h3{line-height:1.15}
