@@ -138,16 +138,16 @@ body{transition:background-color 300ms,color 300ms}
 @media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
 
 /* about: pixel portrait with a speech bubble */
-.about{position:relative;margin-top:44px}
-.me{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:0;border:none;background:none;cursor:pointer;line-height:0;transition:transform 200ms}
+.about{position:relative;line-height:0}
+.me{display:flex;flex-direction:column;align-items:center;gap:6px;width:44px;padding:0;border:none;background:none;cursor:pointer;line-height:0;transition:transform 200ms}
 .me:hover{transform:translateY(-3px)}
-.me .mecap{font:500 11px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
+.me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
-.bubble{position:absolute;left:128px;bottom:-6px;z-index:15;width:min(700px,calc(100vw - 360px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:0 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px));text-align:left;z-index:15;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .bubble::before,.bubble::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink)}
-.bubble::before{left:-10px;bottom:52px;box-shadow:-8px 8px 0 var(--ink),-16px 16px 0 var(--ink)}
-.bubble::after{left:-2px;bottom:36px;width:8px;height:24px;background:var(--ground)}
+.bubble::before{left:calc(50% + 4px);bottom:-10px;box-shadow:-8px 8px 0 var(--ink),-16px 16px 0 var(--ink)}
+.bubble::after{left:calc(50% - 12px);bottom:-2px;width:24px;height:8px;background:var(--ground)}
 .bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px}
 .bhead .hi{display:flex;flex-direction:column;gap:6px}
 .bhead .sum{font-size:15.5px;line-height:1.5;color:var(--soft)}
@@ -167,11 +167,10 @@ body{transition:background-color 300ms,color 300ms}
 .cv p b{font-weight:500;color:var(--ink)}
 .bfoot{padding:14px 24px 22px;border-top:1px solid var(--line);font:12px var(--mono);letter-spacing:0.02em}
 .cv .pub{display:inline-block;margin-top:6px;font:12px/1.6 var(--mono);letter-spacing:0.02em;color:var(--ink)}
-@media (max-width:1180px){.bubble{width:min(700px,calc(100vw - 200px))}}
-@media (max-width:760px){.bubble{position:relative;left:auto;top:auto;width:auto;margin-top:28px;box-shadow:none}.me{width:84px}
-  .bubble::before{left:30px;bottom:auto;top:-10px;box-shadow:8px -8px 0 var(--ink),16px -16px 0 var(--ink)}
-  .bubble::after{left:30px;bottom:auto;top:-2px;width:24px;height:8px}}
-@media (max-width:760px){.about{margin-top:28px}.bhead{padding:16px 18px}.cv{padding:6px 18px 4px}.cv li{grid-template-columns:22px minmax(0,1fr);padding:12px 0}.cv li::before{grid-column:1;justify-self:start}.cv li:not(:last-child)::after{left:4px;top:26px;bottom:-17px}.cv .lb{grid-column:2;text-align:left;padding:0}.cv .ct{grid-column:2;grid-row:2;margin-top:4px}.bfoot{padding:12px 18px 18px}}
+
+@media (max-width:760px){.bubble{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top,0px));bottom:auto;margin:0;width:auto;max-height:calc(100vh - 110px);overflow-y:auto;transform-origin:50% 0}.me{width:40px}
+  .bubble::before,.bubble::after{display:none}}
+@media (max-width:760px){.bhead{padding:16px 18px}.cv{padding:6px 18px 4px}.cv li{grid-template-columns:22px minmax(0,1fr);padding:12px 0}.cv li::before{grid-column:1;justify-self:start}.cv li:not(:last-child)::after{left:4px;top:26px;bottom:-17px}.cv .lb{grid-column:2;text-align:left;padding:0}.cv .ct{grid-column:2;grid-row:2;margin-top:4px}.bfoot{padding:12px 18px 18px}}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
@@ -258,8 +257,11 @@ body{transition:background-color 300ms,color 300ms}
 <section class="how" id="how" aria-labelledby="howT">
 <div class="howl">
 <h2 id="howT">How I support innovation</h2>
-<div class="about" id="about">
-<button type="button" class="me" id="me" aria-expanded="false" aria-controls="bubble" aria-label="About Samuel Winnall"><canvas id="px" aria-hidden="true"></canvas><span class="mecap">About me</span></button>
+</div>
+<div class="pwrap">
+<div class="br b1 rise"><span class="bl">I’ve published here</span><span class="brace" aria-hidden="true"></span></div>
+<div class="br b23 rise"><div class="about" id="about">
+<button type="button" class="me" id="me" aria-expanded="false" aria-controls="bubble" aria-label="About Samuel Winnall"><canvas id="px" aria-hidden="true"></canvas></button>
 <div class="bubble" id="bubble" role="dialog" aria-label="About me" hidden>
 <div class="bhead"><span class="hi"><h3>Hi, I’m Sam.</h3><span class="sum">Investing where science meets commercial need in pharma.</span></span><button type="button" class="bclose" id="bclose" aria-label="Close">×</button></div>
 <div class="bbody" id="bbody">
@@ -272,11 +274,7 @@ body{transition:background-color 300ms,color 300ms}
 </ol>
 </div>
 </div>
-</div>
-</div>
-<div class="pwrap">
-<div class="br b1 rise"><span class="bl">I’ve published here</span><span class="brace" aria-hidden="true"></span></div>
-<div class="br b23 rise"><span class="bl">I invest here</span><span class="brace" aria-hidden="true"></span></div>
+</div><span class="bl">I invest here</span><span class="brace" aria-hidden="true"></span></div>
 <div class="br b4 rise"><span class="bl">I’ve advised pharma here</span><span class="brace" aria-hidden="true"></span></div>
 <div class="pstep s1 rise" style="animation-delay:150ms"><span class="pdot" aria-hidden="true"></span><span class="pn">01</span><h3>Research &amp; spinout</h3><p>University science, IP and a founding team becoming a company.</p></div>
 <div class="pstep s2 rise" style="animation-delay:300ms"><span class="pdot" aria-hidden="true"></span><span class="pn">02</span><h3>Pre-seed</h3><p>Proof the technology works outside the lab.</p></div>
@@ -555,7 +553,11 @@ body{transition:background-color 300ms,color 300ms}
   window.addEventListener('resize', draw);
 
   const bclose = document.getElementById('bclose');
+  const about = document.getElementById('about'), narrow = matchMedia('(max-width: 760px)');
+  const place = () => { const target = narrow.matches ? document.body : about; if (bubble.parentNode !== target) target.appendChild(bubble); };
+  if (narrow.addEventListener) narrow.addEventListener('change', place);
   function setOpen(open) {
+    place();
     bubble.hidden = !open;
     me.setAttribute('aria-expanded', String(open));
     if (open) { doBlink(); bclose.focus({ preventScroll: true }); bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
