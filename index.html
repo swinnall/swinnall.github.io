@@ -137,6 +137,42 @@ body{transition:background-color 300ms,color 300ms}
 :root[data-theme="dark"] .tgl .i-moon{display:none}
 @media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
 
+/* about: pixel portrait with a speech bubble */
+.about{position:relative;margin-top:44px}
+.me{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:0;border:none;background:none;cursor:pointer;line-height:0;transition:transform 200ms}
+.me:hover{transform:translateY(-3px)}
+.me .mecap{font:500 11px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
+.me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
+.bubble{position:absolute;left:128px;bottom:-6px;z-index:15;width:min(700px,calc(100vw - 360px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:0 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.bubble::before,.bubble::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink)}
+.bubble::before{left:-10px;bottom:52px;box-shadow:-8px 8px 0 var(--ink),-16px 16px 0 var(--ink)}
+.bubble::after{left:-2px;bottom:36px;width:8px;height:24px;background:var(--ground)}
+.bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px}
+.bhead .hi{display:flex;flex-direction:column;gap:6px}
+.bhead .sum{font-size:15.5px;line-height:1.5;color:var(--soft)}
+.bhead h3{margin:0;font-size:clamp(20px,2vw,24px);font-weight:500;letter-spacing:-0.01em}
+.bclose{flex:none;margin:-6px -10px 0 0;width:36px;height:36px;border:none;background:none;cursor:pointer;font-size:20px;line-height:1;opacity:0.7}
+.bclose:hover{opacity:1}
+.bbody{overflow:hidden}
+.cv{list-style:none;margin:0;padding:10px 24px 8px;border-top:1px solid var(--line)}
+.cv li{position:relative;display:grid;grid-template-columns:140px 32px minmax(0,1fr);padding:16px 0}
+.cv li::before{content:"";grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;width:9px;height:9px;margin-top:5px;box-sizing:border-box;border:1.5px solid var(--ink);background:var(--ground);transition:background 200ms}
+.cv li:hover::before,.cv li:last-child::before{background:var(--ink)}
+.cv li:last-child::before{box-shadow:0 0 0 3px var(--ground),0 0 0 4px rgba(var(--ir),0.45)}
+.cv li:not(:last-child)::after{content:"";position:absolute;left:156px;top:30px;bottom:-21px;border-left:1px solid rgba(var(--ir),0.3)}
+.cv .lb{grid-column:1;grid-row:1;text-align:right;font:500 11.5px/1.6 var(--mono);letter-spacing:0.06em;text-transform:uppercase;opacity:0.7;padding-top:2px}
+.cv .ct{grid-column:3;grid-row:1}
+.cv p{margin:0;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.cv p b{font-weight:500;color:var(--ink)}
+.bfoot{padding:14px 24px 22px;border-top:1px solid var(--line);font:12px var(--mono);letter-spacing:0.02em}
+.cv .pub{display:inline-block;margin-top:6px;font:12px/1.6 var(--mono);letter-spacing:0.02em;color:var(--ink)}
+@media (max-width:1180px){.bubble{width:min(700px,calc(100vw - 200px))}}
+@media (max-width:760px){.bubble{position:relative;left:auto;top:auto;width:auto;margin-top:28px;box-shadow:none}.me{width:84px}
+  .bubble::before{left:30px;bottom:auto;top:-10px;box-shadow:8px -8px 0 var(--ink),16px -16px 0 var(--ink)}
+  .bubble::after{left:30px;bottom:auto;top:-2px;width:24px;height:8px}}
+@media (max-width:760px){.about{margin-top:28px}.bhead{padding:16px 18px}.cv{padding:6px 18px 4px}.cv li{grid-template-columns:22px minmax(0,1fr);padding:12px 0}.cv li::before{grid-column:1;justify-self:start}.cv li:not(:last-child)::after{left:4px;top:26px;bottom:-17px}.cv .lb{grid-column:2;text-align:left;padding:0}.cv .ct{grid-column:2;grid-row:2;margin-top:4px}.bfoot{padding:12px 18px 18px}}
+
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
 
@@ -220,7 +256,24 @@ body{transition:background-color 300ms,color 300ms}
 
 
 <section class="how" id="how" aria-labelledby="howT">
+<div class="howl">
 <h2 id="howT">How I support innovation</h2>
+<div class="about" id="about">
+<button type="button" class="me" id="me" aria-expanded="false" aria-controls="bubble" aria-label="About Samuel Winnall"><canvas id="px" aria-hidden="true"></canvas><span class="mecap">About me</span></button>
+<div class="bubble" id="bubble" role="dialog" aria-label="About me" hidden>
+<div class="bhead"><span class="hi"><h3>Hi, I’m Sam.</h3><span class="sum">Investing where science meets commercial need in pharma.</span></span><button type="button" class="bclose" id="bclose" aria-label="Close">×</button></div>
+<div class="bbody" id="bbody">
+<ol class="cv">
+<li><span class="lb">BSc Physics</span><div class="ct"><p><b>Computational neuroscience.</b> Used electronics and programming to build a model neuron that emulated real biological data, in a university spinout.</p><a class="pub" href="https://doi.org/10.1371/journal.pcbi.1008053" target="_blank" rel="noopener">PLOS Computational Biology, with Prof. Alain Nogaret ↗</a></div></li>
+<li><span class="lb">MSc Biological Physics</span><div class="ct"><p><b>Computational genetics.</b> Built a Python model of cancer in which every cell cycle accumulates mutations.</p><a class="pub" href="https://www.nature.com/articles/s41467-025-58245-z" target="_blank" rel="noopener">Nature, with Prof. Chris Barnes ↗</a></div></li>
+<li><span class="lb">PhD, with AstraZeneca</span><div class="ct"><p><b>Drug delivery.</b> Used neutrons and computer simulations to study lipid nanoparticles, the delivery vehicle underpinning the Pfizer COVID-19 vaccine.</p><a class="pub" href="https://www.researchgate.net/profile/Samuel-Winnall" target="_blank" rel="noopener">All publications ↗</a></div></li>
+<li><span class="lb">Strategy consulting</span><div class="ct"><p><b>Project Manager.</b> Led market, competitive and opportunity assessments of emerging assets for global pharma and biotech clients.</p></div></li>
+<li><span class="lb">Venture capital</span><div class="ct"><p><b>Investor.</b> Investing in pre-seed and seed bioengineering and life sciences startups under the UKI2S and MRC funds.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</div>
 <div class="pwrap">
 <div class="br b1 rise"><span class="bl">I’ve published here</span><span class="brace" aria-hidden="true"></span></div>
 <div class="br b23 rise"><span class="bl">I invest here</span><span class="brace" aria-hidden="true"></span></div>
@@ -231,6 +284,7 @@ body{transition:background-color 300ms,color 300ms}
 <div class="pstep s4 last rise" style="animation-delay:600ms"><span class="pdot" aria-hidden="true"></span><span class="pn">04</span><h3>Commercialisation</h3><p>First commercial partners and revenue.</p></div>
 </div>
 </section>
+
 </main>
 
 <div class="fab" id="fab">
@@ -466,6 +520,51 @@ body{transition:background-color 300ms,color 300ms}
     try { localStorage.setItem('theme', t); } catch (e) {}
   });
   sync();
+}
+</script>
+<script>
+{
+  // pixel-art avatar, 48x48, one palette letter per cell ('.' = empty)
+  const AV = ["@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@KMKKMMMKKK@@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@KMLMMMMDLMMMMMK@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@MMMDMDDDMMDMMMD@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@KMMMDMDDDDDDMMDDMMK@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@KMLMMDDDMMMDDDDDMMDD@@@@@@@@@@@@@@", "@@@@@@@@@@@@KMMMMMDDDDMMDDDDMMMDMMMK@@@@@@@@@@@@", "@@@@@@@@@@@@MLMMMDDDDMDDDDDDMDDDDMMMK@@@@@@@@@@@", "@@@@@@@@@@@KMMDDDDDDDDDDDDDDDDDDDDMDD@@@@@@@@@@@", "@@@@@@@@@@@MMDDDDMMMMDLDMMLMMMDDDDDDDK@@@@@@@@@@", "@@@@@@@@@@MLMMMMDDDMDDMDMDMDDMMMMMDDMMD@@@@@@@@@", "@@@@@@@@@@KMMDDDDDDDDMDDDDDDDDDDDDDDMDD@@@@@@@@@", "@@@@@@@@@@MDDDMDDDDKDDDDDDKDDDDDDDLMDDK@@@@@@@@@", "@@@@@@@@@@@@@DDDDMDBBBDLDBBBDMDCEKMDD@@@@@@@@@@@", "@@@@@@@@@@@@@DDKKDCBBBCDCBBBCDCCEMDDD@@@@@@@@@@@", "@@@@@@@@@@@@@MMDKCCBBBBCBBBBBCCCEMMMM@@@@@@@@@@@", "@@@@@@@@@@@@@DDDKCCbbbbBBBBbbbbCEDDMD@@@@@@@@@@@", "@@@@@@@@@@@@@DDDECbBBBBBBBBBBBCbEDDDD@@@@@@@@@@@", "@@@@@@@@@@@@@MMDECCeeeeBBBBeeeeCEKLMM@@@@@@@@@@@", "@@@@@@@@@@@@@DDDKCCBiuBBBBBBiuBCEMMMD@@@@@@@@@@@", "@@@@@@@@@@@@@@@@ECCBuuBBBBBBuuCCE@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@ECCBBBBBABBBBBCCE@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@ECCBBBBBBBBBBBCCE@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@ECCBBBBECCEBBBCCE@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@ECCBBBBBBBBBCCE@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@EECBBBBBBBBBCEE@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@ECCBqQQQqBCCE@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@EECCBCCEBCCEE@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@EECBBBBBCEE@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@@@@EECBBBCEE@@@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@@@@@SSSEEEFFFFFFSS@@@@@@@@@@@@@@@@@", "@@@@@@@@@@@@@TSSSSSSCCCCEEEEESSSSSS@@@@@@@@@@@@@", "##########TTTTSSSSSTCCCCCEEEETSSSSSUUU##########", "########TTTTTTSSSSTTBCCCCEEEETTSSSSUUUUU########", "#######TTTTTTTSSSSSSTCCCCEEETSSSSSSUUUUUU#######", "#####TTTTTTSSSSSSSSSSSSCCSSSSSSSSSSUUUUUUUU#####", "####TTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUU####", "####TTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUU####", "###TTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUU###", "##TTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUU##", "##TTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUU##", "##TTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUU##", "#TTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUU#"], PAL = {"#": "#9cb1c4", "@": "#adc0d1", "A": "#fbdcc3", "B": "#f1c19f", "C": "#e2a583", "D": "#36231a", "E": "#c98765", "F": "#aa6b50", "K": "#21150f", "L": "#80533a", "M": "#563728", "Q": "#c27561", "S": "#232328", "T": "#35353d", "U": "#17171b", "b": "#4a2e21", "e": "#2a1c16", "i": "#ffffff", "q": "#a65c49", "u": "#33475e"};
+  const cv = document.getElementById('px'), me = document.getElementById('me');
+  const bubble = document.getElementById('bubble');
+  const N = AV.length, EYES = [[20, 24], [21, 24], [28, 24], [29, 24], [20, 25], [21, 25], [28, 25], [29, 25]], F = 2;
+  let blink = false;
+  function draw() {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const M = N + 2 * F, W = M * Math.max(1, Math.round(r.width * (window.devicePixelRatio || 1) / M));
+    if (cv.width !== W || cv.height !== W) { cv.width = W; cv.height = W; }
+    const ctx = cv.getContext('2d'), c = W / M, ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+    ctx.clearRect(0, 0, W, W);
+    ctx.fillStyle = ink;
+    for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+      const edge = x < F || y < F || x >= M - F || y >= M - F;
+      if (!edge) continue;
+      if ((x === 0 || x === M - 1) && (y === 0 || y === M - 1)) continue;
+      ctx.fillRect(x * c, y * c, c, c);
+    }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const k = AV[y][x];
+      ctx.fillStyle = PAL[k]; ctx.fillRect((x + F) * c, (y + F) * c, c, c);
+    }
+    if (blink) { ctx.fillStyle = PAL.B; EYES.forEach(([x, y]) => ctx.fillRect((x + F) * c, (y + F) * c, c, c)); }
+  }
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const doBlink = () => { blink = true; draw(); setTimeout(() => { blink = false; draw(); }, 140); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) doBlink(); }, 4200);
+  window.addEventListener('resize', draw);
+
+  const bclose = document.getElementById('bclose');
+  function setOpen(open) {
+    bubble.hidden = !open;
+    me.setAttribute('aria-expanded', String(open));
+    if (open) { doBlink(); bclose.focus({ preventScroll: true }); bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  }
+  me.addEventListener('click', () => setOpen(bubble.hidden));
+  bclose.addEventListener('click', () => { setOpen(false); me.focus(); });
+  document.addEventListener('click', (e) => { if (!bubble.hidden && !bubble.contains(e.target) && !me.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bubble.hidden) { setOpen(false); me.focus(); } });
+  draw();
 }
 </script>
 </body>
