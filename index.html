@@ -183,8 +183,10 @@ body{transition:background-color 300ms,color 300ms}
 .bfoot{padding:14px 24px 22px;border-top:1px solid var(--line);font:12px var(--mono);letter-spacing:0.02em}
 .cv .pub{display:inline-block;margin-top:6px;font:12px/1.6 var(--mono);letter-spacing:0.02em;color:var(--ink)}
 
-@media (max-width:760px){body.about-open .fab{opacity:0;pointer-events:none}.bubble{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top,0px));bottom:auto;margin:0;width:auto;max-height:calc(100vh - 32px);overflow-y:auto;transform-origin:50% 0}.me{width:40px}
-  .bubble::before,.bubble::after{display:none}}
+@media (max-width:760px){body.about-open .fab{opacity:0;pointer-events:none}html.about-lock,html.about-lock body{overflow:hidden}body.about-open::before{content:"";position:fixed;inset:0;z-index:39;background:rgba(var(--gr),0.7)}.bubble{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top,0px));bottom:auto;margin:0;width:auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;transform-origin:50% 0}.me{width:40px}
+  .bubble::before,.bubble::after{display:none}
+  .bubble .bhead{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line)}
+  .bubble .cv{border-top:none}}
 @media (max-width:760px){.bhead{padding:16px 18px}.cv{padding:6px 18px 4px}.cv li{grid-template-columns:22px minmax(0,1fr);padding:12px 0}.cv li::before{grid-column:1;justify-self:start}.cv li:not(:last-child)::after{left:4px;top:26px;bottom:-17px}.cv .lb{grid-column:2;text-align:left;padding:0}.cv .ct{grid-column:2;grid-row:2;margin-top:4px}.bfoot{padding:12px 18px 18px}}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -624,9 +626,10 @@ body{transition:background-color 300ms,color 300ms}
     place();
     bubble.hidden = !open;
     document.body.classList.toggle('about-open', open);
+    document.documentElement.classList.toggle('about-lock', open && narrow.matches);
     if (open) fit(); else moveTo(1, false);
     me.setAttribute('aria-expanded', String(open));
-    if (open) { doBlink(); bclose.focus({ preventScroll: true }); bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    if (open) { doBlink(); bclose.focus({ preventScroll: true }); if (!narrow.matches) bubble.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   }
   me.addEventListener('click', () => setOpen(bubble.hidden));
   bclose.addEventListener('click', () => { setOpen(false); me.focus(); });
