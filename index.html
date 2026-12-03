@@ -57,7 +57,6 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 .essays h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
 .flow{position:relative;list-style:none;margin:0;padding:0}
 .ess:not(:last-child)::after{content:"";position:absolute;left:17px;top:22px;bottom:-22px;border-left:1px solid rgba(var(--ir),0.28);transform-origin:50% 0;transform:scaleY(var(--rail,1))}
-.doc svg path{stroke-dasharray:1}
 .doc{transition:transform 300ms cubic-bezier(.2,.7,.2,1)}
 .ess.on .doc{transform:rotate(-4deg)}
 .ess.on .doc svg path + path{animation:fold 600ms ease-in-out}
@@ -181,6 +180,7 @@ body{transition:background-color 300ms,color 300ms}
 .me:hover{transform:translateY(-3px)}
 .me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
+#ess1doc.shake svg{animation:jiggle 600ms ease-in-out}
 @keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-8deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
 .me canvas.shake{animation:jiggle 600ms ease-in-out}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;line-height:1.4;z-index:40;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
@@ -591,17 +591,14 @@ body{transition:background-color 300ms,color 300ms}
   }
   function clearLinks() { resetWhy(); st.hl = null; }
 
-  // essays ink in as they scroll up the screen and rub out again as they scroll back down
+  // the line linking the essays lengthens as you scroll down and shortens as you scroll back up
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    flow.querySelectorAll('.doc svg path').forEach((p) => p.setAttribute('pathLength', '1'));
-    const paths = ess.map((e) => Array.from(e.querySelectorAll('.doc svg path')));
     let inkRaf = 0;
     const ink = () => {
       inkRaf = 0;
       const vh = window.innerHeight;
       const prog = ess.map((e) => { const t = e.querySelector('.doc').getBoundingClientRect().top; return Math.max(0, Math.min(1, (vh * 0.92 - t) / (vh * 0.4))); });
       ess.forEach((e, i) => {
-        paths[i].forEach((p, k) => { const q = Math.max(0, Math.min(1, prog[i] * 1.6 - k * 0.3)); p.style.strokeDashoffset = (1 - q).toFixed(3); });
         if (i < ess.length - 1) e.style.setProperty('--rail', prog[i + 1].toFixed(3));
       });
     };
@@ -720,6 +717,16 @@ body{transition:background-color 300ms,color 300ms}
     };
     cv.addEventListener('animationend', () => cv.classList.remove('shake'));
     setTimeout(shake, 3500);
+    const doc1 = document.querySelector('.ess[data-a="0"] .doc');
+    if (doc1) {
+      doc1.id = 'ess1doc';
+      doc1.addEventListener('animationend', () => doc1.classList.remove('shake'));
+      const shakeDoc = () => {
+        if (!document.hidden && !doc1.closest('.ess').classList.contains('on')) { doc1.classList.remove('shake'); void doc1.offsetWidth; doc1.classList.add('shake'); }
+        setTimeout(shakeDoc, 5500 + Math.random() * 5000);
+      };
+      setTimeout(shakeDoc, 6000);
+    }
   }
   window.addEventListener('resize', draw);
 
