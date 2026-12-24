@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam.io · SpaceBio Series: Part IV</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="shortcut icon" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="description" content="How space conditions affect plant growth, the startups feeding crews, and whether the Moon or Mars could be farmed. SpaceBio Series, Part IV, by Samuel Winnall, PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.72);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
+a:hover{border-bottom-color:rgba(var(--ir),0.9)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
+
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .back{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
+
+.wrap{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px,env(safe-area-inset-right,0px)) 140px max(4vw,16px,env(safe-area-inset-left,0px))}
+.head{max-width:956px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.6}
+.kick svg{width:18px;height:22px}
+h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spacing:-0.025em;line-height:1.06}
+.meta{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 28px;font-size:14px;color:var(--soft)}
+.meta b{font-weight:500;color:var(--ink)}
+.note{margin:0;font-size:13px;font-style:italic;line-height:1.6;opacity:0.6}
+
+.fig{margin:48px 0}
+.ph{display:inline;background:rgba(var(--ir),0.08);border-radius:2px;padding:0 4px;color:var(--soft)}
+article h3{margin:28px 0 12px;font-size:19px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+article em{font-style:italic}
+article blockquote{margin:6px 0 1.4em;padding:4px 0 4px 22px;border-left:2px solid var(--ink);font-size:clamp(19px,1.9vw,22px);line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+.pts{margin:0 0 1.15em;padding-left:1.1em;color:rgba(var(--ir),0.86)}.pts li{margin:0 0 8px}
+.fig figcaption{margin:12px 2px 0;font:12px/1.55 'IBM Plex Mono',ui-monospace,monospace;color:#16243A;opacity:0.7}
+.fig figcaption a{color:inherit}
+.fig.narrow img{max-width:440px;margin:0 auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.orig{margin:14px 0 0;font:11.5px/1.6 var(--mono);opacity:0.6}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:56px;margin-top:72px}
+.toc{position:sticky;top:32px;align-self:start;font-size:13px}
+.toc p{margin:0 0 14px;opacity:0.55}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border:none;border-left:1px solid transparent;opacity:0.55;line-height:1.35;transition:opacity 200ms,border-color 200ms}
+.toc a:hover{opacity:0.9}
+.toc a.on{opacity:1;border-left-color:var(--ink)}
+
+article{font-size:17px;line-height:1.7}
+article strong{font-weight:600;color:var(--ink)}
+article p{margin:0 0 1.15em;color:rgba(var(--ir),0.86)}
+article section{scroll-margin-top:32px}
+article section + section,article .fig + section{margin-top:0}
+article section + section{margin-top:56px}
+article h2{margin:0 0 20px;font-size:clamp(21px,2vw,25px);font-weight:500;letter-spacing:-0.015em;line-height:1.25}
+article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;font-weight:500}
+.forces{list-style:none;margin:6px 0 1.4em;padding:0;counter-reset:f}
+.forces li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.forces li:last-child{border-bottom:1px solid var(--line)}
+.forces li::before{content:counter(f,decimal-leading-zero);font-size:12px;opacity:0.5;padding-top:4px}
+
+.end{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;font-size:15px}
+.end .home{flex:none}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(var(--ir),0.28);border-radius:999px;background:rgba(var(--gr),0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(var(--ir),0.7);background:rgba(var(--gr),1)}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(var(--gr),0),rgba(var(--gr),0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(var(--ir),0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+/* lab notebook: mono instrument labels */
+:root{--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.top,.kick,.meta,.toc,article h2 .sl,.forces li::before,.note,.fab button{font-family:var(--mono) !important;font-style:normal}
+.kick{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase}
+.meta{font-size:12.5px;letter-spacing:0.02em}
+.toc{font-size:12px}
+.toc p{text-transform:uppercase;letter-spacing:0.08em;font-size:11px}
+.note{font-size:11.5px}
+.fab button{font-size:12.5px;letter-spacing:0.02em}
+.fig{padding:14px;border:1px solid rgba(var(--ir),0.06);background:#fff;border-radius:3px;box-shadow:var(--shadow)}
+.fig img{border-radius:0}
+
+/* theme switch */
+body{transition:background-color 300ms,color 300ms}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tgl{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:none;border-radius:50%;background:none;color:var(--ink);cursor:pointer;opacity:0.75;transition:opacity 200ms,background-color 200ms}
+.tgl:hover{opacity:1;background:rgba(var(--ir),0.07)}
+.tgl svg{width:18px;height:18px}
+.tgl .i-sun{display:none}
+:root[data-theme="dark"] .tgl .i-sun{display:block}
+:root[data-theme="dark"] .tgl .i-moon{display:none}
+@media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:980px){
+  .body{grid-template-columns:1fr;gap:0;margin-top:48px}
+  .toc{display:none}
+}
+@media (max-width:760px){
+  .top{font-size:9.5px}
+  .top .back{font-size:10px}
+  article{font-size:16.5px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="top">
+<a class="back" href="../">← Home</a>
+<span class="tr"><button type="button" class="tgl" id="tgl" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button></span>
+</div>
+
+<main class="wrap">
+<header class="head rise">
+<span class="kick"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="13" cy="13" r="4"/><ellipse cx="13" cy="13" rx="11.5" ry="5" transform="rotate(-24 13 13)"/></svg>D-04 / SpaceBio Series: Part IV</span>
+<h1>The future of agriculture</h1>
+<div class="meta"><span><b>Samuel Winnall, PhD</b></span><span>12 April 2024</span></div>
+<p class="orig">First published with Next Sequence in April 2024. Reproduced as written; company details reflect that time.</p>
+</header>
+
+
+<div class="body">
+<nav class="toc" aria-label="Sections">
+<p>Contents</p>
+<ol>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#s1">Plants on Earth</a></li>
+<li><a href="#s2">Plants in space</a></li>
+<li><a href="#s3">1. Data-driven agriculture</a></li>
+<li><a href="#s4">2. Bioreactors</a></li>
+<li><a href="#s5">3. Meat analogues</a></li>
+<li><a href="#s6">Extraterrestrial agriculture</a></li>
+</ol>
+</nav>
+
+<article>
+<section id="intro">
+<h2>Introduction</h2>
+<p>While the cost of launching payloads into space has plummeted in recent years, the cost of sending food to Mars would still be astronomical. Consequently, for long-term space missions to be successful, <strong>astronauts need to be fully self-sufficient and make their own food</strong>. To achieve this, new methods of farming and food manufacturing must be developed that work in different strengths of gravity, maximise nutritional output and minimise waste.</p>
+<p>The focus of this article also forms the backbone of a wider agricultural revolution that is essential to surviving the challenges posed by climate change, growing populations and decreasing biodiversity. <strong>If we can solve agriculture in the extremely hostile environment of space, then we can apply the same techniques to increase food security and production on Earth.</strong></p>
+<p>So how does space affect agriculture?</p>
+<figure class="fig"><img src="img/iv-the-martian.jpg" width="754" height="406" alt="A man kneeling among potato plants in a greenhouse on Mars" loading="lazy"><figcaption>Mark Watney (played by Matt Damon) in his greenhouse in “The Martian”. Credit: 20th Century Fox.</figcaption></figure>
+</section>
+
+<section id="s1">
+<h2>Plants on Earth</h2>
+<p>It is well known that the stem of a plant grows up towards the sky and the roots grow down towards the centre of the Earth. If the plant is tipped over, it adapts to its new orientation: the stem continues to grow upwards and the roots downwards. The reason for this behaviour is the plant’s response to light and gravity, called phototropism and gravitropism respectively, which are controlled by growth hormones.</p>
+<p>One such growth hormone is indoleacetic acid, a type of auxin (referred to simply as auxin below), which stimulates the growth and elongation of cells in stems while slowing the growth of root cells. When auxin is distributed uniformly throughout a stem, all sides of the stem grow at the same rate, which enables the plant to grow towards light and against gravity. If the plant is tipped over, auxin concentrates on the lower side of the stem, causing the cells on that side to elongate and turn the stem so it can continue to grow upwards. Similarly, auxin concentrates on the lower sides of the roots and inhibits the elongation of root cells there, so the cells on the upper side of the root elongate and turn the root so it can continue to grow downwards.</p>
+<p>However, on the International Space Station (ISS) there is no sunlight and, because the station is in free fall, no gravitational effect. <strong>So how is it possible to grow plants?</strong></p>
+</section>
+
+<section id="s2">
+<h2>Plants in space</h2>
+<p>There are <a href="https://www.nasa.gov/missions/station/ways-the-international-space-station-helps-us-study-plant-growth-in-space/">several ongoing experiments</a> involving plants on the ISS. The main focus here is NASA’s Vegetable Production System, called Veggie. Veggie consists of a low-power chamber that can fit six plants, each grown from a seed in a small fabric “pillow”, which serves both as an anchor for the plant and as a source of nutrients, as the pillow is filled with a clay-based growth medium and fertiliser. The pillows also help distribute water, nutrients and air to keep a healthy balance for the plant roots, preventing them from drowning in water or being engulfed by air.</p>
+<p>To guide the direction of growth, light comes from a bank of light-emitting diodes (<a href="https://spinoff.nasa.gov/Spinoff2018/cg_7.html">LEDs</a>) fixed above the plants. Since plants reflect a lot of green light and absorb more red and blue wavelengths, <strong>the Veggie chamber typically glows magenta pink</strong>. The type of light can affect plant size, nutritional content, microbial growth, taste and colour; while green light is not necessary for plant growth, it is included in plant growth systems so that the plants look similar to those grown on Earth.</p>
+<figure class="fig"><img src="img/iv-veggie.jpg" width="1600" height="1067" alt="A gloved hand beside leafy plants under magenta LED light in the Veggie chamber" loading="lazy"><figcaption>A NASA astronaut on the ISS checks on the plants in the Vegetable Production System, Veggie. Credit: NASA.</figcaption></figure>
+<p>Overall, experiments on the ISS showed that <strong>plants in microgravity grow well under the same light conditions as those preferred on Earth</strong>. However, there is much more optimisation to be done. The type of growth substrate is of particular interest, with one alternative to the seed pillow being a small container of water, as in the Passive Orbital Nutrient Delivery System (PONDS). The XROOTS experiment also tested both hydroponic and aeroponic (air-based) techniques.</p>
+<p>How to optimise growing plants in space is discussed below (1) with the startup Interstellar Lab, but farming is not the only possible food source on deep space missions. Read on to find out about companies using bioreactors (2) to sustainably manufacture proteins and glucose, as well as the possibility of growing meat analogues (3) in microgravity!</p>
+</section>
+
+<section id="s3">
+<h2>1. Data-driven agriculture</h2>
+<p><a href="https://interstellarlab.com/">Interstellar Lab</a> is a French-American seed-stage startup founded in 2018 by Barbara Belvisi that has raised a total of USD 11.3 million from investors including Maxime Paradis, Auxxo, E2MC Ventures, Kima Ventures, Urania Ventures, 7percent Ventures, Starburst Accelerator, Bpifrance, Type One Ventures and Seldor Capital. In March 2024, Interstellar Lab partnered with <a href="https://interstellarlab.com/news/dsm-firmenich-partners-with-interstellar-lab-leading-the-way-in-naturals-innovation-for">dsm-firmenich</a>, innovators in nutrition, health and beauty, to address the industry’s need for renewable, responsibly sourced and produced ingredients and to unlock the potential of exclusive natural and sustainable scent ingredients.</p>
+<p>Interstellar Lab does this by developing, manufacturing and operating advanced bio-farming platforms to produce the cleanest plant-based ingredients, <strong>combining automated farms, AI and bioscience with a unique data-driven approach</strong>. These farms are called <a href="https://interstellarlab.com/earth">BioPods</a>: highly controlled environments consisting of an inflatable membrane, a modular aeroponics system, a hydraulic and atmospheric system, and an adaptable support frame. The aeroponics cultivation system is both adaptable and autonomous, combining customisation and efficiency for sustainable farming, with adjustable racks to optimise productivity per unit area and grow a wide variety of species.</p>
+<figure class="fig"><img src="img/iv-biopod.png" width="1600" height="1332" alt="Line drawing of a BioPod: a domed greenhouse with growing racks on a raised frame" loading="lazy"><figcaption>Schematic of a BioPod, a closed-loop bio-farming environment that is pressurised and sealed (+400 Pa), captures 1 tonne of CO₂ per year, recycles 99% of water, captures sunlight, and can recreate a wide range of climates at optimal energy efficiency. Credit: <a href="https://interstellarlab.com/earth">Interstellar Lab</a>.</figcaption></figure>
+<p>The value of the BioPod lies not just in the controlled environment it provides in harsh conditions but also in its <strong>50+ sensors</strong>, which allow the study of abiotic (e.g. water, soil and atmosphere) and biotic (e.g. living organisms such as fungi, bacteria, viruses, nematodes and insects) stresses on plant yield, phenotype, physiology, phytochemistry and production of secondary metabolites. These responses are then analysed by AI to generate recipes that enhance the production of targeted metabolites and accelerate plant growth, with adjustments made in real time.</p>
+<p>With the first full-scale BioPod <a href="https://www.designboom.com/architecture/interstellar-lab-self-sustainable-space-pods-dassault-systemes-02-17-2023/">completed</a> in September 2022 and now being tested for Earth applications, Interstellar Lab also has an extensive <a href="https://interstellarlab.com/space">space programme</a>:</p>
+<ul class="pts"><li><strong>Low Earth orbit.</strong> Bloom (2025): a payload for the ISS to study plant growth in microgravity, in collaboration with INRAE and the European Space Agency. Nucleus (2026): a closed-loop food production system (microgreens, vegetables, mushrooms and insects) for long-term space missions.</li><li><strong>The Moon.</strong> Little Prince (2026): growing flowers on the Moon in a transparent controlled environment, in collaboration with Astrolab. Moonpod (2028): an inflatable automated lunar greenhouse for the Artemis programme.</li><li><strong>Mars.</strong> Ebios (2030): standing for Experimental Bio-Regenerative Stations, a pod system built from several controlled-environment modules adapted to the Martian environment to support long-term missions.</li></ul>
+</section>
+
+<section id="s4">
+<h2>2. Bioreactors</h2>
+<p><a href="https://solarfoods.com/">Solar Foods</a> is a Finnish sustainable foods startup founded in 2017 that has raised a total of USD 57.7 million, with its Series B closing in November 2023 and lead investors including Springvest, Agronomics, Finnish Climate Fund, Business Finland, Fazer and Lifeline Ventures. <strong>Solar Foods produces single-cell protein from air (CO₂, nitrogen and water) and electricity</strong>, independent of agriculture, weather or climate. Simply put, Solar Foods uses electricity to split water into oxygen and hydrogen, then uses the hydrogen, along with atmospheric CO₂ and mineral nutrients, to feed microorganisms that produce a dry protein powder.</p>
+<p>Solar Foods has commercialised this approach with its protein, <a href="https://solarfoods.com/solein/">Solein</a>. Solein is 65–70% protein, 5–8% fat (primarily unsaturated), 10–15% dietary fibre and 3–5% mineral nutrients. The macronutrient composition of the cells is very similar to that of dried soy or algae. Solein provides iron, fibre and B vitamins, and contains all nine essential amino acids.</p>
+<p>The video below summarises the manufacturing process, and a more detailed recipe can be found <a href="https://solarfoods.com/science/">here</a>.</p>
+<figure class="fig"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/z8zuqR95fqA" title="Solar Foods video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/z8zuqR95fqA">Watch on YouTube</a>.</figcaption></figure>
+<p>Solein received its first novel food regulatory approval in September 2022 from the Singapore Food Agency, which approved the import, manufacture and sale of food products containing Solein in Singapore. In January 2024, Solar Foods partnered with Fazer to produce a limited-edition <a href="https://solarfoods.com/a-new-snack-bar-launched-in-singapore-demonstrates-the-versatility-of-solein/">snack bar</a> sold in Singapore, made of 70% dark chocolate, hazelnut, dried strawberries, crunchy oat puffs and 2% Solein.</p>
+<p>The company’s roadmap indicates it is close to completing Factory 01, its first commercial-scale facility, which will begin operations in 2024 producing 160 tonnes of Solein per year. This increase in production anticipates a European launch in 2025–2026; the company has filed for regulatory approval in the EU, UK and US.</p>
+<p>Solar Foods sees space as the <a href="https://solarfoods.com/space/">ultimate stress test</a> for its bioprocess, and by achieving production in space it hopes to solve two problems: (1) developing a secure food supply for long-term space missions and (2) improving food resilience on Earth, such as in remote villages, disaster zones or military situations.</p>
+<p><a href="https://www.cemvita.com/">Cemvita</a> is a startup founded in 2017 in Houston, Texas, by brother-and-sister co-founders Moji Karimi (CEO) and Dr Tara Karimi (CSO), which engineers microorganisms that mimic photosynthesis to convert CO₂ into useful products such as chemicals and polymers. Specifically, it is developing <strong>a bioreactor that mimics photosynthesis</strong>: the conversion of CO₂, sunlight and water into glucose. The 1 kg of CO₂ that each astronaut breathes out per day, and a Martian atmosphere that is 96% CO₂, provide a sustainable source of CO₂ on deep space missions, so the process could form part of a regenerative life support system, the subject of one of NASA’s USD 1 million <a href="https://www.co2conversionchallenge.org/#winners">challenges</a>.</p>
+<p>While Cemvita is focused on sustainable <a href="https://www.spacebandits.io/interviews/cemvita-factory">deep space exploration</a>, it has a well-established terrestrial market in using microbes to lower carbon emissions, having raised its <a href="https://www.prnewswire.com/news-releases/houston-based-cemvita-factory-announces-its-initial-closing-of-series-a-led-by-8090-partners-to-accelerate-industrial-decarbonization-301352881.html">Series A</a> in 2021, led by 8090 Partners with Energy Capital Ventures, Greentown Labs, BloombergNEF and Oxy Low Carbon Ventures.</p>
+<p>Notably, in March 2022 Cemvita signed a USD 5 million agreement with <a href="https://www.oxy.com/siteassets/documents/news-releases/pr-032922_united-and-olcv-announce-collaboration-with-biotech-firm-to-create-new-fuel-sources.pdf">United Airlines</a> to commercialise the production of sustainable aviation fuel (SAF), an alternative to jet fuel that uses non-petroleum feedstock with lower lifecycle greenhouse gas emissions, through a new process using CO₂ and synthetic microbes. In September 2023 <strong>Cemvita agreed to supply United Airlines with up to <a href="https://www.cemvita.com/news/united-signs-agreement-to-buy-up-to-one-billion-gallons-of-sustainable-aviation-fuel-from-cemvita">50 million gallons of SAF</a> made from CO₂ annually for 20 years</strong>.</p>
+<p>In October 2023, <a href="https://www.cemvita.com/news/endolith-a-cemvita-subsidiary-secures-1-1m-doe-grant-to-accelerate-lithium-program-for-commercial-deployment-with-industry-partners">Endolith</a>, a Cemvita subsidiary, was also awarded a USD 1.1 million grant from the Department of Energy to harness microbes for sustainable mining.</p>
+</section>
+
+<section id="s5">
+<h2>3. Meat analogues</h2>
+<p><a href="https://aleph-farms.com/">Aleph Farms</a> is an Israel-based food technology company founded in 2017 that is designing new ways to grow quality animal products that improve sustainability, food security and animal welfare. Having raised a USD 105 million Series B in 2021, the company is responsible for the world’s first cultivated thin-cut steak (2018), the world’s first cultivated ribeye steak (2021) and cultivated collagen (2022). Under its product brand, Aleph Cuts, the company will launch its first product, the Petit Steak, grown from the non-modified cells of a premium Angus cow. The company is also working on producing <a href="https://aleph-farms.com/future-goods/">slaughter-free collagen</a>, a key ingredient in many food, cosmetic and medical products. <strong>Israel approved Aleph Farms’ products for commercialisation in <a href="https://www.reuters.com/world/middle-east/aleph-farms-gets-approval-sell-cultivated-steaks-israel-2024-01-17/">2024</a>.</strong></p>
+<p>Aleph Farms has completed two missions on the ISS as part of its space programme, <a href="https://aleph-farms.com/aleph-zero/">Aleph Zero</a>. The first, in September 2019, <strong>produced the first cultivated meat in space</strong>, assembling cultivated meat tissue using 3D bioprinting technology with its partner 3D Bioprinting Solutions. The second, in April 2022, examined the effects of reduced gravity on the growth and maturation of cow cells, to build muscle tissue for cultivated steaks.</p>
+<figure class="fig"><img src="img/iv-aleph-biofarm.jpg" width="1600" height="900" alt="Rendering of an Aleph Farms domed biofarm on the red surface of Mars with two astronauts" loading="lazy"><figcaption>Aleph Farms 3D rendering of Space BioFarms™. Credit: Aleph Farms.</figcaption></figure>
+</section>
+
+<section id="s6">
+<h2>Extraterrestrial agriculture</h2>
+<p>Having discussed the challenges of farming in space, and some of the innovative startups attempting to solve food supply on deep space missions, we at Next Sequence wanted to conclude this article with a short perspective on the long-term vision of space exploration: living and farming on other planets. Here the Moon and Mars are discussed as options for humanity’s next steps, which could unlock new scientific research and resource extraction, and even provide a backup for humanity in case of catastrophe on Earth.</p>
+<h3>The case for the Moon</h3>
+<p>Firstly, thanks to its proximity to Earth, the Moon can be resupplied with materials in a matter of days, and a base on the near side of the Moon would be in constant contact with Earth, with a communication delay of just <a href="https://bigthink.com/starts-with-a-bang/terraforming-moon-mars/">1.25 seconds</a>. Although the Moon does not have its own magnetic field, it is partly shielded from solar radiation by the <a href="https://earthweb.ess.washington.edu/space/Planetary/moon/winglee_2007_moon.pdf">Earth’s magnetic field</a>. Solar power is also highly efficient on the Moon, as there is no atmosphere or cloud cover to reduce incident radiation from the Sun.</p>
+<p>Most relevant for agriculture, however, is that <strong>lunar regolith, the dusty outer layer of soil on the Moon, is highly similar in composition to the Earth’s crust</strong> and could therefore serve as the perfect substrate for agriculture. Paired with frozen water from the permanently shadowed craters on the Moon, there are the beginnings of a sustainable farm. Indeed, when researchers tested lunar soil for growing <a href="http://news.bbc.co.uk/2/hi/science/nature/7351437.stm">marigolds</a>, they found that once bacteria were added the resulting plants were entirely healthy. Further research is <a href="https://www.nasa.gov/humans-in-space/scientists-grow-plants-in-lunar-soil/">ongoing</a>.</p>
+<h3>The case for Mars</h3>
+<p>The first major challenge Mars faces is distance, which increases journey times for payloads from days to months and communication delays from seconds to several minutes. As Mars is also further from the Sun and subject to vast dust storms, solar panels become much less efficient. Mars also has no protective magnetic field, nor a nearby planet to act as a shield, which means inhabitants will either have to go underground into <a href="https://www.forbes.com/sites/startswithabang/2020/08/24/yes-the-first-humans-on-mars-should-consider-becoming-cave-dwellers/">lava tubes</a> or bring radiation protection with them.</p>
+<p>Mars does, however, have some advantages over the Moon: (1) it contains large quantities of solid and gaseous water, (2) it is larger and has a greater gravitational force, and (3) it has an atmosphere abundant in carbon dioxide. Unfortunately, the soil on Mars is significantly different from that on Earth. Although rich in iron, which could allow <a href="https://www.euronews.com/green/2021/08/18/spinach-rice-and-tobacco-these-are-the-plants-we-could-grow-in-outer-space#:~:text=With%20Mars&#x27;%20iron%2Drich%20soil,grew%20well%20in%20the%20experiment.">leafy green vegetables</a> to thrive, it also contains perchlorates (salts containing chlorine and oxygen), which are harmful to humans when consumed in high concentrations. Overall, inhabiting Mars poses a significant technical challenge.</p>
+<h3>Outlook</h3>
+<p>While studies have shown that plants can grow in simulants of both <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4146463/">lunar and Martian soil</a>, which can be further optimised by progress in AI, there remain the practical problems of getting astronauts to the Moon and Mars and keeping them alive there. <strong>Between the two, colonising the Moon is the more achievable goal</strong> and could act as both a testing ground and a transport hub for future interplanetary travel. Until farming is operational, astronauts could benefit from bioreactors and meat analogues.</p>
+<p>Having now discussed the origins of space investment, the science of gravity, health tech, food solutions and the next steps for interplanetary life, we have established the foundation of the life science space economy, but that is not all! In the next article we complete this series by discussing possibly the biggest microgravity opportunity to date: <a href="spacebio-part-v.html">the development of the next generation of medicine</a>.</p>
+</section>
+
+<div class="end">
+<div class="fine">
+<p class="note">Originally published with <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-iv">Next Sequence</a>.</p>
+<p class="note">The views expressed here are my own and do not represent those of my employer.</p>
+</div>
+<a class="home" href="../">← Home</a>
+</div>
+</article>
+</div>
+</main>
+
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
+</div>
+
+<script>
+{
+  // reading progress and current section
+  const bar = document.getElementById('bar');
+  const art = document.querySelector('article');
+  const secs = Array.from(art.querySelectorAll('section'));
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height - vh * 0.3)));
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // contact menu
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+<script>
+{
+  const b = document.getElementById('tgl'), root = document.documentElement;
+  const sync = () => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; sync();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  sync();
+}
+</script>
+</body>
+</html>

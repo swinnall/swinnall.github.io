@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam.io · SpaceBio Series: Part V</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="shortcut icon" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="description" content="How microgravity could advance drug development, and the companies building in-space pharmaceutical manufacturing. SpaceBio Series, Part V, by Samuel Winnall, PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.72);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
+a:hover{border-bottom-color:rgba(var(--ir),0.9)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
+
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .back{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
+
+.wrap{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px,env(safe-area-inset-right,0px)) 140px max(4vw,16px,env(safe-area-inset-left,0px))}
+.head{max-width:956px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.6}
+.kick svg{width:18px;height:22px}
+h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spacing:-0.025em;line-height:1.06}
+.meta{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 28px;font-size:14px;color:var(--soft)}
+.meta b{font-weight:500;color:var(--ink)}
+.note{margin:0;font-size:13px;font-style:italic;line-height:1.6;opacity:0.6}
+
+.fig{margin:48px 0}
+.ph{display:inline;background:rgba(var(--ir),0.08);border-radius:2px;padding:0 4px;color:var(--soft)}
+article h3{margin:28px 0 12px;font-size:19px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+article em{font-style:italic}
+article blockquote{margin:6px 0 1.4em;padding:4px 0 4px 22px;border-left:2px solid var(--ink);font-size:clamp(19px,1.9vw,22px);line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+.pts{margin:0 0 1.15em;padding-left:1.1em;color:rgba(var(--ir),0.86)}.pts li{margin:0 0 8px}
+.fig figcaption{margin:12px 2px 0;font:12px/1.55 'IBM Plex Mono',ui-monospace,monospace;color:#16243A;opacity:0.7}
+.fig figcaption a{color:inherit}
+.fig.narrow img{max-width:440px;margin:0 auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.orig{margin:14px 0 0;font:11.5px/1.6 var(--mono);opacity:0.6}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:56px;margin-top:72px}
+.toc{position:sticky;top:32px;align-self:start;font-size:13px}
+.toc p{margin:0 0 14px;opacity:0.55}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border:none;border-left:1px solid transparent;opacity:0.55;line-height:1.35;transition:opacity 200ms,border-color 200ms}
+.toc a:hover{opacity:0.9}
+.toc a.on{opacity:1;border-left-color:var(--ink)}
+
+article{font-size:17px;line-height:1.7}
+article strong{font-weight:600;color:var(--ink)}
+article p{margin:0 0 1.15em;color:rgba(var(--ir),0.86)}
+article section{scroll-margin-top:32px}
+article section + section,article .fig + section{margin-top:0}
+article section + section{margin-top:56px}
+article h2{margin:0 0 20px;font-size:clamp(21px,2vw,25px);font-weight:500;letter-spacing:-0.015em;line-height:1.25}
+article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;font-weight:500}
+.forces{list-style:none;margin:6px 0 1.4em;padding:0;counter-reset:f}
+.forces li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.forces li:last-child{border-bottom:1px solid var(--line)}
+.forces li::before{content:counter(f,decimal-leading-zero);font-size:12px;opacity:0.5;padding-top:4px}
+
+.end{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;font-size:15px}
+.end .home{flex:none}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(var(--ir),0.28);border-radius:999px;background:rgba(var(--gr),0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(var(--ir),0.7);background:rgba(var(--gr),1)}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(var(--gr),0),rgba(var(--gr),0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(var(--ir),0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+/* lab notebook: mono instrument labels */
+:root{--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.top,.kick,.meta,.toc,article h2 .sl,.forces li::before,.note,.fab button{font-family:var(--mono) !important;font-style:normal}
+.kick{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase}
+.meta{font-size:12.5px;letter-spacing:0.02em}
+.toc{font-size:12px}
+.toc p{text-transform:uppercase;letter-spacing:0.08em;font-size:11px}
+.note{font-size:11.5px}
+.fab button{font-size:12.5px;letter-spacing:0.02em}
+.fig{padding:14px;border:1px solid rgba(var(--ir),0.06);background:#fff;border-radius:3px;box-shadow:var(--shadow)}
+.fig img{border-radius:0}
+
+/* theme switch */
+body{transition:background-color 300ms,color 300ms}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tgl{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:none;border-radius:50%;background:none;color:var(--ink);cursor:pointer;opacity:0.75;transition:opacity 200ms,background-color 200ms}
+.tgl:hover{opacity:1;background:rgba(var(--ir),0.07)}
+.tgl svg{width:18px;height:18px}
+.tgl .i-sun{display:none}
+:root[data-theme="dark"] .tgl .i-sun{display:block}
+:root[data-theme="dark"] .tgl .i-moon{display:none}
+@media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:980px){
+  .body{grid-template-columns:1fr;gap:0;margin-top:48px}
+  .toc{display:none}
+}
+@media (max-width:760px){
+  .top{font-size:9.5px}
+  .top .back{font-size:10px}
+  article{font-size:16.5px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="top">
+<a class="back" href="../">← Home</a>
+<span class="tr"><button type="button" class="tgl" id="tgl" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button></span>
+</div>
+
+<main class="wrap">
+<header class="head rise">
+<span class="kick"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="13" cy="13" r="4"/><ellipse cx="13" cy="13" rx="11.5" ry="5" transform="rotate(-24 13 13)"/></svg>D-05 / SpaceBio Series: Part V</span>
+<h1>Pharmaceutical manufacturing in space</h1>
+<div class="meta"><span><b>Samuel Winnall, PhD</b> and <b>Nelli Morgulchik</b> (Hummingbird Ventures)</span><span>22 May 2024</span></div>
+<p class="orig">First published with Next Sequence in May 2024. Reproduced as written; company details reflect that time.</p>
+</header>
+
+
+<div class="body">
+<nav class="toc" aria-label="Sections">
+<p>Contents</p>
+<ol>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#s1">How does microgravity affect pharmaceutical development?</a></li>
+<li><a href="#s2">What startups are taking on the challenge?</a></li>
+<li><a href="#s3">Where do we go next?</a></li>
+</ol>
+</nav>
+
+<article>
+<section id="intro">
+<h2>Introduction</h2>
+<p>Humanity took 2.6 million years to progress from stone tools to the semiconductors, supercomputers and, more recently, AI that power the global health system. Incredibly, it took just 14 years from the beginning of the space race in 1955 to overcome one of humanity’s biggest limitations, Earth’s gravity, and put a man on the Moon. With the early days of venturing into space came the dream of manufacturing in orbit. <strong>As the appetite and infrastructure for space research and development (R&amp;D) grow, space-based pharmaceutical manufacturing presents a feasible opportunity to revolutionise drug R&amp;D.</strong></p>
+<p>To discuss the key players taking on the challenge of space-based pharmaceutical manufacturing, we’ve teamed up with <a href="https://www.linkedin.com/in/nelli-morgulchik/">Nelli Morgulchik</a> at <a href="https://www.hummingbird.vc/">Hummingbird Ventures</a>.</p>
+<figure class="fig narrow"><img src="img/v-pharma-lab.jpg" width="1024" height="1024" alt="Illustration of scientists in cleanroom suits working in a futuristic laboratory under a starry dome" loading="lazy"><figcaption>Pharmaceutical laboratory in space. Credit: Dali.</figcaption></figure>
+</section>
+
+<section id="s1">
+<h2>How does microgravity affect pharmaceutical development?</h2>
+<p>While future colonies on the Moon, Mars and other destinations would have to manufacture pharmaceuticals in their respective gravitational fields, the opportunity for revolutionising Earth-based pharmaceutical science relies on harnessing microgravity, the weightlessness experienced on the International Space Station (ISS). Microgravity offers <a href="https://www.axiomspace.com/in-space-manufacturing#l-news-ax2-research-announcement">a range of opportunities</a> compared with terrestrial manufacturing, namely in (1) protein crystallisation and (2) tissue engineering. For a refresher on the general implications of gravity, and the companies enabling space-based research, see <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-ii">Part II</a> of this SpaceBio Series.</p>
+<h3>1. Protein crystallisation</h3>
+<p>Protein crystallisation is the formation of a regular array of individual protein molecules. It is used to purify proteins, demonstrate their chemical purity, and determine a protein’s structure via techniques such as neutron or X-ray diffraction. <strong>The structural information from a protein crystal is essential to understanding disease mechanisms, identifying drug targets and optimising drug design.</strong></p>
+<p>A further application of protein crystallisation is in the formulation of protein-based therapeutics, such as monoclonal antibodies. To obtain a therapeutic effect, high doses of a protein are required, but large quantities of protein can produce a highly viscous solution that is difficult to inject and can lead to protein aggregation, which may reduce drug effectiveness or trigger an immune response. However, viscosity increases at a much lower rate for the crystalline form of a protein, which enables higher-concentration protein formulations. A higher concentration means a lower volume of drug to inject, so <strong>patients could inject the therapeutic themselves subcutaneously at home rather than needing an intravenous infusion in hospital</strong>.</p>
+<p>On Earth, sedimentation and convection currents hinder the crystallisation process; in microgravity, protein crystallisation has been shown to produce fewer but larger, higher-quality crystals. Consequently, moving the production of protein crystals to space could have significant implications for the quality of Earth-based research and therapeutics.</p>
+<figure class="fig"><img src="img/v-protein-crystals.png" width="1351" height="437" alt="Two simulated protein crystal lattices: the Earth-grown one with yellow impurities, the space-grown one without" loading="lazy"><figcaption>Comparison between protein crystals (purple) grown on Earth (left) and in microgravity (right) on the International Space Station. Earth-based protein crystals feature sedimentation and impurities (yellow). Credit: NASA.</figcaption></figure>
+<p>Since the 1970s, hundreds of protein crystallisation experiments have been conducted on Skylab and the ISS, making it by far the <a href="https://www.nasa.gov/missions/station/iss-research/creating-new-and-better-drugs-with-protein-crystal-growth-experiments/">largest experimental category</a> in low Earth orbit. However, scaling from research to manufacturing remains operationally challenging. While we are not yet capable of full-scale in-space production, <strong>the results of recent in-orbit crystallisation research by Merck Research Laboratories are already making their way into the clinic</strong>. Between 2017 and 2019, Merck’s researchers <a href="https://www.nature.com/articles/s41526-019-0090-3">leveraged microgravity</a> on the ISS to produce homogeneous crystalline suspensions of pembrolizumab (Keytruda®), a top-selling anti-cancer drug that currently brings in over USD 25 billion a year. Merck was able to apply the results of its spaceflight experiment to ground-based processes and develop Keytruda’s subcutaneous formulation, which improved patient access and gave the pharmaceutical giant leverage against the <a href="https://www.biopharmadive.com/news/merck-dealmaking-15-billion-keytruda-cliff-davis/706309/">patent expiry</a> of the intravenous version of Keytruda in 2028.</p>
+<h3>2. Tissue engineering</h3>
+<p>It comes as no surprise that cells also behave differently in low gravity, and this presents an opportunity across tissue engineering, from organoids to tissue chips to stem cells.</p>
+<p><strong>Stem cells.</strong> Stem cells grown in microgravity exhibit <a href="https://newsnetwork.mayoclinic.org/discussion/from-lift-off-to-splash-down-an-update-on-mayo-clinic-stem-cells-in-space/">enhanced biological properties</a> compared with those grown on Earth. For example, mesenchymal stem cells (MSCs) showed an improved ability to modulate immune cells, while haematopoietic stem cells (HSCs) proliferated at a higher rate in space. Zero gravity may also hold the key to overcoming bottlenecks in large-scale manufacturing of induced pluripotent stem cells (iPSCs) for regenerative therapy. Cedars-Sinai scientists have partnered with Space Tango and Axiom Space to establish <a href="https://www.cedars-sinai.org/newsroom/manufacturing-stem-cells-in-space/">in-space production of stem cells</a> aboard the ISS. Funded by a USD 2 million NASA grant, these efforts will help determine whether large batches of stem cells are indeed more easily produced in space.</p>
+<p><strong>Organoids.</strong> Organoids are three-dimensional (3D) <em>in vitro</em> cell cultures that mimic the <em>in vivo</em> architecture, functionality and genetic profile of organs on a much smaller scale. These organoids, derived from self-organising stem cells, are a significantly more accurate representation of real cell behaviour than flat cultures, as real human cells also grow in a 3D environment. Organoids can be used to research cell behaviour, as an alternative to animal testing for new therapeutics, or in regenerative medicine. However, terrestrially produced organoids require additives or supporting structures, and as a consequence consistent quality is hard to achieve. <strong>Growing organoids in microgravity removes the need for additives or supporting structures and leads to higher-quality tissue cultures.</strong> And as microgravity is known to trigger immune dysfunction, bone loss, cardiovascular deconditioning and loss of skeletal muscle, growing organoids in space can provide a controlled environment to model human disease and ageing, as well as to test therapeutics.</p>
+<p><strong>Bioprinting.</strong> In <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-iii">Part III</a> of this SpaceBio Series, we discussed a technology that is making rapid progress on Earth and is poised to offer on-demand healthcare in space: additive manufacturing, also known as 3D printing. For pharmaceutical development, it is the subset known as bioprinting that is of particular interest, where cells are used as the building blocks rather than plastic or other materials. It has already proven possible to print <a href="https://www.nature.com/articles/s41413-022-00192-2">bones</a>, <a href="https://www.frontiersin.org/articles/10.3389/fbioe.2021.746564/full">cartilage</a>, <a href="https://3dprintingindustry.com/news/researchers-successful-in-healing-deep-wounds-using-3d-bioprinted-skin-201912/">skin</a> and <a href="https://3dprintingindustry.com/news/tr-biofab-pulls-off-breakthrough-3d-bioprinted-liver-tissue-transplant-192682/">liver tissue</a>, making bioprinting an attractive complementary technology to organoid research and development.</p>
+<p>On Earth, bioprinting applies cells to a 3D scaffold made from biodegradable polymers or collagen via a sprayed microgel that contains the proteins and vitamins needed to keep the cells alive. <strong>In microgravity, larger structures could be printed without the need for a scaffold.</strong> Recently, researchers at Tsinghua University in China <a href="https://www.advancedsciencenews.com/a-3d-bioprinter-builds-living-tissue-in-orbit/">sent a bioprinter to space</a> to print a lung cancer tumour model and test its response to the chemotherapy drug cisplatin. The results confirmed previous experiments in which both normal and chemotherapy-resistant cancer cells were more sensitive to the anti-cancer treatment in space than on Earth.</p>
+<p><strong>Tissue and microfluidic chips.</strong> Tissue chips are plastic chips lined with human cells grown on an artificial scaffold to model the function and structure of human tissue, enabling faster, more accurate drug screening and improved disease modelling, and they outperform animal models. In 2016, the ISS National Lab and the National Center for Advancing Translational Sciences (NCATS) <a href="https://issnationallab.org/press-releases/casis-and-ncats-announce-international-space-station-funding-opportunity-focused-on-human-physiology-research/">announced a four-year collaboration</a> through which NCATS would provide up to USD 12 million to support the use of tissue chip technology for translational research on board the ISS. In June 2017, <a href="https://issnationallab.org/press-releases/casis-and-ncats-announce-five-projects-selected-from-international-space-station-funding-opportunity-focused-on-human-physiology-research/">five initial projects</a> were awarded grants through the <a href="https://ncats.nih.gov/tissuechip/projects/space">NCATS Tissue Chips in Space</a> initiative, followed by a <a href="https://issnationallab.org/press-releases/casis-ncats-and-the-nibib-announce-international-space-station-funding-opportunity-focused-on-human-physiology-research/">second funding opportunity</a> in December 2017 from the ISS National Lab, NCATS and the National Institute of Biomedical Imaging and Bioengineering.</p>
+<p><a href="https://www.usni.org/magazines/proceedings/2019/june/microfluidics-should-scare-you">Microfluidic chips</a> are highly customisable laboratories that fit in the palm of your hand. Owing to their ability to perform precise and consistent chemical reactions with small volumes, microfluidic devices have become essential in terrestrial pharmaceutical R&amp;D and are poised for widespread use in the <a href="https://vellonspace.medium.com/microfluidics-and-its-potential-in-space-research-4548231dd79c">space biology ecosystem</a>.</p>
+<p>Notably, microfluidics are routinely used on Earth to develop lipid nanoparticles (LNPs), the delivery vehicle for the Pfizer and Moderna COVID-19 vaccines, because of the control they give over size, shape and composition. <strong>Companies such as <a href="https://www.issnationallab.org/examining-nanoparticle-formation-in-microgravity-for-improved-therapeutic-cancer-vaccines/">AstraZeneca</a> are studying nanoparticle formation in microgravity</strong> for therapeutic cancer vaccines to optimise the manufacturing process, which could lead to improved formulations at reduced cost. Microgravity has also been shown to <a href="https://link.springer.com/article/10.1007/s41048-020-00121-y">enhance polymer-mediated siRNA gene silencing</a> by improving cellular uptake, another opportunity for increasing therapeutic efficacy via microgravity.</p>
+<p>Importantly for printing and growing complex cell cultures, microgravity also strongly influences fluid dynamics at the nanoscale, where forces such as diffusion are significant. Any large-scale space-based pharmaceutical manufacturing should therefore consider changes in fluid dynamics in drug delivery systems, diagnostic tools and the contents of cells floating in the cytoplasm.</p>
+<figure class="fig"><img src="img/v-microfluidic-chip.jpg" width="1360" height="765" alt="A small transparent microfluidic chip with many thin tubes connected to it" loading="lazy"><figcaption>A microfluidic chip designed for single cell analysis. Credit: Streets lab.</figcaption></figure>
+</section>
+
+<section id="s2">
+<h2>What startups are taking on the challenge?</h2>
+<p>There are a handful of visionary companies developing the infrastructure and know-how to make manufacturing organs, cells and drugs in microgravity commonplace. Some have already made it to space and back successfully; for others, the first launch is still a few years away.</p>
+<figure class="fig"><img src="img/v-landscape.png" width="1600" height="1240" alt="Matrix of startups by focus (protein crystallisation or tissue engineering) and stage (pre or post first launch): BioOrbit and Frontier pre-launch in protein crystallisation; Varda, SpaceBD, Redwire and Space Pharma post-launch in protein crystallisation; Prometheus, Space Pharma and Redwire post-launch in tissue engineering; pre-launch tissue engineering marked “watch this space?”" loading="lazy"></figure>
+<h3>The incumbent</h3>
+<p>Redwire was <a href="https://spacenews.com/redwire-completes-spac-merger/">created by the private equity firm</a> AE Industrial Partners in 2020, combining Adcole Space and Deep Space Systems, which it had previously acquired. Then, as is customary in private equity, it embarked on a shopping spree, buying up structures companies, an engineering firm, and a spacecraft structures and solar arrays developer. It also acquired the in-space manufacturing and biofabrication companies Made In Space and Techshot, respectively.</p>
+<p>Enabled by this consolidation, <strong>Redwire has rapidly expanded its R&amp;D capabilities on board the ISS over the last five years, with 10 research facilities on board at present</strong>. Its BioFabrication Facility, launched and installed in 2019, recently 3D printed a <a href="https://redwirespace.com/newsroom/redwire-biofabrication-facility-successfully-prints-first-human-knee-meniscus-on-iss-paving-the-way-for-advanced-in-space-bioprinting-capabilities-to-benefit-human-health/">human knee meniscus</a> in space as part of an investigation into treatment for meniscal injuries, as well as <a href="https://redwirespace.com/newsroom/redwire-pioneering-biopharma-production-in-space-by-successfully-bioprinting-live-human-heart-tissue-and-delivering-second-batch-of-pil-box-pharmaceutical-crystal-experiments/">live human heart tissue</a> that could be used for heart patches. Thick layers of soft tissue may collapse under their own weight during 3D printing on Earth, but in orbit that problem is circumvented. Next on the menu is bioprinting human blood vessels, yet another case where gravity may cause structural deformation during bioprinting.</p>
+<p>In parallel, Redwire is pressing on with its partnership with pharmaceutical giant Eli Lilly to grow <a href="https://redwirespace.com/newsroom/redwire-and-eli-lilly-and-companys-successful-on-orbit-crystallization-investigation-with-eli-lilly-and-company-yields-exciting-results-for-pharmaceutical-drug-discovery/">protein crystals</a> in its PIL-BOX system. <strong>Insulin crystals grown within 40 days came out larger and more highly ordered than those grown on Earth.</strong> While it’s unlikely that insulin produced in space will meet the volumes demanded by the global diabetes market in the next few years, further missions are already planned, and these crystals could be used to expedite crystal growth on the ground.</p>
+<h3>The revolutionary</h3>
+<p>Varda Space Industries sits at the opposite end of the spectrum. Rather than mopping up existing companies in the space industry, it has aggressively built towards a vision of launching the world’s first “space factory”. Founded in 2020, and defying all the odds, Varda <a href="https://www.space.com/varda-space-microgravity-pharmaceutical-production-success">launched its platform</a> aboard a SpaceX Falcon 9 rocket in June 2023, with the objective of demonstrating the feasibility of processing pharmaceuticals in microgravity in its autonomous system. Triumphantly, almost eight months later, <strong>its capsule returned to Earth with crystallised <a href="https://chemrxiv.org/engage/chemrxiv/article-details/65faecbee9ebbb4db91b4ac1">ritonavir</a></strong>, a metastable antiviral HIV/AIDS drug. Ritonavir was one of the first HIV protease inhibitors but had to be temporarily withdrawn from the market in 1998 because an unexpected polymorph (with the same chemical composition but a different three-dimensional conformation) appeared in production batches.</p>
+<p>Varda plans to expand to other polymorphs, working with pharmaceutical companies to design and manufacture drugs in microgravity, and beyond that to move into antibodies that can fetch billions per kilogram. Its platform, composed of an autonomous manufacturing module and a re-entry capsule to bring the goods back to Earth, brings us one step closer to in-space pharmaceutical manufacturing and is significantly more cost-effective than crewed space stations. It is the re-entry capsule that will help the unit economics, by <a href="https://spacenews.com/u-s-air-force-to-test-hardware-at-hypersonic-speeds-on-vardas-space-capsules/">“ridesharing” with US Air Force hardware for hypersonic testing</a> and so subsidising drug manufacturing costs.</p>
+<h3>The new kids on the block</h3>
+<p>There has been more than a tenfold increase over the last decade in the <a href="https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space">number of objects launched into space</a>, up to an 80% reduction in launch costs, and the emergence of commercial space stations such as <a href="https://www.axiomspace.com/">Axiom Space</a> and <a href="https://www.blueorigin.com/destinations">Orbital Reef</a>. These are all tailwinds for emerging startups keen to help pharmaceutical companies manufacture in space, and not only in the US but also in Europe:</p>
+<ul class="pts"><li><a href="https://www.bioorbit.space/">BioOrbit</a>, a UK startup, has developed miniaturised hardware for continuous protein crystallisation in space that can be used on orbital flights and space stations. It is going after high-value antibody-based therapeutics and has missions planned for 2024 and 2025 to validate production capabilities in microgravity.</li><li><a href="https://frontier-space.co.uk/">Frontier Space Technologies</a>, another UK-based startup, has developed a scalable, modular, autonomous space laboratory capable of in-orbit biopharmaceutical manufacturing.</li><li><a href="https://plt.bio/">Prometheus Life Technologies</a>, a spin-out from the University of Zurich, is looking to produce organoids in microgravity. It has assembled a team of experts in gravitational biology and completed two production tests on the ISS, producing cartilage, bone, liver and neuronal tissue. To hear from the CEO himself, listen to our podcast <a href="https://nextsequencevc.substack.com/p/techbio-founders-28-improving-and">here</a>!</li></ul>
+</section>
+
+<section id="s3">
+<h2>Where do we go next?</h2>
+<p>Will we manufacture all drugs in space? Unlikely. Will it become economically viable to leverage space infrastructure to crack the hardest manufacturing challenges? We believe so. <strong>Unlike many other products that could be manufactured in space, therapeutics are amongst the highest-value products per kilogram that companies can go after</strong>, so with cheaper and more frequent launches and the availability of commercial space stations, we expect more therapies from “out of this world”.</p>
+</section>
+
+<div class="end">
+<div class="fine">
+<p class="note">Originally published with <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-v">Next Sequence</a> in collaboration with Hummingbird Ventures.</p>
+<p class="note">The views expressed here are my own and do not represent those of my employer.</p>
+</div>
+<a class="home" href="../">← Home</a>
+</div>
+</article>
+</div>
+</main>
+
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
+</div>
+
+<script>
+{
+  // reading progress and current section
+  const bar = document.getElementById('bar');
+  const art = document.querySelector('article');
+  const secs = Array.from(art.querySelectorAll('section'));
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height - vh * 0.3)));
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // contact menu
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+<script>
+{
+  const b = document.getElementById('tgl'), root = document.documentElement;
+  const sync = () => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; sync();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  sync();
+}
+</script>
+</body>
+</html>

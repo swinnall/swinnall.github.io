@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam.io · SpaceBio Series: Part III</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="shortcut icon" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="description" content="The medical risks of long missions and the technologies for monitoring, diagnosing and treating astronauts. SpaceBio Series, Part III, by Samuel Winnall, PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.72);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
+a:hover{border-bottom-color:rgba(var(--ir),0.9)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
+
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .back{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
+
+.wrap{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px,env(safe-area-inset-right,0px)) 140px max(4vw,16px,env(safe-area-inset-left,0px))}
+.head{max-width:956px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.6}
+.kick svg{width:18px;height:22px}
+h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spacing:-0.025em;line-height:1.06}
+.meta{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 28px;font-size:14px;color:var(--soft)}
+.meta b{font-weight:500;color:var(--ink)}
+.note{margin:0;font-size:13px;font-style:italic;line-height:1.6;opacity:0.6}
+
+.fig{margin:48px 0}
+.ph{display:inline;background:rgba(var(--ir),0.08);border-radius:2px;padding:0 4px;color:var(--soft)}
+article h3{margin:28px 0 12px;font-size:19px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+article em{font-style:italic}
+article blockquote{margin:6px 0 1.4em;padding:4px 0 4px 22px;border-left:2px solid var(--ink);font-size:clamp(19px,1.9vw,22px);line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+.pts{margin:0 0 1.15em;padding-left:1.1em;color:rgba(var(--ir),0.86)}.pts li{margin:0 0 8px}
+.fig figcaption{margin:12px 2px 0;font:12px/1.55 'IBM Plex Mono',ui-monospace,monospace;color:#16243A;opacity:0.7}
+.fig figcaption a{color:inherit}
+.fig.narrow img{max-width:440px;margin:0 auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.orig{margin:14px 0 0;font:11.5px/1.6 var(--mono);opacity:0.6}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:56px;margin-top:72px}
+.toc{position:sticky;top:32px;align-self:start;font-size:13px}
+.toc p{margin:0 0 14px;opacity:0.55}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border:none;border-left:1px solid transparent;opacity:0.55;line-height:1.35;transition:opacity 200ms,border-color 200ms}
+.toc a:hover{opacity:0.9}
+.toc a.on{opacity:1;border-left-color:var(--ink)}
+
+article{font-size:17px;line-height:1.7}
+article strong{font-weight:600;color:var(--ink)}
+article p{margin:0 0 1.15em;color:rgba(var(--ir),0.86)}
+article section{scroll-margin-top:32px}
+article section + section,article .fig + section{margin-top:0}
+article section + section{margin-top:56px}
+article h2{margin:0 0 20px;font-size:clamp(21px,2vw,25px);font-weight:500;letter-spacing:-0.015em;line-height:1.25}
+article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;font-weight:500}
+.forces{list-style:none;margin:6px 0 1.4em;padding:0;counter-reset:f}
+.forces li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.forces li:last-child{border-bottom:1px solid var(--line)}
+.forces li::before{content:counter(f,decimal-leading-zero);font-size:12px;opacity:0.5;padding-top:4px}
+
+.end{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;font-size:15px}
+.end .home{flex:none}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(var(--ir),0.28);border-radius:999px;background:rgba(var(--gr),0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(var(--ir),0.7);background:rgba(var(--gr),1)}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(var(--gr),0),rgba(var(--gr),0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(var(--ir),0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+/* lab notebook: mono instrument labels */
+:root{--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.top,.kick,.meta,.toc,article h2 .sl,.forces li::before,.note,.fab button{font-family:var(--mono) !important;font-style:normal}
+.kick{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase}
+.meta{font-size:12.5px;letter-spacing:0.02em}
+.toc{font-size:12px}
+.toc p{text-transform:uppercase;letter-spacing:0.08em;font-size:11px}
+.note{font-size:11.5px}
+.fab button{font-size:12.5px;letter-spacing:0.02em}
+.fig{padding:14px;border:1px solid rgba(var(--ir),0.06);background:#fff;border-radius:3px;box-shadow:var(--shadow)}
+.fig img{border-radius:0}
+
+/* theme switch */
+body{transition:background-color 300ms,color 300ms}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tgl{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:none;border-radius:50%;background:none;color:var(--ink);cursor:pointer;opacity:0.75;transition:opacity 200ms,background-color 200ms}
+.tgl:hover{opacity:1;background:rgba(var(--ir),0.07)}
+.tgl svg{width:18px;height:18px}
+.tgl .i-sun{display:none}
+:root[data-theme="dark"] .tgl .i-sun{display:block}
+:root[data-theme="dark"] .tgl .i-moon{display:none}
+@media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:980px){
+  .body{grid-template-columns:1fr;gap:0;margin-top:48px}
+  .toc{display:none}
+}
+@media (max-width:760px){
+  .top{font-size:9.5px}
+  .top .back{font-size:10px}
+  article{font-size:16.5px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="top">
+<a class="back" href="../">← Home</a>
+<span class="tr"><button type="button" class="tgl" id="tgl" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button></span>
+</div>
+
+<main class="wrap">
+<header class="head rise">
+<span class="kick"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="13" cy="13" r="4"/><ellipse cx="13" cy="13" rx="11.5" ry="5" transform="rotate(-24 13 13)"/></svg>D-03 / SpaceBio Series: Part III</span>
+<h1>Medical risks, monitoring, diagnosis and treatment in space</h1>
+<div class="meta"><span><b>Samuel Winnall, PhD</b></span><span>20 March 2024</span></div>
+<p class="orig">First published with Next Sequence in March 2024. Reproduced as written; company details reflect that time.</p>
+</header>
+
+
+<div class="body">
+<nav class="toc" aria-label="Sections">
+<p>Contents</p>
+<ol>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#s1">Health risks in space</a></li>
+<li><a href="#s2">Monitoring astronaut health with wearables</a></li>
+<li><a href="#s3">Medical diagnostics in space</a></li>
+<li><a href="#s4">Medical treatment in space</a></li>
+<li><a href="#s5">Trends and opportunities</a></li>
+</ol>
+</nav>
+
+<article>
+<section id="intro">
+<h2>Introduction</h2>
+<p>Astronauts spend time in the extremely inhospitable environment of space and have no access to mainstream healthcare infrastructure. If we are to expand our space industry, either to increase production on the International Space Station (ISS) or to build colonies on the Moon and Mars, then it is essential not only to understand the effects of microgravity and space exploration on the human body but also to provide optimal conditions for human contentment. In this third part of our SpaceBio Series we ask: <strong>what are the risks astronauts face on extended space missions, and how can we monitor, diagnose and treat these medical conditions?</strong></p>
+<p>What does it take to keep an astronaut happy and healthy?</p>
+<figure class="fig narrow"><img src="img/iii-astronaut.jpg" width="1080" height="1028" alt="An astronaut on a spacewalk above the blue curve of the Earth" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@nypl">The New York Public Library</a> on <a href="https://unsplash.com/">Unsplash</a>.</figcaption></figure>
+</section>
+
+<section id="s1">
+<h2>Health risks in space</h2>
+<p>Aside from technical failure of equipment, there are three main sources of health risk for astronauts in space: (1) microgravity, (2) radiation and (3) psychology. These risks are first discussed alongside basic prevention methods, before addressing current and potential solutions for monitoring, diagnosing and treating medical conditions.</p>
+<h3>1. Microgravity</h3>
+<p>Microgravity has several effects on the human body which also align with the effects of <a href="https://journals.lww.com/co-clinicalnutrition/abstract/2003/01000/microgravity_as_a_model_of_ageing.6.aspx">ageing</a>; a non-exhaustive list is: moderate hypothyroidism, stress, insulin resistance, impaired anabolic response to food, anorexia, altered mitochondrial function and inflammation. Both ageing and microgravity also lead to bone <a href="https://jps.biomedcentral.com/articles/10.1007/s12576-016-0514-8">atrophy</a> (the degeneration of bone cells) and muscle deterioration: <strong>for every month an astronaut spends in space, the density of their weight-bearing bones decreases by <a href="https://www.nasa.gov/missions/station/astronauts-spines-under-scrutiny/">approximately 1%</a></strong>. Bone atrophy occurs because bone growth slows down while the breakdown of bone tissue continues at a normal pace, resulting in a more brittle and weak bone structure, while muscle tissue weakens because the muscles active in daily life on Earth are not working as hard in microgravity. To minimise these health risks, astronauts <a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Getting_a_jump_on_astronaut_fitness">exercise</a> for an average of 2 hours per day. Interestingly, the use of <a href="https://www.space.com/iss-vr-headset-astronaut-mental-health-exercise">VR</a> in these fitness routines has been reported to boost exercise motivation and performance.</p>
+<p>Microgravity also affects astronauts’ eyesight. The condition, called Spaceflight Associated Neuro-ocular Syndrome (SANS), <strong>affects over two-thirds of astronauts</strong>. While the effects increase the longer someone spends in microgravity, the condition greatly improves back on Earth. Symptoms include decreased near vision, swelling of the optic nerve, deformation of eye structures and even severe vision loss. Read on to find out how SANS is diagnosed and treated on the ISS!</p>
+<h3>2. Radiation</h3>
+<p>The second major risk to humans in space travel is <a href="https://www.nasa.gov/hrp/radiation/">radiation</a> from cosmic rays and solar particle events. While the Earth’s magnetosphere protects us on Earth, spacecraft do not have the same protection, and exposure to such radiation can lead to increased <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5981602/">cancer risk</a>, damage to DNA and impairment of the central nervous system. Prolonged exposure may also result in acute radiation sickness and long-term health issues, as well as potentially damaging spacecraft equipment.</p>
+<p>To mitigate these risks, spacecraft and space suits use materials that shield against radiation. Spacecraft are also designed with areas of reduced exposure, and missions are scheduled during periods of lower solar activity. While pharmaceutical research is ongoing into treatments to mitigate the effects of radiation on astronauts’ health, <strong>continuous monitoring of the astronauts is essential</strong>.</p>
+<h3>3. Psychology</h3>
+<p>Being a functioning and happy human is tricky at the best of times, let alone when you are an astronaut isolated in a small metal capsule with no circadian rhythm or access to your friends and family. The journey to Mars will take several months and will challenge both the astronaut’s mind and body with depression, stress and interpersonal conflict, which will result in decreased personal health and mission performance.</p>
+<p>The first method of prevention for declining mental health is in the design of space habitats. The need to increase the available space on the ISS has long been recognised, and in 2016 astronauts tested the first expandable space environment, the <a href="https://www.space.com/33108-inside-beam-inflatable-space-room-photos.html">Bigelow Expandable Activity Module</a>. Recent <a href="https://www.maxhudesign.com/habitat">designs</a> for the Endurance Habitat in NASA’s Artemis mission, which aims to put American astronauts on the lunar South Pole in September 2026, go further with more ergonomic designs.</p>
+<p>Research into <a href="https://spinoff.nasa.gov/lighting-in-a-bottle">lighting</a> also shows that <strong>recreating the circadian rhythm greatly improves mental wellbeing and sleep quality</strong>, with <a href="https://www.bcm.edu/academic-centers/space-medicine/translational-research-institute/research/research-portfolio/behavioral-health-research">sleep</a> being the focus of another recent NASA study. <a href="https://www.nasa.gov/humans-in-space/can-space-gardening-help-astronauts-cope-with-isolation/">Gardening</a> has also been shown to help astronauts deal with isolation.</p>
+<figure class="fig"><img src="img/iii-endurance-habitat.jpg" width="1600" height="902" alt="Rendering of a bright white habitat interior with storage, controls and a table" loading="lazy"><figcaption>Daytime design of the ‘mid-deck’ of the Endurance Habitat for the Artemis mission. Credit: <a href="https://www.maxhudesign.com/habitat">Max Hu</a>.</figcaption></figure>
+</section>
+
+<section id="s2">
+<h2>Monitoring astronaut health with wearables</h2>
+<p>While basic prevention is essential for each of these risks, it is crucial also to monitor astronauts’ vital signs, and <strong>wearables allow for the acquisition of real-time data</strong>.</p>
+<p>Empatica, an MIT spin-off, launched a successful crowdfunding campaign in 2014 to create the first medical smartwatch to detect seizures, Embrace. In 2019 Empatica announced a partnership with the NASA Human Research Program through the Translational Research Institute for Space Health (<a href="https://www.bcm.edu/academic-centers/space-medicine/translational-research-institute">TRISH</a>), a cooperative agreement with a consortium including Caltech and MIT, to develop its next-generation device, <a href="https://www.prnewswire.com/news-releases/empatica-announces-embraceplus-nasa-medical-quality-in-a-down-to-earth-smart-watch-300961125.html">EmbracePlus</a>, as the first wearable to monitor the health of the crew on the first crewed mission to Mars.</p>
+<p>Another wearable comes from the Canadian company Hexoskin and takes the form of a washable shirt and headband that continuously measures 3-lead ECG, blood oxygen levels, respiration, skin temperature and activity. This wearable, called “<a href="https://hexoskin.com/pages/astroskin-vital-signs-monitoring-platform-for-advanced-research">Astroskin</a>”, was deployed in space in 2019 as part of the Canadian Space Agency’s <a href="https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp">Bio-Monitor</a> and worn by the Canadian astronaut David Saint-Jacques, amongst others.</p>
+<p>To improve the psychological health of astronauts, <a href="https://www.bcm.edu/academic-centers/space-medicine/translational-research-institute/research/trish-innovations/a-wearable-to-focus-the-astronaut-mind">Dr Yoo has designed a wearable device</a> that uses ultrasound and computer-based algorithms to alter the excitability of specific brain tissue. The project builds on research showing that two common, non-invasive brain stimulation treatments, transcranial magnetic stimulation and transcranial direct current stimulation, can help reduce depression.</p>
+<p>A space suit is perhaps the most complicated piece of wearable technology an astronaut uses, with the previous generation of suits consisting of around 18,000 components. Not only is the suit responsible for recording astronauts’ vital signs, it also contains a life support system that provides water and oxygen while removing waste CO₂, and it provides a pressurised, water-cooled environment for the astronaut. <strong>In 2022 NASA announced that it would no longer design and service its own space suits</strong> and would instead buy them from private companies: <a href="https://www.nasa.gov/humans-in-space/spacesuit-for-nasas-artemis-iii-moon-surface-mission-debuts/">Axiom</a> for the Artemis mission to the Moon, which partnered with <a href="https://www.axiomspace.com/news/prada-axiom-suit">Prada</a> in October 2023 to help with the design process, and <a href="https://www.collinsaerospace.com/what-we-do/industries/space/space-suits">Collins</a> for the ISS in 2026.</p>
+<figure class="fig narrow"><img src="img/iii-axemu.jpg" width="985" height="1494" alt="The AxEMU spacesuit, black with orange and blue trim, on a stand" loading="lazy"><figcaption>AxEMU, the Artemis III spacesuit prototype. Credit: <a href="https://www.axiomspace.com/axiom-suit">Axiom</a>.</figcaption></figure>
+</section>
+
+<section id="s3">
+<h2>Medical diagnostics in space</h2>
+<p>After monitoring vital signs, it is essential to diagnose any problems that have been detected. However, space is at a premium on the ISS, so it is not possible to bring every medical diagnostic device. Indeed, as laid out in NASA’s <a href="https://ntrs.nasa.gov/api/citations/20100011008/downloads/20100011008.pdf">Portable Diagnostics Technology Assessment for Space Missions</a> (2010), the approach NASA takes to improve resource allocation in space diagnostics is to:</p>
+<blockquote>“Adapt well-tested technology platforms to its needs, rather than innovating new technology platforms.”</blockquote>
+<p>While aversion to risk in critical health infrastructure on space missions is rational, it does not prevent innovation, and examples can be split into three categories: (1) mini-labs, (2) handheld scanners and (3) digital solutions.</p>
+<h3>1. Mini-labs</h3>
+<p>On the ISS, the initial medical diagnosis procedure consisted of storing blood samples in an on-board freezer and analysing them on Earth after the mission, a method completely ineffective for long-term missions. In recent years the ISS has tested several medical diagnostic devices with the aim of building a complete medical system for astronauts on deep space missions:</p>
+<ul class="pts"><li>The <a href="https://www.asc-csa.gc.ca/eng/iss/bio-analyzer.asp">Bio-Analyzer</a> from the Canadian Space Agency (developed by Honeywell, Alentic Microscience, Sensorial and Xiphos Technologies) launched in 2019. <strong>The Bio-Analyzer can produce results in 2–3 hours from just a finger prick of blood, saliva or urine.</strong></li><li><a href="https://www.nasa.gov/centers-and-facilities/glenn/nasa-manages-astronaut-health-with-effective-diagnostics-research/">rHEALTH One</a>, an adapted “Reusable Handheld Electrolyte and Laboratory Technology for Humans”, consists of a miniature flow cytometer adapted for microgravity. Like the Bio-Analyzer, the device analyses blood, saliva and urine to diagnose illnesses or injuries relating to haematology, bone health and radiation exposure.</li><li><a href="https://www.bcm.edu/academic-centers/space-medicine/translational-research-institute/research/trish-innovations/miniaturizing-health-assessments-in-space">1Drop Diagnostics</a> is another portable point-of-care blood analysis competitor, which uses a 64-channel microarray cartridge inserted into a reader that analyses proteins, peptides and nucleotides to measure biomarkers of cardiovascular, kidney and liver function.</li></ul>
+<h3>2. Handheld scanners</h3>
+<p>While mini-labs are excellent at providing a quick analysis of internal biomarkers, they cannot provide imaging. In these cases, a lightweight portable device is needed for diagnosis.</p>
+<ul class="pts"><li>For the diagnosis and treatment of SANS, Optical Coherence Tomography (OCT) is a non-invasive tool that uses light waves to take cross-sectional pictures of the retina and has been used to diagnose SANS on the ISS. In 2020, TRISH and Acucela (a clinical-stage ophthalmology company and wholly owned subsidiary of Kubota Pharmaceutical Holdings) presented a <a href="https://www.businesswire.com/news/home/20200203005254/en/Acucela-Meets-with-NASA-and-TRISH-for-Phase-1-Update-for-SS-OCT-Project">Swept Source OCT</a> (SS-OCT), which uses proprietary laser technology, to replace the existing OCT machine.</li><li>Developed in 2011 by Butterfly Network, the <a href="https://www.businesswire.com/news/home/20210603005345/en/">Butterfly iQ</a> is the first handheld, single-probe whole-body ultrasound system and had its first user demo in space, supported by TRISH, in 2021. Tools such as the Butterfly iQ will help identify swelling of the optic nerve, fluid in the lungs, blood clots and kidney stones.</li></ul>
+<h3>3. Digital solutions</h3>
+<p>While astronauts do have medical training, they will not be specialists in every area. <strong>Digital solutions aim to fill this gap</strong> and provide real-time diagnosis and medical advice.</p>
+<ul class="pts"><li><a href="https://www.bcm.edu/academic-centers/space-medicine/translational-research-institute/research/trish-innovations">VisualDx</a> is one such company, which won a USD 655k grant in 2020 from the <a href="https://www.gatesfoundation.org/">Bill &amp; Melinda Gates Foundation</a> to build a machine learning-powered diagnostic app that can recognise and treat skin conditions without an internet connection. While initially focusing on dermatology, the app is being expanded to provide diagnostics for ocular, oral and musculoskeletal issues. For deep space missions, it is likely that AI-powered autonomous healthcare solutions will partner with the wearable devices discussed earlier to give a full patient prognosis and treatment plan. A similar remote health monitoring solution already exists on Earth from the NASA spinout <a href="https://www.nasa.gov/technology/tech-transfer-spinoffs/astronaut-artificial-intelligence-monitors-patients-at-home/">Ejenta</a>.</li><li>An ESA-funded consortium led by Belgium’s Space Applications Services NV developed an augmented reality prototype headset in 2012, called the <a href="https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Augmented_reality_promises_astronauts_instant_medical_knowhow">Computer Assisted Medical Diagnosis and Surgery System</a> (CAMDASS), that can provide medical expertise to astronauts in real time. Currently CAMDASS focuses on ultrasound examinations but could be applied to other diagnostic areas or surgery.</li></ul>
+<h3>4. Other innovation</h3>
+<p>NASA has also developed the following technologies, which are available for companies to license:</p>
+<ul class="pts"><li>A <a href="https://technology.nasa.gov/patent/TOP2-169">chip</a> that makes diagnoses from your breath.</li><li>An improved <a href="https://technology.nasa.gov/patent/LAR-TOPS-278">stethoscope</a> for screening cardiovascular and pulmonary diseases.</li><li>A <a href="https://technology.nasa.gov/patent/LEW-TOPS-16">mask</a> that measures concentrations of carbon dioxide and oxygen in inhaled and exhaled breath, as well as heart rate, temperature, gas pressure, and inhalation and exhalation airflow rates.</li></ul>
+<p>Missions are also constantly being run on the ISS to further improve knowledge of the effects of microgravity and enable better treatment strategies; see, for example, this <a href="https://www.oncohost.com/news/next-israeli-astronauts-35-experiments-revealed">list of recent Israeli experiments</a>.</p>
+</section>
+
+<section id="s4">
+<h2>Medical treatment in space</h2>
+<p>Having monitored and then diagnosed a health condition, astronauts must then apply a treatment. <strong>But what happens if they don’t have the necessary medication?</strong></p>
+<p>Bioprinting is a type of additive manufacturing, also known as 3D printing, where cells are used as the building material rather than plastic or other materials. On Earth, bioprinting applies cells to a 3D scaffold (not necessary in microgravity) made from biodegradable polymers or collagen, via a sprayed microgel that contains the proteins and vitamins needed to keep the cells alive. While it is currently possible to print <a href="https://www.nature.com/articles/s41413-022-00192-2">bones</a>, <a href="https://www.frontiersin.org/articles/10.3389/fbioe.2021.746564/full">cartilage</a>, <a href="https://3dprintingindustry.com/news/researchers-successful-in-healing-deep-wounds-using-3d-bioprinted-skin-201912/">skin</a> and <a href="https://3dprintingindustry.com/news/tr-biofab-pulls-off-breakthrough-3d-bioprinted-liver-tissue-transplant-192682/">liver tissue</a>, as discussed in a great <a href="https://medicalfuturist.com/3d-bioprinting-overview/">article</a> by Dr Bertalan Meskó, we are a long way from growing fully functioning organs.</p>
+<p>However, the <a href="https://www.sciencedirect.com/science/article/abs/pii/S0094576523006021">results</a> of the Bioprint FirstAid experiment by the European and German space agencies show that <strong>a prototype portable handheld bioprinter works as intended in microgravity</strong> and may be able to offer simpler treatment solutions. The device creates a medical patch from a patient’s own skin cells that is customisable in size and position, which reduces the risk of immune rejection, and is thought to accelerate wound healing, which is known to be <a href="https://eng.vt.edu/magazine/stories/spring-2023/wound-healing-in-space.html#:~:text=Microgravity%20is%20known%20to%20put%20astronauts%20at%20higher%20risk%20of,fibroblasts%2C%20sending%20fibroblasts%20into%20overdrive.">less effective</a> on space missions.</p>
+<p>Crucially, in 2017 findings were <a href="https://www.emerald.com/insight/content/doi/10.1108/RPJ-09-2016-0142/full/html">published</a> showing that 3D printing in microgravity works normally with inorganic materials such as plastic. Therefore, <strong>bioprinting capabilities on long-term space missions could make it possible to produce medicine, food and spare parts for tools on demand</strong>, reducing the mass and cost of materials needed at launch and making health maintenance easier for the crew.</p>
+</section>
+
+<section id="s5">
+<h2>Trends and opportunities</h2>
+<p>Having discussed the risks astronauts face on deep space missions and the methods of health observation, diagnosis and treatment, the trend so far is that <strong>space-based healthcare innovation has been dominated by existing terrestrial companies or small-scale research groups</strong>. This can be disrupted by:</p>
+<ul class="pts"><li><strong>Innovative startups</strong> that can both challenge the terrestrial market and translate their technology into space.</li><li><strong>AI</strong>, particularly in improving medical diagnostics (e.g. signal analysis) and personalised healthcare (e.g. individual treatment plans and bioprinting solutions).</li></ul>
+</section>
+
+<div class="end">
+<div class="fine">
+<p class="note">Originally published with <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-iii">Next Sequence</a>.</p>
+<p class="note">The views expressed here are my own and do not represent those of my employer.</p>
+</div>
+<a class="home" href="../">← Home</a>
+</div>
+</article>
+</div>
+</main>
+
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
+</div>
+
+<script>
+{
+  // reading progress and current section
+  const bar = document.getElementById('bar');
+  const art = document.querySelector('article');
+  const secs = Array.from(art.querySelectorAll('section'));
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height - vh * 0.3)));
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // contact menu
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+<script>
+{
+  const b = document.getElementById('tgl'), root = document.documentElement;
+  const sync = () => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; sync();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  sync();
+}
+</script>
+</body>
+</html>

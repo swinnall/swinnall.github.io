@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam.io · SpaceBio Series: Part II</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="shortcut icon" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="description" content="How gravity shapes everyday life and space research, and the companies that send samples into microgravity. SpaceBio Series, Part II, by Samuel Winnall, PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.72);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
+a:hover{border-bottom-color:rgba(var(--ir),0.9)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;color:var(--ink)}
+[hidden]{display:none !important}
+
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);opacity:0.7;transform-origin:0 0;transform:scaleX(0);z-index:10}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px));font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;z-index:5}
+.top .back{font-size:11px;opacity:0.9}
+.top .r{opacity:0.7}
+
+.wrap{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px,env(safe-area-inset-right,0px)) 140px max(4vw,16px,env(safe-area-inset-left,0px))}
+.head{max-width:956px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;opacity:0.6}
+.kick svg{width:18px;height:22px}
+h1{margin:18px 0 0;font-size:clamp(32px,4.4vw,54px);font-weight:500;letter-spacing:-0.025em;line-height:1.06}
+.meta{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 28px;font-size:14px;color:var(--soft)}
+.meta b{font-weight:500;color:var(--ink)}
+.note{margin:0;font-size:13px;font-style:italic;line-height:1.6;opacity:0.6}
+
+.fig{margin:48px 0}
+.ph{display:inline;background:rgba(var(--ir),0.08);border-radius:2px;padding:0 4px;color:var(--soft)}
+article em{font-style:italic}
+.eq{margin:4px 0 1.4em;padding:14px 18px;border-left:2px solid var(--ink);font:500 18px var(--mono);color:var(--ink)}
+.pts{margin:0 0 1.15em;padding-left:1.1em;color:rgba(var(--ir),0.86)}.pts li{margin:0 0 6px}
+.co{margin:0 0 4px;padding:18px 0 20px;border-top:1px solid var(--line)}
+.co:last-of-type{border-bottom:1px solid var(--line);margin-bottom:28px}
+.co h3{display:flex;gap:12px;align-items:baseline;margin:0 0 12px;font-size:19px;font-weight:600;letter-spacing:-0.01em}
+.co h3 span{font:500 12px var(--mono);opacity:0.5}
+.co dl{display:grid;grid-template-columns:136px minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px;line-height:1.55}
+.co dt{font:11.5px/1.9 var(--mono);opacity:0.6}
+.co dd{margin:0;color:rgba(var(--ir),0.86)}
+@media (max-width:600px){.co dl{grid-template-columns:1fr;gap:0}.co dd{margin-bottom:8px}}
+.fig figcaption{margin:12px 2px 0;font:12px/1.55 'IBM Plex Mono',ui-monospace,monospace;color:#16243A;opacity:0.7}
+.fig figcaption a{color:inherit}
+.fig.narrow img{max-width:440px;margin:0 auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.orig{margin:14px 0 0;font:11.5px/1.6 var(--mono);opacity:0.6}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:56px;margin-top:72px}
+.toc{position:sticky;top:32px;align-self:start;font-size:13px}
+.toc p{margin:0 0 14px;opacity:0.55}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border:none;border-left:1px solid transparent;opacity:0.55;line-height:1.35;transition:opacity 200ms,border-color 200ms}
+.toc a:hover{opacity:0.9}
+.toc a.on{opacity:1;border-left-color:var(--ink)}
+
+article{font-size:17px;line-height:1.7}
+article strong{font-weight:600;color:var(--ink)}
+article p{margin:0 0 1.15em;color:rgba(var(--ir),0.86)}
+article section{scroll-margin-top:32px}
+article section + section,article .fig + section{margin-top:0}
+article section + section{margin-top:56px}
+article h2{margin:0 0 20px;font-size:clamp(21px,2vw,25px);font-weight:500;letter-spacing:-0.015em;line-height:1.25}
+article h2 .sl{display:block;margin-bottom:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;font-weight:500}
+.forces{list-style:none;margin:6px 0 1.4em;padding:0;counter-reset:f}
+.forces li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.forces li:last-child{border-bottom:1px solid var(--line)}
+.forces li::before{content:counter(f,decimal-leading-zero);font-size:12px;opacity:0.5;padding-top:4px}
+
+.end{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;font-size:15px}
+.end .home{flex:none}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:20}
+.fab button{min-height:44px;padding:0 18px;border:1px solid rgba(var(--ir),0.28);border-radius:999px;background:rgba(var(--gr),0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color 200ms,background 200ms}
+.fab button:hover{border-color:rgba(var(--ir),0.7);background:rgba(var(--gr),1)}
+.fab .pl{display:inline-block;margin-left:6px;transition:transform 240ms}
+.fab.open .pl{transform:rotate(45deg)}
+.fab::before{content:"";position:fixed;left:0;right:0;bottom:0;height:min(380px,60vh);background:linear-gradient(to bottom,rgba(var(--gr),0),rgba(var(--gr),0.97) 45%);opacity:0;pointer-events:none;transition:opacity 300ms;z-index:-1}
+.fab.open::before{opacity:1}
+.cmenu{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:10px;padding-right:4px}
+.cmenu a{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-0.01em;border-bottom-color:rgba(var(--ir),0.35)}
+.cmenu a span{display:inline-block;transition:transform 200ms}
+.cmenu a:hover span{transform:translateX(4px)}
+
+/* lab notebook: mono instrument labels */
+:root{--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.top,.kick,.meta,.toc,article h2 .sl,.forces li::before,.note,.fab button{font-family:var(--mono) !important;font-style:normal}
+.kick{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase}
+.meta{font-size:12.5px;letter-spacing:0.02em}
+.toc{font-size:12px}
+.toc p{text-transform:uppercase;letter-spacing:0.08em;font-size:11px}
+.note{font-size:11.5px}
+.fab button{font-size:12.5px;letter-spacing:0.02em}
+.fig{padding:14px;border:1px solid rgba(var(--ir),0.06);background:#fff;border-radius:3px;box-shadow:var(--shadow)}
+.fig img{border-radius:0}
+
+/* theme switch */
+body{transition:background-color 300ms,color 300ms}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tgl{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:none;border-radius:50%;background:none;color:var(--ink);cursor:pointer;opacity:0.75;transition:opacity 200ms,background-color 200ms}
+.tgl:hover{opacity:1;background:rgba(var(--ir),0.07)}
+.tgl svg{width:18px;height:18px}
+.tgl .i-sun{display:none}
+:root[data-theme="dark"] .tgl .i-sun{display:block}
+:root[data-theme="dark"] .tgl .i-moon{display:none}
+@media (max-width:760px){.top .tgl{position:absolute;right:max(3vw,10px,env(safe-area-inset-right,0px));top:12px;margin:0}}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:980px){
+  .body{grid-template-columns:1fr;gap:0;margin-top:48px}
+  .toc{display:none}
+}
+@media (max-width:760px){
+  .top{font-size:9.5px}
+  .top .back{font-size:10px}
+  article{font-size:16.5px}
+  .fab{left:16px;right:16px;align-items:stretch}
+  .cmenu{align-items:center;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="top">
+<a class="back" href="../">← Home</a>
+<span class="tr"><button type="button" class="tgl" id="tgl" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button></span>
+</div>
+
+<main class="wrap">
+<header class="head rise">
+<span class="kick"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="13" cy="13" r="4"/><ellipse cx="13" cy="13" rx="11.5" ry="5" transform="rotate(-24 13 13)"/></svg>D-02 / SpaceBio Series: Part II</span>
+<h1>An introduction to gravity and microgravity enablers</h1>
+<div class="meta"><span><b>Samuel Winnall, PhD</b></span><span>2 March 2024</span></div>
+<p class="orig">First published with Next Sequence in March 2024. Reproduced as written; company details reflect that time.</p>
+</header>
+
+
+<div class="body">
+<nav class="toc" aria-label="Sections">
+<p>Contents</p>
+<ol>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#s1">But what is gravity?</a></li>
+<li><a href="#s2">Real-world relativity</a></li>
+<li><a href="#s3">What about microgravity?</a></li>
+<li><a href="#s4">Who are the key microgravity enablers?</a></li>
+</ol>
+</nav>
+
+<article>
+<section id="intro">
+<h2>Introduction</h2>
+<p>Fire was arguably humankind’s greatest discovery. It enabled us to cook food, see in the dark and ward off animals. Our understanding of fire is deeply rooted in our subconscious, and each of us has a clear idea of what a fire looks like: it’s typically orange, vertical and capricious. What is often forgotten is that <strong>the shape of fire depends on gravity</strong>. A fire burns because oxygen feeds into the bottom of the fire to provide combustion; the hot air expands and rises past the denser cold air, which sinks due to the force of gravity. This cycle resupplies oxygen at the base of the fire and continues the combustion process.</p>
+<figure class="fig"><img src="img/ii-flames.jpg" width="600" height="394" alt="Nine spherical flames burning in microgravity on the ISS, glowing blue and yellow" loading="lazy"><figcaption>Figure 1: NASA’s Flame Design experiment on the International Space Station (June–July 2019).</figcaption></figure>
+<p>But what happens if you take away the gravity? This is one of the fascinating experiments being done on the International Space Station (ISS). In these experiments, shown in Figure 1, hot air expands outwards in all directions and the combustion process relies on oxygen molecules that manage to randomly enter the fire, a process known as molecular diffusion. These fires burn much more slowly, for longer, use less oxygen and burn at about 482 °C, significantly cooler than an orange campfire at 1,100 °C. Scientists also discovered that even once the fire goes out, it can reignite as a “cool flame”. <strong>Understanding how to replicate this on Earth could be revolutionary for more efficient and cleaner combustion.</strong></p>
+<p>Humanity is at a pivotal moment where our understanding of fundamental concepts, such as fire, is being challenged by our developing knowledge of gravity.</p>
+</section>
+
+<section id="s1">
+<h2>But what is gravity?</h2>
+<p>Traditionally, we think of gravity as an apple falling from a tree onto Sir Isaac Newton’s head. <a href="http://www.creatingmycambridge.com/history-stories/newtons-apple-tree/#:~:text=As%20entertaining%20as%20this%20tale,from%20its%20original%20simple%20story.">While this tale is a myth</a>, in <em>Philosophiæ Naturalis Principia Mathematica</em> (1687) Newton did formulate the mathematical relationship between the force between two objects (F), their masses (M<sub>1</sub> and M<sub>2</sub>), the square of the distance between them (r) and the gravitational constant (G):</p>
+<p class="eq">F = G M<sub>1</sub>M<sub>2</sub> / r²</p>
+<p>This Newtonian model is not the whole picture, though. In 1915 Einstein published the General Theory of Relativity, which develops Newtonian mechanics by proposing that, instead of working instantly across distances in space, <strong>gravity acts at the speed of light and is the curvature of spacetime induced by mass and energy</strong>. This means that light, which is massless, bends along curved spacetime, which would not be possible under Newton’s theory.</p>
+<p>One of the early tests of Einstein’s theory was the solar eclipse of 1919, where Eddington confirmed general relativity’s prediction for the deflection of starlight by the Sun. Figure 2 shows a contemporary example, where a luminous red galaxy has gravitationally distorted the light from a distant galaxy behind it, forming an almost perfect ring due to the alignment of the galaxies, lens and observer.</p>
+<figure class="fig"><img src="img/ii-einstein-ring.jpg" width="1014" height="670" alt="A near-perfect blue ring of light around a bright orange galaxy" loading="lazy"><figcaption>Figure 2: The gravity of a luminous red galaxy has gravitationally distorted the light from a much more distant blue galaxy. Credit: ESA/Hubble &amp; NASA.</figcaption></figure>
+<p>Another implication of relativity is <strong>time dilation</strong>: the lengthening or shortening of time when an object is moving close to the speed of light, or when it is in a strong gravitational field.</p>
+<p>To explain this, imagine shining a torch on a space shuttle that’s travelling close to the speed of light, the universe’s speed limit. Standing on the shuttle, you observe the light from the torch as normal, and the light itself is travelling at the speed of light. However, for observers outside the shuttle, nothing can exceed the speed of light, so time appears to pass more slowly for the people in the shuttle to keep the speed of light constant, though the passengers experience time among themselves as normal. Photons, which always travel at the speed of light, experience no time at all.</p>
+<p>Similarly, if you are orbiting close to a black hole, an object with enormous mass, time slows down relative to an observer far away. For example, if you were standing on the event horizon of the black hole Sagittarius A* for just one minute, <a href="https://thinkly.me/thinkly/Post/Index/026VNSG#:~:text=%E2%80%9CIf%20you%20were%20to%20stand,be%20used%20for%20time%20travel.">700 years would pass on Earth</a>.</p>
+<p>While two people experiencing different rates of time is not immediately intuitive and sounds like science fiction, it has very real implications for satellite communication.</p>
+</section>
+
+<section id="s2">
+<h2>Real-world relativity</h2>
+<p>The Global Positioning System (GPS) determines a person’s position on Earth by finding the intersection of signals from four different satellites, measuring the time each signal takes to arrive at the receiver. However, each satellite is travelling at <a href="https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment">3.9 km per second</a>, which slows time by approximately 7 microseconds (millionths of a second) per day. Gravitational time dilation speeds up time by 45 microseconds a day relative to the Earth’s surface. The net effect is <a href="https://philosophersview.com/gps-and-time-dilation/#:~:text=Because%20of%20Time%20Dilation%20the,must%20account%20for%20the%20difference.&amp;text=GR%20predicts%20GPS%20satellites%20gain%2045%20microseconds%20a%20day.">38 microseconds</a> per day, which, although it doesn’t sound like a lot, <strong>would contribute to an error of tens of kilometres accumulating each day if unaccounted for</strong>.</p>
+<p>This brings a new perspective to companies such as Uber, known for its terrestrial taxi service. Uber is not thought of as a space-based company but could not function without space-based GPS. Its subsidiary, Uber Eats, went one step further towards becoming a space-based delivery service at the end of 2021, when it <a href="https://www.uber.com/newsroom/uber-eats-in-space/">delivered food to the ISS</a>. While the effects of time dilation would be negligible, the delivery time of 8 hours and 34 minutes is hard to ignore!</p>
+<figure class="fig narrow"><img src="img/ii-uber-eats.jpg" width="730" height="488" alt="Yusaku Maezawa holding an Uber Eats bag next to Anton Shkaplerov aboard the ISS" loading="lazy"><figcaption>Yusaku Maezawa (left) hand-delivered canned Japanese dishes to Anton Shkaplerov (right) and the rest of the crew on the ISS. Image credit: Uber Eats.</figcaption></figure>
+</section>
+
+<section id="s3">
+<h2>What about microgravity?</h2>
+<p>So far we have discussed the role gravity plays in the world, from classical Newtonian physics, where fire burns upwards, to the real-world implications of Einstein’s general relativity, where time bends with gravity and speed. Microgravity refers to the presence of very small amounts of gravitational force, the effects of which you saw in the fire experiments earlier in the article.</p>
+<p>Microgravity is most famously studied on the ISS, and a common misconception is that astronauts are “weightless” on the ISS because of a lesser force of gravity. This is not the case: while on the Earth’s surface we experience gravitational acceleration of 9.81 m/s², people on the ISS experience about 90% of this. Instead, <strong>it is the free fall of the ISS around the Earth</strong>, at the same rate as the curvature of the Earth, that keeps the ISS and other satellites “weightless” in orbit. The feeling of weightlessness is produced by falling towards the Earth.</p>
+<p>It is this microgravity environment that enables scientists to study terrestrial phenomena in the absence of gravity. In the next three articles, we will go through the impacts microgravity has on:</p>
+<ul class="pts">
+<li><strong>Human health</strong>, e.g. immune dysfunction, bone loss, cardiovascular deconditioning and loss of skeletal muscle</li>
+<li><strong>Farming and terraforming</strong>, e.g. plants’ ability to sense gravity to know in which direction to grow</li>
+<li><strong>Pharmaceutical development</strong>, e.g. crystallisation and stem cell differentiation</li>
+</ul>
+<p>We will also look at the role AI and quantum computing can play in optimising these industries. However, before you can study the effects of microgravity on the ISS, you have to get your samples there.</p>
+</section>
+
+<section id="s4">
+<h2>Who are the key microgravity enablers?</h2>
+<div class="co"><h3><span>01</span>Yuri</h3><dl><dt>Founded</dt><dd>2019</dd><dt>Location</dt><dd>Germany</dd><dt>CEO</dt><dd>Mark Kugel</dd><dt>Stage</dt><dd>Seed</dd><dt>Total raised</dt><dd>USD 4.3 million</dd><dt>Notable investors</dt><dd>Verve Ventures, Sigma Capital, APEX Ventures, Fifty Years, Selvedge Venture, Possible Ventures, Nucleus Capital</dd><dt>Product</dt><dd>Modular bioreactors and incubators for cell cultures, protein crystals or plants in space, and devices to sell or rent that simulate microgravity on Earth.</dd><dt>Success</dt><dd>A team of 30+ space engineers and biologists has worked on 20+ payloads for the ISS in collaboration with NASA, ESA, GSK and Charité Berlin.</dd></dl></div>
+<div class="co"><h3><span>02</span>ATMOS Space Cargo</h3><dl><dt>Founded</dt><dd>2021</dd><dt>Location</dt><dd>Germany</dd><dt>CEO</dt><dd>Sebastian Klaus</dd><dt>Stage</dt><dd>Seed</dd><dt>Total raised</dt><dd>EUR 5.3 million</dd><dt>Notable investors</dt><dd>E2MC Ventures, Amadeus APEX Technology Fund, Seraphim Space, MBG Baden-Württemberg, High-Tech Gründerfonds, OTB Ventures, another.vc, VENTIS Capital</dd><dt>Product</dt><dd>Develops and manufactures space capsules to return cargo from space, from microgravity experiments and commercial products to entire rocket stages.</dd><dt>Success</dt><dd>Recent partnership with Yuri and Rocket Factory Augsburg to provide a fully <a href="https://atmos-space-cargo.com/milestones/eva">end-to-end service</a> for microgravity life science research from 2025.</dd></dl></div>
+<div class="co"><h3><span>03</span>Rocket Factory Augsburg</h3><dl><dt>Founded</dt><dd>2018</dd><dt>Location</dt><dd>Germany</dd><dt>CEO</dt><dd>Stefan Tweraser</dd><dt>Stage</dt><dd>Venture round</dd><dt>Total raised</dt><dd>USD 37.3 million</dd><dt>Notable investors</dt><dd>European Space Agency Business Incubation Centre, Kohlberg Kravis Roberts</dd><dt>Product</dt><dd>Develops launch vehicles and in-orbit mobility solutions, enabling satellite operators to deploy satellite constellations in a fraction of the time of current standards.</dd><dt>Success</dt><dd>In November 2023 it won the second round of the payload competition for German launcher systems, enabling <a href="https://www.rfa.space/rfa-flies-eight-customers-second-flight/">eight customers</a> to fly on the second test flight of its RFA ONE rocket.</dd></dl></div>
+<div class="co"><h3><span>04</span>Varda</h3><dl><dt>Founded</dt><dd>2020</dd><dt>Location</dt><dd>USA</dd><dt>CEO</dt><dd>Will Bruey</dd><dt>Stage</dt><dd>Series B</dd><dt>Total raised</dt><dd>USD 51 million</dd><dt>Notable investors</dt><dd>Founders Fund, Khosla Ventures, Lux, General Catalyst, Caffeinated Capital, AlsoCapital+</dd><dt>Product</dt><dd>Varda’s W-Series is the only all-in-one commercial satellite and re-entry vehicle built specifically for the return of materials from orbit.</dd><dt>Success</dt><dd>A partnership with <a href="https://www.cnbc.com/2022/08/05/varda-signs-nasa-partnerships-for-space-factory-demo-flight-next-year.html">NASA</a> allows Varda to purchase and make heat-shield material in-house.</dd></dl></div>
+<div class="co"><h3><span>05</span>Space Forge</h3><dl><dt>Founded</dt><dd>2018</dd><dt>Location</dt><dd>UK</dd><dt>CEO</dt><dd>Joshua Western</dd><dt>Stage</dt><dd>Seed</dd><dt>Total raised</dt><dd>USD 11.1 million</dd><dt>Notable investors</dt><dd>UK Space Agency, Intel Ignite, SpaceFund, Type One Ventures, World Fund</dd><dt>Product</dt><dd>A returnable, reusable and scalable factory tailored to off-planet manufacturing or innovative research needs.</dd><dt>Success</dt><dd>Awarded GBP 7.9 million in November 2023 by the UK Space Agency to build a <a href="https://www.spaceforge.com/news/space-forge-secures-ps7-9-million-uk-space-agency-funding-to-build-pioneering-national-microgravity-research-centre">National Microgravity Research Centre</a> for advanced materials research into inorganic crystal structures for use in electronics, such as semiconductors.</dd></dl></div>
+<div class="co"><h3><span>06</span>Gravitilab</h3><dl><dt>Founded</dt><dd>2018</dd><dt>Location</dt><dd>UK</dd><dt>CEO</dt><dd>Rob Adlard</dd><dt>Stage</dt><dd>Seed</dd><dt>Total raised</dt><dd>GBP 2.2 million</dd><dt>Notable investors</dt><dd>British Design Fund, UK Space Agency</dd><dt>Product</dt><dd>A low-cost, end-to-end and fast provider of short-timescale (5–12 seconds or 5–7 minutes) microgravity solutions for small payloads.</dd><dt>Success</dt><dd>A strong team of 26 people with a pipeline of over 20 customers.</dd></dl></div>
+<div class="co"><h3><span>07</span>Precious Payload</h3><dl><dt>Founded</dt><dd>2017</dd><dt>Location</dt><dd>USA</dd><dt>CEO</dt><dd>Andrew Maximov</dd><dt>Stage</dt><dd>Seed</dd><dt>Total raised</dt><dd>USD 1.5 million</dd><dt>Notable investors</dt><dd>Creative Destruction Lab, Tim Draper, Hub71</dd><dt>Product</dt><dd>An online SaaS platform that manages satellite mission planning, technical assessment of satellite launches, and supply chain logistics from mission inception to launch.</dd><dt>Success</dt><dd>Worked on more than 100 successful space missions.</dd></dl></div>
+<p>Lastly, while not enabling microgravity research, notable mention must go to <a href="https://www.intuitivemachines.com/im-1">Intuitive Machines</a>, whose robotic lunar lander IM-1 completed the first US lunar landing since the final Apollo mission, Apollo 17, in 1972, on 22 February. This also marks <strong>the first lunar landing by a private company</strong> and is a major milestone for commercial space services. NASA paid Intuitive Machines USD 118 million under a programme known as <a href="https://www.nasa.gov/reference/commercial-lunar-payload-services/">Commercial Lunar Payload Services</a> (CLPS) to deliver six instruments to the Moon. That price is a fraction of the USD 0.5–1 billion estimated by Thomas Zurbuchen, the former NASA official who founded the CLPS programme in 2018, for an equivalent lander designed, built and operated by NASA alone.</p>
+<p>Here comes the exciting era of increasingly low-cost and competitive space commercialisation!</p>
+</section>
+
+<div class="end">
+<div class="fine">
+<p class="note">Originally published with <a href="https://nextsequencevc.substack.com/p/spacebio-series-part-ii">Next Sequence</a>.</p>
+<p class="note">The views expressed here are my own and do not represent those of my employer.</p>
+</div>
+<a class="home" href="../">← Home</a>
+</div>
+</article>
+</div>
+</main>
+
+<div class="fab" id="fab">
+<div class="cmenu" id="cmenu" hidden>
+<a class="rise" href="https://www.linkedin.com/in/samuel-winnall">Connect with me on LinkedIn <span aria-hidden="true">→</span></a>
+<a class="rise" style="animation-delay:90ms" href="https://futureplanetcapital.com/contact-us">Submit your pitch deck <span aria-hidden="true">→</span></a>
+</div>
+<button type="button" id="openContact" aria-expanded="false" aria-controls="cmenu">Building in this space? <span class="pl" aria-hidden="true">+</span></button>
+</div>
+
+<script>
+{
+  // reading progress and current section
+  const bar = document.getElementById('bar');
+  const art = document.querySelector('article');
+  const secs = Array.from(art.querySelectorAll('section'));
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height - vh * 0.3)));
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // contact menu
+  const fab = document.getElementById('fab'), cbtn = document.getElementById('openContact'), cmenu = document.getElementById('cmenu');
+  const setMenu = (open) => {
+    fab.classList.toggle('open', open); cmenu.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open) cmenu.querySelectorAll('.rise').forEach((r) => { r.style.animationName = 'none'; void r.offsetWidth; r.style.animationName = ''; });
+  };
+  cbtn.addEventListener('click', () => setMenu(cmenu.hidden));
+  document.addEventListener('click', (e) => { if (!fab.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cbtn.focus(); } });
+}
+</script>
+<script>
+{
+  const b = document.getElementById('tgl'), root = document.documentElement;
+  const sync = () => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; sync();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  sync();
+}
+</script>
+</body>
+</html>
