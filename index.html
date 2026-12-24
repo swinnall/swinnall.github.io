@@ -85,7 +85,13 @@ a.iss:hover,.tray.open a.iss:hover{transform:translateY(-6px) rotate(-.6deg)}
 .supp:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
 .hint{position:absolute;left:50%;top:100%;transform:translate(-50%,40px);font-size:11px;white-space:nowrap;border-bottom:1px solid rgba(var(--ir),.45)}
 .ilab{display:flex;justify-content:space-between;margin:18px 34px 0 44px;font-size:11px;opacity:.6}
-.ilab.v1{justify-content:flex-start;margin:18px 0 0}
+.ilab.v1{justify-content:flex-start;margin:0}
+.sw{display:contents}
+.issues{grid-template-rows:auto auto;row-gap:18px}
+.issues>.iss{grid-row:1}
+.supp{grid-row:1;grid-column:4}
+.sw .ilab{grid-row:2;grid-column:4;margin:0 34px 0 44px}
+.issues>.ilab.v1{grid-row:2;grid-column:1/4}
 .tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height 600ms cubic-bezier(.2,.7,.2,1),opacity 400ms,margin-top 400ms}
 .tray.open{max-height:520px;opacity:1;margin-top:56px;overflow:visible}
 .tray .iss{opacity:0;transform:translateY(16px);transition:transform 420ms cubic-bezier(.2,.7,.2,1),opacity 420ms}
@@ -279,18 +285,18 @@ body{transition:background-color 300ms,color 300ms}
   .how{grid-template-columns:1fr;gap:36px;margin-top:48px}
 }
 @media (max-width:1000px){
-  .issues{display:flex;overflow-x:auto;gap:16px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
+  .issues{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(260px,62%);overflow-x:auto;column-gap:16px;row-gap:28px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
   .issues>*{flex:0 0 min(260px,62%);scroll-snap-align:start}
   .issues>.sw{flex-basis:min(260px,62%)}
-  .supp{margin:0 8px}
   .supp .iss:nth-child(1){transform:rotate(-3deg) translateX(-4px)}
   .supp .iss:nth-child(2){transform:rotate(-1.5deg) translateX(-2px)}
   .supp .iss:nth-child(4){transform:rotate(1.5deg) translateX(2px)}
   .supp .iss:nth-child(5){transform:rotate(3deg) translateX(4px)}
-  .sw .ilab{margin:28px 8px 0}
+  .sw .ilab{margin:0 8px}
+  .issues>.ilab{scroll-snap-align:none}
   .hint{transform:translate(-50%,60px)}
   .issues{padding-bottom:52px}
-  .issues>.sw{margin-right:14px}
+  .supp{margin:0 14px 0 8px;scroll-snap-align:start}
   .tray{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * max(4vw,16px));margin-right:calc(-1 * max(4vw,16px));padding:0 max(4vw,16px) 12px}
   .tray.open{max-height:none;overflow-x:auto}
   .tray>.iss{flex:0 0 min(220px,56%);scroll-snap-align:start}
@@ -370,8 +376,8 @@ body{transition:background-color 300ms,color 300ms}
 <div class="iss paper"><span class="mh"><span>SpaceBio Series</span><span>Part I</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="12"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(-24 50 50)"/><circle cx="88" cy="34" r="3" fill="currentColor"/></svg></span><h3>Why space, why now</h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>SpaceBio Series</span><span>Part II</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6" fill="currentColor"/><path d="M20 50h-12M92 50h-12"/></svg></span><h3>Gravity and microgravity</h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>SpaceBio Series</span><span>Part III</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M50 10v80M10 50h80"/><circle cx="50" cy="50" r="22"/><circle cx="72" cy="28" r="4" fill="currentColor"/></svg></span><h3>Medicine in space</h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>SpaceBio Series</span><span>Part IV</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="30" width="56" height="40" rx="20"/><circle cx="64" cy="50" r="6" fill="currentColor"/><path d="M50 10v14M50 76v14"/></svg></span><h3>Farming in space</h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>SpaceBio Series</span><span>Part V</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="35" cy="55" r="20"/><circle cx="65" cy="45" r="20"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></span><h3>Making medicines in space</h3><span class="ft"><span>With Hummingbird Ventures</span></span></div>
 <span class="hint" id="hint">Open series +</span></div>
 <div class="ilab"><span>SpaceBio Series</span><span>5 parts</span></div></div>
-</div>
 <div class="ilab v1"><span>Vol. I · Policy essays</span></div>
+</div>
 <div class="tray" id="tray">
 <a class="iss paper" href="essays/spacebio-part-i.html"><span class="mh"><span>SpaceBio Series</span><span>Part I</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="12"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(-24 50 50)"/><circle cx="88" cy="34" r="3" fill="currentColor"/></svg></span><h3>Why space, why now</h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
 <a class="iss paper" href="essays/spacebio-part-ii.html"><span class="mh"><span>SpaceBio Series</span><span>Part II</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6" fill="currentColor"/><path d="M20 50h-12M92 50h-12"/></svg></span><h3>Gravity and microgravity</h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
