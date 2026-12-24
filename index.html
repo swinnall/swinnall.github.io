@@ -74,10 +74,12 @@ a.iss:hover,.tray.open a.iss:hover{transform:translateY(-6px) rotate(-.6deg)}
 .supp .iss:nth-child(2){transform:rotate(-3deg) translateX(-5px)}
 .supp .iss:nth-child(4){transform:rotate(3deg) translateX(5px)}
 .supp .iss:nth-child(5){transform:rotate(6deg) translateX(10px)}
+@media (hover:hover){
 .supp:hover .iss:nth-child(1){transform:rotate(-16deg) translateX(-60px)}
 .supp:hover .iss:nth-child(2){transform:rotate(-8deg) translateX(-30px)}
 .supp:hover .iss:nth-child(4){transform:rotate(8deg) translateX(30px)}
 .supp:hover .iss:nth-child(5){transform:rotate(16deg) translateX(60px)}
+}
 .supp.open .iss{transform:none !important;opacity:.35}
 .supp.open .iss:last-of-type{opacity:1}
 .supp:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
@@ -279,7 +281,16 @@ body{transition:background-color 300ms,color 300ms}
 @media (max-width:1000px){
   .issues{display:flex;overflow-x:auto;gap:16px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
   .issues>*{flex:0 0 min(260px,62%);scroll-snap-align:start}
-  .issues>.sw{flex-basis:min(300px,72%)}
+  .issues>.sw{flex-basis:min(260px,62%)}
+  .supp{margin:0 8px}
+  .supp .iss:nth-child(1){transform:rotate(-3deg) translateX(-4px)}
+  .supp .iss:nth-child(2){transform:rotate(-1.5deg) translateX(-2px)}
+  .supp .iss:nth-child(4){transform:rotate(1.5deg) translateX(2px)}
+  .supp .iss:nth-child(5){transform:rotate(3deg) translateX(4px)}
+  .sw .ilab{margin:28px 8px 0}
+  .hint{transform:translate(-50%,60px)}
+  .issues{padding-bottom:52px}
+  .issues>.sw{margin-right:14px}
   .tray{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * max(4vw,16px));margin-right:calc(-1 * max(4vw,16px));padding:0 max(4vw,16px) 12px}
   .tray.open{max-height:none;overflow-x:auto}
   .tray>.iss{flex:0 0 min(220px,56%);scroll-snap-align:start}
