@@ -312,6 +312,17 @@ body{transition:background-color 300ms,color 300ms}
   .how{margin-top:40px}
 }
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+.why{grid-template-columns:minmax(0,1fr) !important}.why>*{grid-column:1 !important}
+.sec h2,.map .sec h2,.lib .sec h2,.trk .sec h2,.how .sec h2{margin:0 !important;font:600 clamp(20px,2vw,26px)/1.15 'Inter Tight',system-ui,sans-serif !important;letter-spacing:-0.02em !important;text-transform:none !important;opacity:1 !important}
+.sec h2::before{content:none !important;display:none !important}
+.sn{font:500 12px var(--mono);letter-spacing:.06em}
+.map .sec{margin-bottom:22px}.lib .sec{margin-bottom:28px}
+.sec{display:flex;align-items:baseline;gap:18px}
+.sn{font:600 clamp(20px,2vw,26px)/1.15 'Inter Tight',system-ui,sans-serif;letter-spacing:-0.02em}
+.sec{gap:12px !important}
+.why .big,.why .cap{text-align:center}
+.why .sec{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -325,13 +336,13 @@ body{transition:background-color 300ms,color 300ms}
 <h1 class="rise">Biology will underpin the next generation of hardware.</h1>
 
 <section class="why rise" id="why" style="animation-delay:150ms" aria-label="Why now">
-<span class="lab">Why now?</span>
+<div class="sec"><span class="sn">01</span><h2>Why now</h2></div>
 <p class="big">Biology is <button type="button" class="kw" data-k="efficient">efficient</button>, <button type="button" class="kw" data-k="engineerable">engineerable</button> and <span style="white-space:nowrap"><button type="button" class="kw" data-k="strategic">strategic</button>.</span></p>
 <p class="cap" id="whyCap" aria-live="polite"></p>
 </section>
 
 <section class="map rise" style="animation-delay:450ms" aria-label="Technology map">
-<h2>Where biology meets hardware</h2>
+<div class="sec"><span class="sn">02</span><h2>Where biology meets hardware</h2></div>
 <div class="graph" id="graph" role="group" aria-label="Map of how biology underpins new hardware">
 <span class="note">*Non-exhaustive</span>
 <p class="gcap" id="gcap" aria-live="polite"></p>
@@ -339,7 +350,7 @@ body{transition:background-color 300ms,color 300ms}
 </section>
 
 <section class="lib rise" style="animation-delay:200ms" aria-label="Library">
-<h2>Library</h2>
+<div class="sec"><span class="sn">03</span><h2>Library</h2></div>
 <div class="issues">
 <a class="iss" id="iss1" href="essays/europes-pricing-dilemma.html"><span class="mh"><span>Biology as hardware</span><span>No. 01</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 50 L35 20 L65 38 L95 8"/><circle cx="35" cy="20" r="3" fill="currentColor"/><circle cx="65" cy="38" r="3"/><circle cx="95" cy="8" r="3"/></svg></span><h3>Europe’s pricing dilemma</h3><span class="ft"><span>Jun 2026</span><span>Read →</span></span></a>
 <div class="iss paper"><span class="mh"><span>Biology as hardware</span><span>No. 02</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="10" width="24" height="40"/><rect x="38" y="22" width="24" height="28"/><rect x="66" y="34" width="24" height="16"/></svg></span><h3>Who will fund UK biotech’s growth?</h3><span class="ft"><span>Coming soon</span></span></div>
@@ -362,7 +373,7 @@ body{transition:background-color 300ms,color 300ms}
 
 <section class="trk" id="tracker" aria-labelledby="trkT">
 <div class="trkl">
-<h2 id="trkT">Policy tracker</h2>
+<div class="sec"><span class="sn">04</span><h2 id="trkT">Policy tracker</h2></div>
 <p>The pivotal decisions of the last 12 months shaping biotech capital, supply chains and access to medicines.</p>
 </div>
 <div class="tbox">
@@ -395,7 +406,7 @@ body{transition:background-color 300ms,color 300ms}
 
 <section class="how" id="how" aria-labelledby="howT">
 <div class="howl">
-<h2 id="howT">How I support innovation</h2>
+<div class="sec"><span class="sn">05</span><h2 id="howT">How I support innovation</h2></div>
 </div>
 <div class="pwrap">
 <div class="br b1 rise"><span class="bl">I’ve published here</span><span class="brace" aria-hidden="true"></span></div>
