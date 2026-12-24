@@ -285,18 +285,20 @@ body{transition:background-color 300ms,color 300ms}
   .how{grid-template-columns:1fr;gap:36px;margin-top:48px}
 }
 @media (max-width:1000px){
-  .issues{display:grid;grid-auto-flow:column;grid-template-columns:repeat(4,min(260px,62%)) 0px;grid-auto-columns:min(260px,62%);overflow-x:auto;column-gap:16px;row-gap:28px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
+  .issues{display:grid;grid-auto-flow:column;grid-template-columns:repeat(4,min(260px,62%)) 0px;grid-auto-columns:min(260px,62%);overflow-x:auto;column-gap:22px;row-gap:36px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
   .issues>*{flex:0 0 min(260px,62%);scroll-snap-align:start}
   .issues>.sw{flex-basis:min(260px,62%)}
-  .supp .iss:nth-child(1){transform:rotate(-5deg) translateX(-6px)}
-  .supp .iss:nth-child(2){transform:rotate(-3.75deg) translateX(-4.5px)}
-  .supp .iss:nth-child(3){transform:rotate(-2.5deg) translateX(-3px)}
-  .supp .iss:nth-child(4){transform:rotate(-1.25deg) translateX(-1.5px)}
-  .supp .iss:nth-child(5){transform:none}
+  .supp .iss:nth-child(1){transform:rotate(-3deg) translateX(-4px)}
+  .supp .iss:nth-child(2){transform:rotate(-2.25deg) translateX(-3px)}
+  .supp .iss:nth-child(3){transform:rotate(-1.5deg) translateX(-2px)}
+  .supp .iss:nth-child(4){transform:rotate(-.75deg) translateX(-1px)}
+  .supp .iss:nth-child(5){transform:none;position:relative;height:100%}
+  .supp{aspect-ratio:auto}
+  .issues{align-items:stretch}
   .sw .ilab{margin:0}
   .issues>.ilab{scroll-snap-align:none}
-  .hint{transform:translate(-50%,60px)}
-  .issues{padding-bottom:52px}
+  .hint{transform:translate(-50%,72px)}
+  .issues{padding-bottom:64px}
   .supp{margin:0;scroll-snap-align:start}
   .tray{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * max(4vw,16px));margin-right:calc(-1 * max(4vw,16px));padding:0 max(4vw,16px) 12px}
   .tray.open{max-height:none;overflow-x:auto}
