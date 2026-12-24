@@ -21,8 +21,8 @@
    COLOUR night navy ground, warm ivory ink, faint ivory rules
    TYPE Inter Tight throughout
    LAYOUT wide: headline, why-now band, essays | graph; narrow: one column */
-:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.62);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
-:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--shadow:none;color-scheme:dark}
+:root{--ink:#16243A;--ground:#F1EDE3;--ir:22,36,58;--gr:241,237,227;--paper:#FBF9F4;--line:rgba(var(--ir),0.14);--soft:rgba(var(--ir),0.62);--shadow:0 1px 2px rgba(22,36,58,0.05),0 10px 28px -6px rgba(22,36,58,0.14);color-scheme:light}
+:root[data-theme="dark"]{--ink:#E6E1D6;--ground:#0B0D12;--ir:230,225,214;--gr:11,13,18;--paper:#151922;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--ir),0.3)}
@@ -53,33 +53,45 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 @keyframes capin{from{opacity:0;transform:translateY(4px)}to{opacity:.75;transform:none}}
 .cap{grid-column:2;margin:0;min-height:1.6em;font-size:15px;font-style:italic;line-height:1.55;opacity:0.75}
 
-.body{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
-.essays h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
-.flow{position:relative;list-style:none;margin:0;padding:0}
-.ess:not(:last-child)::after{content:"";position:absolute;left:17px;top:22px;bottom:-22px;border-left:1px solid rgba(var(--ir),0.28);transform-origin:50% 0;transform:scaleY(var(--rail,1))}
-.doc{transition:transform 300ms cubic-bezier(.2,.7,.2,1)}
-.ess.on .doc{transform:rotate(-4deg)}
-.ess.on .doc svg path + path{animation:fold 600ms ease-in-out}
+.lib{margin-top:96px}
+.lib h2{margin:0 0 28px;font-weight:500}
+.graph{max-width:900px;margin:0 auto}
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:22px;align-items:end}
+.iss{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:14px 14px 16px;border:none;border-radius:2px;background:var(--ink);color:var(--ground);transition:transform 320ms cubic-bezier(.2,.7,.2,1),opacity 320ms;box-shadow:0 1px 2px rgba(22,36,58,.08),0 12px 26px -12px rgba(22,36,58,.35)}
+.iss .mh{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid currentColor}
+.iss .art{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 0}
+.iss .art svg{width:70%;height:auto;max-height:100%}
+.iss h3{margin:0;font-size:clamp(17px,1.6vw,21px);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.iss .ft{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;font-size:10.5px;opacity:.85}
+.iss.paper{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(var(--ir),.35),0 12px 26px -14px rgba(22,36,58,.25)}
+.iss.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(var(--ir),.35);opacity:.75}
+:root[data-theme="dark"] .iss{box-shadow:inset 0 0 0 1px rgba(var(--ir),.2)}
+a.iss:hover,.tray.open a.iss:hover{transform:translateY(-6px) rotate(-.6deg)}
+#iss1.shake .art svg{animation:jiggle 600ms ease-in-out}
+.supp{position:relative;display:block;aspect-ratio:3/4;margin:0 34px 0 44px;cursor:pointer}
+.supp .iss{position:absolute;inset:0;transform-origin:50% 100%;pointer-events:none}
+.supp .iss:nth-child(1){transform:rotate(-6deg) translateX(-10px)}
+.supp .iss:nth-child(2){transform:rotate(-3deg) translateX(-5px)}
+.supp .iss:nth-child(4){transform:rotate(3deg) translateX(5px)}
+.supp .iss:nth-child(5){transform:rotate(6deg) translateX(10px)}
+.supp:hover .iss:nth-child(1){transform:rotate(-16deg) translateX(-60px)}
+.supp:hover .iss:nth-child(2){transform:rotate(-8deg) translateX(-30px)}
+.supp:hover .iss:nth-child(4){transform:rotate(8deg) translateX(30px)}
+.supp:hover .iss:nth-child(5){transform:rotate(16deg) translateX(60px)}
+.supp.open .iss{transform:none !important;opacity:.35}
+.supp.open .iss:last-of-type{opacity:1}
+.supp:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.hint{position:absolute;left:50%;top:100%;transform:translate(-50%,40px);font-size:11px;white-space:nowrap;border-bottom:1px solid rgba(var(--ir),.45)}
+.ilab{display:flex;justify-content:space-between;margin:18px 34px 0 44px;font-size:11px;opacity:.6}
+.ilab.v1{justify-content:flex-start;margin:18px 0 0}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height 600ms cubic-bezier(.2,.7,.2,1),opacity 400ms,margin-top 400ms}
+.tray.open{max-height:520px;opacity:1;margin-top:56px;overflow:visible}
+.tray .iss{opacity:0;transform:translateY(16px);transition:transform 420ms cubic-bezier(.2,.7,.2,1),opacity 420ms}
+.tray.open .iss{opacity:1;transform:none}
+.tray .iss h3{font-size:17px}
+.tray .ph{background:rgba(var(--gr),.0);opacity:.75}
 @keyframes fold{50%{transform:translate(-1px,1px)}}
 @media (prefers-reduced-motion:reduce){.why.auto .kw.on::after{animation:none}}
-.ess{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:18px;padding:0 0 34px;transition:opacity 240ms}
-.ess:last-child{padding-bottom:0}
-.flow.has .ess{opacity:0.55}
-.flow.has .ess.on{opacity:1}
-.doc{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:36px;height:44px;background:var(--ground)}
-.doc svg{width:26px;height:32px;transition:transform 240ms}
-.ess.on .doc svg{transform:translateY(-2px) scale(1.06)}
-.ess .eb{display:block;color:var(--ink);width:100%;text-align:left;background:none;border:none;padding:2px 0 0;cursor:pointer}
-.num{font-size:12px;opacity:0.5;font-variant-numeric:tabular-nums}
-.ess h3{margin:4px 0 8px;font-size:clamp(19px,1.8vw,22px);font-weight:500;letter-spacing:-0.01em;line-height:1.2}
-.ess p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
-.ess a.eb{border:none}
-.read{display:inline-block;margin-top:10px;font-size:13px;padding-bottom:1px;border-bottom:1px solid rgba(var(--ir),0.45)}
-.read span{display:inline-block;transition:transform 200ms}
-.ess a.eb:hover .read span{transform:translateX(4px)}
-.ess .eb{transform-origin:0 50%;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}
-.ess.on button{transform:scale(1.04)}
-.soon{display:block;margin-top:8px;font-size:11.5px;font-style:italic;opacity:0.5}
 
 .map{position:relative}
 .map h2{margin:0 0 22px;font-size:13px;font-weight:500;opacity:0.55}
@@ -126,17 +138,15 @@ h1{margin:0;max-width:820px;font-size:clamp(30px,4vw,50px);font-weight:500;lette
 
 /* lab notebook: mono instrument labels, section readouts, framed graph */
 :root{--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
-.top,.lab,.essays h2,.map h2,.num,.pn,.soon,.read,.bl,.note,.node.leaf .lt span,.fab button,.gcap{font-family:var(--mono) !important;font-style:normal}
-.lab,.essays h2,.map h2{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
+.top,.lab,.lib h2,.iss .mh,.iss .ft,.ilab,.hint,.map h2,.num,.pn,.soon,.read,.bl,.note,.node.leaf .lt span,.fab button,.gcap{font-family:var(--mono) !important;font-style:normal}
+.lab,.lib h2,.map h2{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .lab::before{content:"01 / "}
-.essays h2::before{content:"02 / "}
-.map h2::before{content:"03 / "}
+.map h2::before{content:"02 / "}
+.lib h2::before{content:"03 / "}
 .how h2::before{content:"05 / Support";display:block;margin-bottom:14px;font:500 11.5px var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
-.num::before{content:"E-"}
 .pn::before{content:"S-"}
 .node.leaf .lt span{font-size:10px !important;letter-spacing:0 !important}
 .fab button{font-size:12.5px;letter-spacing:0.02em}
-.read{font-size:12px;letter-spacing:0.04em;text-transform:uppercase}
 .graph{background-image:linear-gradient(rgba(var(--ir),0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ir),0.06) 1px,transparent 1px);background-size:5cqw 5cqw;background-position:-1px -1px}
 .crn{position:absolute;width:10px;height:10px;border:0 solid rgba(var(--ir),0.7);pointer-events:none}
 .crn.k-tl{left:0;top:0;border-width:1px 0 0 1px}.crn.k-tr{right:0;top:0;border-width:1px 1px 0 0}
@@ -180,7 +190,6 @@ body{transition:background-color 300ms,color 300ms}
 .me:hover{transform:translateY(-3px)}
 .me .mecap{font:500 10px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;opacity:0.6}
 .me canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated}
-#ess1doc.shake svg{animation:jiggle 600ms ease-in-out}
 @keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-8deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
 .me canvas.shake{animation:jiggle 600ms ease-in-out}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 18px);margin-left:calc(-1 * min(350px, 50vw - 24px) + var(--shift,0px));text-align:left;line-height:1.4;z-index:40;width:min(700px,calc(100vw - 48px));box-shadow:0 24px 48px -18px rgba(var(--ir),0.35);border:2px solid var(--ink);background:var(--ground);transform-origin:50% 100%;animation:pop 260ms cubic-bezier(.2,.7,.2,1)}
@@ -265,9 +274,15 @@ body{transition:background-color 300ms,color 300ms}
 .rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both}
 
 @media (max-width:1180px){
-  .body{grid-template-columns:1fr;gap:72px}
-  .essays{max-width:640px}
   .how{grid-template-columns:1fr;gap:36px;margin-top:48px}
+}
+@media (max-width:1000px){
+  .issues{display:flex;overflow-x:auto;gap:16px;padding:10px max(4vw,16px) 24px;margin:0 calc(-1 * max(4vw,16px));scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 max(4vw,16px)}
+  .issues>*{flex:0 0 min(260px,62%);scroll-snap-align:start}
+  .issues>.sw{flex-basis:min(300px,72%)}
+  .tray{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * max(4vw,16px));margin-right:calc(-1 * max(4vw,16px));padding:0 max(4vw,16px) 12px}
+  .tray.open{max-height:none;overflow-x:auto}
+  .tray>.iss{flex:0 0 min(220px,56%);scroll-snap-align:start}
 }
 @media (max-width:760px){
   .why{grid-template-columns:1fr}
@@ -315,25 +330,6 @@ body{transition:background-color 300ms,color 300ms}
 <p class="cap" id="whyCap" aria-live="polite"></p>
 </section>
 
-<div class="body">
-<section class="essays" aria-label="Essays">
-<h2>Essays</h2>
-<ol class="flow" id="flow">
-<li class="ess rise" style="animation-delay:300ms" data-a="0">
-<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<a class="eb" href="essays/europes-pricing-dilemma.html"><span class="num">01</span><h3>Europe’s pricing dilemma</h3><p>US drug-pricing policy forces Europe to choose: dependence on the US, dependence on China, or autonomy.</p><span class="read">Available here <span aria-hidden="true">→</span></span></a>
-</li>
-<li class="ess rise" style="animation-delay:450ms" data-a="1">
-<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<button type="button" class="eb" aria-pressed="false"><span class="num">02</span><h3>Who will fund UK biotech’s growth?</h3><p>Investment screening in the UK, US and China is narrowing which capital can back growth rounds, and on what terms.</p><span class="soon">Coming soon</span></button>
-</li>
-<li class="ess rise" style="animation-delay:600ms" data-a="2">
-<span class="doc" aria-hidden="true"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5h15l8 8v21h-23z"/><path d="M16.5 1.5v8h8"/><path d="M6 15h14M6 19.5h14M6 24h9" opacity="0.7"/></svg></span>
-<button type="button" class="eb" aria-pressed="false"><span class="num">03</span><h3>Biology as a supply chain</h3><p>UK engineering biology could replace fragile supply chains, but only if capital backs it from seed to scale.</p><span class="soon">Coming soon</span></button>
-</li>
-</ol>
-</section>
-
 <section class="map rise" style="animation-delay:450ms" aria-label="Technology map">
 <h2>Where biology meets hardware</h2>
 <div class="graph" id="graph" role="group" aria-label="Map of how biology underpins new hardware">
@@ -341,7 +337,27 @@ body{transition:background-color 300ms,color 300ms}
 <p class="gcap" id="gcap" aria-live="polite"></p>
 </div>
 </section>
+
+<section class="lib rise" style="animation-delay:200ms" aria-label="Library">
+<h2>Library</h2>
+<div class="issues">
+<a class="iss" id="iss1" href="essays/europes-pricing-dilemma.html"><span class="mh"><span>Biology as hardware</span><span>No. 01</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 50 L35 20 L65 38 L95 8"/><circle cx="35" cy="20" r="3" fill="currentColor"/><circle cx="65" cy="38" r="3"/><circle cx="95" cy="8" r="3"/></svg></span><h3>Europe’s pricing dilemma</h3><span class="ft"><span>Jun 2026</span><span>Read →</span></span></a>
+<div class="iss paper"><span class="mh"><span>Biology as hardware</span><span>No. 02</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="10" width="24" height="40"/><rect x="38" y="22" width="24" height="28"/><rect x="66" y="34" width="24" height="16"/></svg></span><h3>Who will fund UK biotech’s growth?</h3><span class="ft"><span>Coming soon</span></span></div>
+<div class="iss ghost"><span class="mh"><span>Biology as hardware</span><span>No. 03</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"><circle cx="20" cy="30" r="8"/><circle cx="50" cy="30" r="8"/><circle cx="80" cy="30" r="8"/><path d="M28 30h14M58 30h14"/></svg></span><h3>Biology as a supply chain</h3><span class="ft"><span>Coming soon</span></span></div>
+<div class="sw"><div class="supp" id="supp" role="button" tabindex="0" aria-expanded="false" aria-controls="tray" aria-label="Open the space biology supplement">
+<div class="iss paper"><span class="mh"><span>Space biology</span><span>D-01</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="12"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(-24 50 50)"/><circle cx="88" cy="34" r="3" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 1</span></h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>Space biology</span><span>D-02</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6" fill="currentColor"/><path d="M20 50h-12M92 50h-12"/></svg></span><h3><span class="ph">Space biology, part 2</span></h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>Space biology</span><span>D-03</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M50 10v80M10 50h80"/><circle cx="50" cy="50" r="22"/><circle cx="72" cy="28" r="4" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 3</span></h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>Space biology</span><span>D-04</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="30" width="56" height="40" rx="20"/><circle cx="64" cy="50" r="6" fill="currentColor"/><path d="M50 10v14M50 76v14"/></svg></span><h3><span class="ph">Space biology, part 4</span></h3><span class="ft"><span>Next Sequence</span></span></div><div class="iss paper"><span class="mh"><span>Space biology</span><span>D-05</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="35" cy="55" r="20"/><circle cx="65" cy="45" r="20"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 5</span></h3><span class="ft"><span>With Hummingbird Ventures</span></span></div>
+<span class="hint" id="hint">Open supplement +</span></div>
+<div class="ilab"><span>Supplement · Space biology</span><span>05</span></div></div>
 </div>
+<div class="ilab v1"><span>Vol. I · Policy essays</span></div>
+<div class="tray" id="tray">
+<a class="iss paper" href="#"><span class="mh"><span>Space biology</span><span>D-01</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="12"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(-24 50 50)"/><circle cx="88" cy="34" r="3" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 1</span></h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
+<a class="iss paper" href="#"><span class="mh"><span>Space biology</span><span>D-02</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6" fill="currentColor"/><path d="M20 50h-12M92 50h-12"/></svg></span><h3><span class="ph">Space biology, part 2</span></h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
+<a class="iss paper" href="#"><span class="mh"><span>Space biology</span><span>D-03</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M50 10v80M10 50h80"/><circle cx="50" cy="50" r="22"/><circle cx="72" cy="28" r="4" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 3</span></h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
+<a class="iss paper" href="#"><span class="mh"><span>Space biology</span><span>D-04</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="30" width="56" height="40" rx="20"/><circle cx="64" cy="50" r="6" fill="currentColor"/><path d="M50 10v14M50 76v14"/></svg></span><h3><span class="ph">Space biology, part 4</span></h3><span class="ft"><span>Next Sequence</span><span>Read →</span></span></a>
+<a class="iss paper" href="#"><span class="mh"><span>Space biology</span><span>D-05</span></span><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="35" cy="55" r="20"/><circle cx="65" cy="45" r="20"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></span><h3><span class="ph">Space biology, part 5</span></h3><span class="ft"><span>With Hummingbird Ventures</span><span>Read →</span></span></a>
+</div>
+</section>
 
 
 <section class="trk" id="tracker" aria-labelledby="trkT">
@@ -580,42 +596,28 @@ body{transition:background-color 300ms,color 300ms}
   g.addEventListener('mousemove', (e) => { const r = g.getBoundingClientRect(); co.textContent = 'x ' + ((e.clientX - r.left) / r.width * 100).toFixed(1).padStart(4, '0') + '   y ' + ((e.clientY - r.top) / r.height * 100).toFixed(1).padStart(4, '0'); });
 
   // ---- essays and why-now light the graph ----
-  const flow = document.getElementById('flow');
-  const ess = Array.from(flow.querySelectorAll('.ess'));
   const why = document.getElementById('why'), cap = document.getElementById('whyCap');
   const kws = Array.from(why.querySelectorAll('.kw'));
-  let pinnedEssay = null;
-
-  function showEssay(i) {
-    flow.classList.toggle('has', i !== null);
-    ess.forEach((e, j) => { e.classList.toggle('on', j === i); const eb = e.querySelector('button'); if (eb) eb.setAttribute('aria-pressed', String(j === i && pinnedEssay === i)); });
-  }
   function resetWhy() {
     why.classList.remove('has'); cap.textContent = '';
     kws.forEach((k) => { k.classList.remove('on'); k.setAttribute('aria-pressed', 'false'); });
   }
   function clearLinks() { resetWhy(); st.hl = null; }
 
-  // the line linking the essays lengthens as you scroll down and shortens as you scroll back up
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let inkRaf = 0;
-    const ink = () => {
-      inkRaf = 0;
-      const vh = window.innerHeight;
-      const prog = ess.map((e) => { const t = e.querySelector('.doc').getBoundingClientRect().top; return Math.max(0, Math.min(1, (vh * 0.92 - t) / (vh * 0.4))); });
-      ess.forEach((e, i) => {
-        if (i < ess.length - 1) e.style.setProperty('--rail', prog[i + 1].toFixed(3));
-      });
+  // library: the space biology supplement opens into a tray of covers
+  {
+    const su = document.getElementById('supp'), tray = document.getElementById('tray'), hint = document.getElementById('hint');
+    const tog = () => {
+      const o = !tray.classList.contains('open');
+      tray.classList.toggle('open', o); su.classList.toggle('open', o);
+      su.setAttribute('aria-expanded', String(o)); hint.textContent = o ? 'Close ×' : 'Open supplement +';
+      tray.querySelectorAll('.iss').forEach((c, k) => { c.style.transitionDelay = o ? (k * 60) + 'ms' : '0ms'; });
+      if (o) setTimeout(() => tray.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 350);
     };
-    const req = () => { if (!inkRaf) inkRaf = requestAnimationFrame(ink); };
-    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); ink();
+    su.addEventListener('click', tog);
+    su.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    tray.querySelectorAll('a[href="#"]').forEach((x) => x.addEventListener('click', (e) => e.preventDefault()));
   }
-  ess.forEach((e, i) => {
-    e.addEventListener('mouseenter', () => showEssay(i));
-    e.querySelector('.eb').addEventListener('focus', () => showEssay(i));
-    if (e.querySelector('button')) e.querySelector('button').addEventListener('click', () => { pinnedEssay = pinnedEssay === i ? null : i; showEssay(pinnedEssay); });
-  });
-  flow.addEventListener('mouseleave', () => showEssay(pinnedEssay));
 
   function pickKw(k) {
     const i = kws.indexOf(k), key = k.dataset.k;
@@ -645,7 +647,7 @@ body{transition:background-color 300ms,color 300ms}
   const step = () => {
     clearTimeout(kt);
     kt = setTimeout(step, 5000);
-    if (overWhy || overGraph || document.hidden || Date.now() < quietUntil || st.pin || st.branch || pinnedEssay !== null) return;
+    if (overWhy || overGraph || document.hidden || Date.now() < quietUntil || st.pin || st.branch) return;
     why.classList.add('auto');
     pickKw(kws[ki]); swapCap();
     ki = (ki + 1) % kws.length;
@@ -722,12 +724,11 @@ body{transition:background-color 300ms,color 300ms}
     };
     cv.addEventListener('animationend', () => cv.classList.remove('shake'));
     setTimeout(shake, 3500);
-    const doc1 = document.querySelector('.ess[data-a="0"] .doc');
+    const doc1 = document.getElementById('iss1');
     if (doc1) {
-      doc1.id = 'ess1doc';
       doc1.addEventListener('animationend', () => doc1.classList.remove('shake'));
       const shakeDoc = () => {
-        if (!document.hidden && !doc1.closest('.ess').classList.contains('on')) { doc1.classList.remove('shake'); void doc1.offsetWidth; doc1.classList.add('shake'); }
+        if (!document.hidden && !doc1.matches(':hover')) { doc1.classList.remove('shake'); void doc1.offsetWidth; doc1.classList.add('shake'); }
         setTimeout(shakeDoc, 5500 + Math.random() * 5000);
       };
       setTimeout(shakeDoc, 6000);
